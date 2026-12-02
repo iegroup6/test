@@ -2898,9 +2898,15 @@
         </div>
       </div>
       <div class="ai-chat-header-btns">
+        <button type="button" id="btnAiKey" class="ai-icon-btn" title="設定 Gemini API Key（外部部署選用）" aria-label="設定 Gemini API Key">🔑</button>
         <button type="button" id="btnAiReset" class="ai-icon-btn" title="重新開始對話" aria-label="重新開始對話">↺</button>
         <button type="button" id="btnAiClose" class="ai-icon-btn" title="縮小對話框" aria-label="縮小對話框">×</button>
       </div>
+    </div>
+
+    <div id="aiKeyBar" style="display:none; padding:8px 12px; background:#EFF6FF; border-bottom:1px solid #BFDBFE; gap:6px; align-items:center; flex-shrink:0;">
+      <input type="password" id="aiApiKeyInput" class="ai-input" style="padding:6px 10px; font-size:12px;" placeholder="選填：貼上 Google Gemini API Key（外部網站用）" />
+      <button type="button" id="btnSaveAiKey" class="ai-send-btn" style="padding:6px 10px; font-size:11.5px;">套用</button>
     </div>
 
     <div id="aiMessages" class="ai-messages"></div>
@@ -3548,6 +3554,8 @@
         aiOpen: false,
         aiLoading: false,
         aiAbortController: null,
+        aiProgressTimer: null,
+        customGeminiApiKey: '',
         aiMessages: []
       };
 
@@ -4501,7 +4509,7 @@
       }
 
       /* ==================== 9. AI 選計畫與網頁導覽小幫手（直接串接 Gemini 模型與多輪記憶） ==================== */
-      const AI_MAX_THINKING_MS = 15000;
+      const AI_MAX_THINKING_MS = 28000;
 
       const GRAD_INSTITUTE_MAP = {
         經研: '經濟學研究所',
@@ -4772,30 +4780,60 @@
         }));
       }
 
-      async function callGeminiWithExponentialBackoff(payload, signal) {
-        const apiKey = '';
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const delays = [600, 1400];
+      async function callGeminiWithExponentialBackoff(basePayload, signal) {
+        const apiKey = (state.customGeminiApiKey || '').trim();
+        const modelsToTry = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
+        const delays = [500, 1200];
+        let lastError = null;
 
-        for (let attempt = 0; attempt <= delays.length; attempt++) {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal
-          });
+        for (const modelName of modelsToTry) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          // 先嘗試啟用 Google Search 事實驗證；若代理環境不支援 tools 參數則自動降級為純 Gemini 對話模式重試
+          const payloadVariants = [
+            { ...basePayload, tools: [{ google_search: {} }] },
+            { ...basePayload }
+          ];
 
-          if (response.ok) {
-            return await response.json();
+          for (const variantPayload of payloadVariants) {
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+              try {
+                const response = await fetch(endpoint, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(variantPayload),
+                  signal
+                });
+
+                if (response.ok) {
+                  return await response.json();
+                }
+
+                lastError = new Error(`${modelName} HTTP ${response.status}`);
+
+                // 若為 400（常見於代理環境不支援 google_search tool），直接切換下一組不帶 tools 的 payload
+                if (response.status === 400) {
+                  break;
+                }
+
+                if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+                  await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+                  continue;
+                }
+                break;
+              } catch (err) {
+                if (err && err.name === 'AbortError') throw err;
+                lastError = err;
+                if (attempt < delays.length) {
+                  await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+                  continue;
+                }
+                break;
+              }
+            }
           }
-
-          if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
-            await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
-            continue;
-          }
-
-          throw new Error(`Gemini API HTTP ${response.status}`);
         }
+
+        throw lastError || new Error('All Gemini endpoints failed');
       }
 
       function parseAiStructuredReply(rawReply, userInput) {
@@ -5001,9 +5039,8 @@
 
         const contents = buildGeminiContentsFromHistory();
 
-        const payload = {
+        const basePayload = {
           contents,
-          tools: [{ google_search: {} }],
           systemInstruction: {
             parts: [{ text: systemInstructionText }]
           },
@@ -5013,7 +5050,7 @@
         };
 
         try {
-          const result = await callGeminiWithExponentialBackoff(payload, controller.signal);
+          const result = await callGeminiWithExponentialBackoff(basePayload, controller.signal);
           clearTimeout(timeoutId);
 
           const candidate = result && result.candidates && result.candidates[0];
@@ -5125,7 +5162,7 @@
           htmlParts.push(`
             <div class="ai-msg-row is-bot">
               <div class="ai-typing-bubble">
-                <span>Gemini 小幫手思考中</span>
+                <span id="aiTypingStatusText">Gemini 思考中</span>
                 <span class="ai-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
               </div>
             </div>`);
@@ -5151,8 +5188,20 @@
         if (sendBtn) sendBtn.disabled = true;
         renderAiMessages();
 
+        if (state.aiProgressTimer) clearTimeout(state.aiProgressTimer);
+        state.aiProgressTimer = setTimeout(() => {
+          const statusEl = document.getElementById('aiTypingStatusText');
+          if (statusEl && state.aiLoading) {
+            statusEl.textContent = '正在核對資料並整理完整回覆';
+          }
+        }, 6500);
+
         const replyObj = await fetchAiReplyWithTimeout(text);
 
+        if (state.aiProgressTimer) {
+          clearTimeout(state.aiProgressTimer);
+          state.aiProgressTimer = null;
+        }
         state.aiLoading = false;
         if (sendBtn) sendBtn.disabled = false;
 
@@ -5560,6 +5609,24 @@
         // AI 小幫手事件
         document.getElementById('aiFloatingBtn').addEventListener('click', () => toggleAiPanel());
         document.getElementById('btnAiClose').addEventListener('click', () => toggleAiPanel(false));
+        document.getElementById('btnAiKey').addEventListener('click', () => {
+          const keyBar = document.getElementById('aiKeyBar');
+          const keyInput = document.getElementById('aiApiKeyInput');
+          if (!keyBar) return;
+          const isHidden = keyBar.style.display === 'none' || !keyBar.style.display;
+          keyBar.style.display = isHidden ? 'flex' : 'none';
+          if (isHidden && keyInput) {
+            keyInput.value = state.customGeminiApiKey || '';
+            keyInput.focus();
+          }
+        });
+        document.getElementById('btnSaveAiKey').addEventListener('click', () => {
+          const keyInput = document.getElementById('aiApiKeyInput');
+          const keyBar = document.getElementById('aiKeyBar');
+          state.customGeminiApiKey = keyInput ? keyInput.value.trim() : '';
+          if (keyBar) keyBar.style.display = 'none';
+          showToast(state.customGeminiApiKey ? '已套用自訂 Gemini API Key！' : '已恢復預設連線設定');
+        });
         document.getElementById('btnAiReset').addEventListener('click', () => {
           resetAiChat();
           showToast('已重置 AI 小幫手對話與記憶');
