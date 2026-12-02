@@ -2266,6 +2266,108 @@
       background-color: rgba(255, 255, 255, 0.28);
     }
 
+    .ai-key-bar {
+      display: none;
+      padding: 10px 12px;
+      background-color: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ai-key-bar.is-open {
+      display: flex;
+    }
+
+    .ai-key-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .ai-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-text);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .ai-mode-pill.is-cloud {
+      background-color: var(--navy-soft);
+      border-color: var(--navy-border);
+      color: var(--navy);
+    }
+
+    .ai-key-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-key-input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .ai-key-input:focus {
+      border-color: var(--navy);
+    }
+
+    .ai-key-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ai-key-btn-save {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .ai-key-btn-save:hover {
+      background-color: var(--navy-hover);
+    }
+
+    .ai-key-btn-clear {
+      background-color: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .ai-key-btn-clear:hover {
+      border-color: #DC2626;
+      color: #DC2626;
+    }
+
+    .ai-key-hint {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
     .ai-messages {
       flex: 1;
       padding: 14px;
@@ -2898,9 +3000,29 @@
         </div>
       </div>
       <div class="ai-chat-header-btns">
+        <button type="button" id="btnAiKeyToggle" class="ai-icon-btn" title="選填 Gemini API Key（解鎖完整雲端 AI）" aria-label="選填 Gemini API Key">🔑</button>
         <button type="button" id="btnAiReset" class="ai-icon-btn" title="重新開始對話" aria-label="重新開始對話">↺</button>
         <button type="button" id="btnAiClose" class="ai-icon-btn" title="縮小對話框" aria-label="縮小對話框">×</button>
       </div>
+    </div>
+
+    <div id="aiKeyBar" class="ai-key-bar">
+      <div class="ai-key-status-row">
+        <span>目前引擎模式：</span>
+        <span id="aiModePill" class="ai-mode-pill">📚 內建臺馬智能知識庫（免金鑰）</span>
+      </div>
+      <div class="ai-key-input-row">
+        <input
+          type="password"
+          id="aiKeyInput"
+          class="ai-key-input"
+          autocomplete="off"
+          placeholder="選填 Gemini API Key（AIza...）或 Worker 網址"
+        />
+        <button type="button" id="btnAiKeySave" class="ai-key-btn ai-key-btn-save">套用</button>
+        <button type="button" id="btnAiKeyClear" class="ai-key-btn ai-key-btn-clear">清除</button>
+      </div>
+      <p class="ai-key-hint">免填金鑰即可直接辨識科系年級（如：公領一、經研碩一）與查詢簽證、免雅思與補助；若貼上自己的 Gemini API Key（僅暫存本次分頁記憶體），可額外解鎖開放式自由對話。</p>
     </div>
 
     <div id="aiMessages" class="ai-messages"></div>
@@ -2918,7 +3040,7 @@
         id="aiInput"
         class="ai-input"
         autocomplete="off"
-        placeholder="輸入問題（例如：商管大二想找暑期實習）..."
+        placeholder="輸入問題（例如：公領一、經研碩一、免雅思方案）..."
       />
       <button type="submit" id="aiSendBtn" class="ai-send-btn">送出</button>
     </form>
@@ -3527,7 +3649,7 @@
 
       const INITIAL_AI_MESSAGE = {
         role: 'bot',
-        text: '哈囉！我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖\n告訴我你的「科系年級」（例如：生物系大三、商管大二）或「想找實習、交換還是獎學金」，小幫手會記住你的條件並從 18 項官方計畫中幫你精準配對！',
+        text: '哈囉！我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖\n你可以直接輸入你的「科系年級」（例如：公領一、經研碩一、機械一、生物系大三），或詢問「簽證辦理、免雅思計畫、補助金額比較、馬來西亞生活費」，小幫手都會為你精準解答與配對！',
         programIds: [],
         suggestedTags: []
       };
@@ -3546,9 +3668,12 @@
         acItems: [],
         acHighlightIndex: -1,
         aiOpen: false,
+        aiKeyBarOpen: false,
+        customApiKey: '',
         aiLoading: false,
         aiAbortController: null,
         aiProgressTimer: null,
+        lastRecommendedIds: [],
         aiMessages: []
       };
 
@@ -4501,7 +4626,7 @@
         openModal('compareModal');
       }
 
-      /* ==================== 9. AI 選計畫與網頁導覽小幫手（直接串接 Gemini 模型與多輪記憶） ==================== */
+      /* ==================== 9. AI 選計畫與網頁導覽小幫手（雙軌引擎：內建臺馬智能知識庫 + 選填 Gemini API） ==================== */
       const AI_MAX_THINKING_MS = 28000;
 
       const GRAD_INSTITUTE_MAP = {
@@ -4543,6 +4668,9 @@
         外文所: '外國語文學研究所',
         語言所: '語言學研究所',
         教育所: '教育學研究所',
+        公領所: '公民教育與活動領導學研究所',
+        心輔所: '教育心理與輔導學研究所',
+        圖資所: '圖書資訊學研究所',
         建築所: '建築學研究所',
         城鄉所: '建築與城鄉研究所',
         傳播所: '傳播研究所',
@@ -4552,6 +4680,38 @@
       };
 
       const DEPT_SHORT_MAP = {
+        公領: '公民教育與活動領導學系',
+        心輔: '教育心理與輔導學系',
+        社教: '社會教育學系',
+        衛教: '健康促進與衛生教育學系',
+        人發: '人類發展與家庭學系',
+        特教: '特殊教育學系',
+        圖資: '圖書資訊學系',
+        東亞: '東亞學系',
+        華語: '華語文教學系',
+        臺文: '臺灣語文學系',
+        台文: '臺灣語文學系',
+        地政: '地政學系',
+        民族: '民族學系',
+        財政: '財政學系',
+        風管: '風險管理與保險學系',
+        統計: '統計學系',
+        生傳: '生物產業傳播暨發展學系',
+        生機: '生物機電工程學系',
+        工海: '工程科學及海洋工程學系',
+        工管: '工業管理系',
+        航太: '航空太空工程學系',
+        水利: '水利及海洋工程學系',
+        環工: '環境工程學系',
+        觀餐: '觀光餐旅系',
+        休運: '運動休閒與餐旅管理系',
+        體育: '體育與運動科學系',
+        視傳: '視覺傳達設計系',
+        工設: '工業設計系',
+        數媒: '數位媒體設計系',
+        美術: '美術學系',
+        音樂: '音樂學系',
+        戲劇: '戲劇學系',
         機械: '機械系',
         資工: '資工系',
         電機: '電機系',
@@ -4596,6 +4756,9 @@
         外文: '外文系',
         英文: '英文系',
         日文: '日文系',
+        韓文: '韓文系',
+        法文: '法文系',
+        德文: '德文系',
         教育: '教育系',
         建築: '建築系',
         設計: '設計系',
@@ -4604,14 +4767,20 @@
         廣電: '廣電系'
       };
 
+      const NON_DEPT_GRADE_WORDS = /^(?:等|看|說|想|試|問|猜|查|找|選|比|買|吃|喝|玩|去|來|做|寫|讀|聽|聊|走|跑|休息|考慮|思考|準備|了解|確認|參考|比較|哪|這|那|每|第|萬|唯|統|單|唯獨|其中|任何|隨便|大|碩|博)/;
+
       function classifyAcademicDomain(label) {
         if (!label) return null;
-        if (/經濟|財金|會計|國貿|國企|企管|商管|管理|農經/.test(label)) return 'econ-biz';
-        if (/機械|資工|電機|電子|電信|光電|化工|材料|土木|環工|醫工|生物|生醫|生科|生技|化學|物理|數學|藥學|護理|公衛|醫學|牙醫|獸醫|農藝|園藝|森林/.test(label)) {
+        if (/經濟|財金|會計|國貿|國企|企管|商管|管理|農經|財政|風管|統計/.test(label)) return 'econ-biz';
+        if (/機械|資工|電機|電子|電信|光電|化工|材料|土木|環工|醫工|生物|生醫|生科|生技|化學|物理|數學|藥學|護理|公衛|醫學|牙醫|獸醫|農藝|園藝|森林|生機|工海|航太|水利/.test(label)) {
           return 'ai-bio-stem';
         }
-        if (/政治|外交|公行|法律|科法|國發|社會|社工|心理/.test(label)) return 'law-pol-soc';
-        if (/歷史|中文|外文|英文|日文|語言|教育|建築|城鄉|設計|傳播|新聞|廣電/.test(label)) return 'culture-design';
+        if (/公民教育|活動領導|公領|政治|外交|公行|法律|科法|國發|社會|社工|心理|心輔|社教|衛教|地政|民族|東亞/.test(label)) {
+          return 'law-pol-soc';
+        }
+        if (/歷史|中文|外文|英文|日文|韓文|法文|德文|語言|教育|人發|特教|圖資|華語|臺文|台文|建築|城鄉|設計|視傳|工設|數媒|美術|音樂|戲劇|傳播|新聞|廣電|生傳|觀餐|休運|體育/.test(label)) {
+          return 'culture-design';
+        }
         return null;
       }
 
@@ -4624,6 +4793,7 @@
         let deptLabel = null;
         let gradeLabel = null;
         const isCorrection = /不是|明明是|哪裡看出|搞錯|說錯|更正|糾正/.test(raw);
+        const numMap = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六' };
 
         // 1. 優先解析研究所簡稱與年級（例如：經研碩一、企研碩二、資工所博一）
         const gradGradeMatch = cleaned.match(/(碩[一二三四1-4]|博[一二三四五六七1-7]|碩士班?|博士班?|研究生)/);
@@ -4647,38 +4817,47 @@
         }
 
         if (!deptLabel) {
-          const fullInstMatch = cleaned.match(/([\u4e00-\u9fa5]{2,7}研究所)/);
+          const fullInstMatch = cleaned.match(/([\u4e00-\u9fa5]{2,12}研究所)/);
           if (fullInstMatch) {
             deptLabel = fullInstMatch[1];
           } else if (gradGradeMatch) {
-            const shortInstMatch = cleaned.match(/([\u4e00-\u9fa5]{2,5}所)/);
+            const shortInstMatch = cleaned.match(/([\u4e00-\u9fa5]{2,6}所)/);
             if (shortInstMatch && !/所以|所有|所在/.test(shortInstMatch[1])) {
               deptLabel = shortInstMatch[1];
             }
           }
         }
 
-        // 2. 解析大學部系級簡稱（例如：機械一、政治五、歷史四、資工大二、生物系大三）
+        // 2. 解析大學部系級簡稱（例如：公領一、機械一、政治五、歷史四、資工大二、生物系大三）
         if (!deptLabel) {
           for (const [shortKey, fullDept] of Object.entries(DEPT_SHORT_MAP)) {
-            const abbrGradeRegex = new RegExp(`^${shortKey}(?:系|組|學院)?(?:大)?([一二三四五六1-6])(?:年級)?`);
+            const abbrGradeRegex = new RegExp(`${shortKey}(?:學?系|組|學院)?(?:大)?([一二三四五六1-6])(?:年級)?`);
             const m = cleaned.match(abbrGradeRegex);
             if (m) {
               deptLabel = fullDept;
-              const numMap = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六' };
               const gChar = numMap[m[1]] || m[1];
               gradeLabel = `大${gChar}`;
               break;
             }
-            if (cleaned.includes(`${shortKey}系`) || cleaned.includes(`${shortKey}學院`) || cleaned === shortKey) {
+            if (cleaned.includes(`${shortKey}系`) || cleaned.includes(`${shortKey}學系`) || cleaned.includes(`${shortKey}學院`) || cleaned === shortKey) {
               deptLabel = fullDept;
               break;
             }
           }
         }
 
+        // 3. 通用型「[2~4字系名] + [大一~大六 / 一~六]」智慧補捉（確保任何冷門或新設科系簡稱如「公領一」「視傳二」都能直接辨識）
         if (!deptLabel) {
-          const genericDeptMatch = cleaned.match(/([\u4e00-\u9fa5]{2,6}系)/);
+          const genericAbbrGrade = cleaned.match(/^([\u4e00-\u9fa5]{2,4})(?:學?系|組)?(?:大)?([一二三四五六1-6])(?:年級)?(?:$|[\s,，。！!？?])/);
+          if (genericAbbrGrade && !NON_DEPT_GRADE_WORDS.test(genericAbbrGrade[1])) {
+            deptLabel = `${genericAbbrGrade[1]}系`;
+            const gChar = numMap[genericAbbrGrade[2]] || genericAbbrGrade[2];
+            gradeLabel = `大${gChar}`;
+          }
+        }
+
+        if (!deptLabel) {
+          const genericDeptMatch = cleaned.match(/([\u4e00-\u9fa5]{2,12}學?系)/);
           if (genericDeptMatch && !/關係|聯繫|體系|系統/.test(genericDeptMatch[1])) {
             deptLabel = genericDeptMatch[1];
           }
@@ -4688,13 +4867,12 @@
           const ugGradeMatch = cleaned.match(/(大[一二三四五六1-6]|延畢)/);
           if (ugGradeMatch) {
             const g = ugGradeMatch[1];
-            const numMap = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六' };
             if (g === '延畢') gradeLabel = '延畢生';
             else gradeLabel = `大${numMap[g.slice(1)] || g.slice(1)}`;
           }
         }
 
-        // 3. 解析需求標籤
+        // 4. 解析需求標籤
         const tags = [];
         const domainKey = classifyAcademicDomain(deptLabel || cleaned);
 
@@ -4789,13 +4967,18 @@
       }
 
       async function callGeminiWithExponentialBackoff(basePayload, signal) {
-        const apiKey = '';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const rawKeyOrUrl = (state.customApiKey || '').trim();
+        const isCustomProxyUrl = /^https?:\/\//i.test(rawKeyOrUrl);
+        const apiUrl = isCustomProxyUrl
+          ? rawKeyOrUrl
+          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${rawKeyOrUrl}`;
         const delays = [1000, 2000, 4000];
-        const payloadVariants = [
-          { ...basePayload, tools: [{ google_search: {} }] },
-          { ...basePayload }
-        ];
+        const payloadVariants = isCustomProxyUrl
+          ? [{ ...basePayload }]
+          : [
+              { ...basePayload, tools: [{ google_search: {} }] },
+              { ...basePayload }
+            ];
         let lastError = null;
 
         for (const variantPayload of payloadVariants) {
@@ -4814,8 +4997,8 @@
 
               lastError = new Error(`HTTP ${response.status}`);
 
-              // 若代理層不支援 tools 參數而回傳 400，立即切換標準 Gemini 對話模式重試
-              if (response.status === 400) {
+              // 若無金鑰或參數不支援（400 / 403），立即切換至內建智能知識庫，不浪費等待時間
+              if (response.status === 400 || response.status === 403) {
                 break;
               }
 
@@ -4903,8 +5086,8 @@
         const profile = extractConversationProfile();
         const currentTurn = parseUserUtterance(raw);
         const nextStepHint = profile.summaryText
-          ? `小幫手目前記得你的條件是「${profile.summaryText}」，隨時可以繼續問我適合的補助、實習或交換計畫喔！`
-          : '你可以直接告訴我你的「科系年級」（例如：經研碩一、機械一）或「想找實習、交換還是獎學金」，小幫手馬上為你精準配對！';
+          ? `小幫手目前記得你的條件是「${profile.summaryText}」，隨時可以繼續問我適合的補助、實習、簽證或免雅思門檻喔！`
+          : '你可以直接輸入「科系年級」（例如：公領一、經研碩一、政治五、機械一），或問我「免雅思計畫、簽證流程、補助金額比較、馬來西亞生活費」喔！';
 
         if (/^(嗨|嘿|哈囉|哈摟|你好|您好|安安|早安|午安|晚安|hi|hello|hey)[!！~～。\s]*$/i.test(raw)) {
           return {
@@ -4916,7 +5099,7 @@
 
         if (/^(謝謝|感謝|多謝|太感謝了|懂了|了解|明白了|ok|okay|thanks|thank you)[!！~～。\s]*$/i.test(raw)) {
           return {
-            text: `不客氣！很高興能幫上忙 😊 如果之後想到任何修課學分抵免或海外補助細節，隨時都可以再問小幫手喔！`,
+            text: `不客氣！很高興能幫上忙 😊 如果之後想到任何修課學分抵免、簽證或海外補助細節，隨時都可以再問小幫手喔！`,
             programIds: [],
             suggestedTags: []
           };
@@ -4930,10 +5113,11 @@
           };
         }
 
+        // 1. 網頁導覽與使用教學
         if (/怎麼用|如何使用|網站.*功能|網頁.*功能|教學|怎麼篩選|怎麼比較/.test(q)) {
           return {
             text:
-              '這個平台整合了 18 項臺灣與馬來西亞官方交流與補助計畫，你可以這樣使用：\n' +
+              '這個平台整合了 18 項臺灣與馬來西亞官方交流與補助計畫，你可以這樣操作：\n' +
               '1. 點擊右上角「✨ 調整興趣偏好」，勾選方向後全站卡片會自動計算「🎯 契合度」並由高到低排序。\n' +
               '2. 使用上方搜尋列或情境快篩（如「大一即可關注」、「月領高額補助」）快速縮小範圍。\n' +
               '3. 點擊卡片右上角「＋ 比較」，可將最多 3 項計畫放進並排比較表一次對照！',
@@ -4942,9 +5126,94 @@
           };
         }
 
+        // 2. 簽證與入境規定 FAQ
+        if (/簽證|visa|emgs|入境|護照|mdac|居留/.test(q)) {
+          return {
+            text:
+              '赴馬來西亞依停留天數與性質，簽證規定分為兩種：\n' +
+              '1. 30 天內短期營隊／研習（如 ASTW 論壇、UM 暑期營）：持中華民國護照享免簽證入境，只需在出發前 3 天內免費線上填寫「馬來西亞數位入境卡（MDAC）」即可。\n' +
+              '2. 長期交換（1 學期以上）或企業實習：須由馬來西亞接待大學透過 EMGS 系統代辦「學生簽證（Student Pass）」，或由實習企業申請「專業參訪簽證（PVP）」，建議預留 6–8 週辦理體檢與核准函（VAL）。',
+            programIds: ['astw-youth-forum', 'um-partner-exchange', 'moe-xuehai-zhumeng'],
+            suggestedTags: []
+          };
+        }
+
+        // 3. 免雅思／免托福／語言門檻 FAQ
+        if (/雅思|托福|多益|英檢|英文門檻|語言門檻|免雅思|沒雅思|無雅思|不會英文/.test(q)) {
+          return {
+            text:
+              '沒有雅思或托福成績也完全可以出發！平台中有多項免正式英檢的友善方案：\n' +
+              '1. 免正式雅思交換：「拉曼大學（UTAR）交換計畫」接受臺灣原校開立的英文能力證明，且校園華語與英語雙語友善。\n' +
+              '2. 免英檢短期研習：「臺馬青年永續與創新論壇（ASTW）」、「馬來亞大學暑期研習營」與「怡保舊街場文化創生實習」皆無強制英檢證書門檻。\n' +
+              '3. 若目標是英澳分校（Monash、Nottingham）或馬來亞大學學期交換，則建議提前準備 IELTS 5.5–6.5 或同等托福成績。',
+            programIds: ['utar-exchange-program', 'astw-youth-forum', 'ipoh-creative-placemaking'],
+            suggestedTags: ['freshman']
+          };
+        }
+
+        // 4. 學分抵免與原校學費規則 FAQ
+        if (/學分|抵免|原校學費|繳學費|雙聯|延畢/.test(q)) {
+          return {
+            text:
+              '關於學費與學分抵免的兩大重點：\n' +
+              '1. 學費減免：透過姊妹校交換（如馬來亞大學 UM、拉曼大學 UTAR、Monash 與 Nottingham 馬來西亞分校），皆「只需繳交臺灣原校學費、免繳馬國大學學費」，還能同時申請教育部「學海飛颺」或「學海惜珠」補助機票與生活費！\n' +
+              '2. 學分抵免：出發前先下載馬國大學課程大綱，向原系辦填寫「出國選課學分抵免預審單」即可安心抵免必修或選修學分。',
+            programIds: ['um-partner-exchange', 'monash-malaysia-exchange', 'utar-exchange-program'],
+            suggestedTags: ['uk-au-branch']
+          };
+        }
+
+        // 5. 馬來西亞物價、生活費、氣候、文化安全 FAQ
+        if (/生活費|物價|住宿|安全|氣候|天氣|飲食|清真|馬幣|語言環境|生活/.test(q)) {
+          return {
+            text:
+              '馬來西亞是臺灣學生跨國學習性價比極高的國家，生活重點如下：\n' +
+              '1. 物價與生活費：吉隆坡、檳城外食每餐約 RM 8–18（約新臺幣 55–125 元），學生每月含校內宿舍生活費約新臺幣 12,000–18,000 元，遠低於歐美澳。\n' +
+              '2. 雙語無痛適應：吉隆坡、檳城、怡保華人比例高，日常生活講華語完全暢通，大學課堂與跨國企業則採全英語教學，能同時兼顧安全感與英語實戰。\n' +
+              '3. 氣候與文化：全年約 25–33°C（室內冷氣強建議帶薄外套），並尊重穆斯林清真（Halal）飲食文化即可。',
+            programIds: ['um-summer-research', 'utar-exchange-program', 'ipoh-creative-placemaking'],
+            suggestedTags: []
+          };
+        }
+
+        // 6. 補助金額比較與疊加攻略 FAQ
+        if (/補助最多|哪個補助|錢最多|金額|生活津貼|疊加|獎學金比較/.test(q)) {
+          return {
+            text:
+              '全站 18 項計畫的補助額度可分為三個梯隊：\n' +
+              '1. 最高額全額級：「青年百億海外圓夢基金」（最高百萬元級專案補助）、「教育部學海惜珠」（具低收／中低收證明最高逾 30 萬元）、「外交部臺灣獎助金」（博士候選人／學者每月 5–6 萬元＋機票）。\n' +
+              '2. 交換／實習主流級：「教育部學海飛颺」（5–30 萬元）、「學海築夢／新南向學海築夢」（機票＋生活費約 10–20 萬元）、「經濟部貿易小尖兵」（機票＋每月 2–3 萬元津貼）。\n' +
+              '💡 省錢祕訣：姊妹校「免對方學費」可與教育部「學海飛颺」同時疊加申請！',
+            programIds: ['youth-dream-fund', 'moe-xuehai-xizhu', 'moea-trade-vanguard'],
+            suggestedTags: ['high-grant']
+          };
+        }
+
+        // 7. 針對上一輪推薦計畫的追問指代（例如：「這幾個怎麼選」「第一個適合我嗎」）
+        if (
+          state.lastRecommendedIds.length > 0 &&
+          /這幾個|上面|剛才|第一個|第二個|第三個|比較推薦哪個|怎麼選/.test(q) &&
+          !currentTurn.deptLabel &&
+          !currentTurn.gradeLabel
+        ) {
+          const prevProgs = state.lastRecommendedIds
+            .map((id) => PROGRAMS.find((p) => p.id === id))
+            .filter(Boolean);
+          if (prevProgs.length > 0) {
+            const compareLines = prevProgs
+              .map((p, i) => `${i + 1}. 【${p.title}】補助：${p.subsidy}｜時程：${p.deadline}`)
+              .join('\n');
+            return {
+              text: `幫你快速對照剛剛推薦的這 ${prevProgs.length} 項計畫差異：\n${compareLines}\n\n💡 建議你可以直接點擊這幾張卡片右上角的「＋ 比較」，就能在畫面右下角開啟完整的並排對照表喔！`,
+              programIds: prevProgs.map((p) => p.id),
+              suggestedTags: []
+            };
+          }
+        }
+
         if (/你是誰|你叫什麼|真人|機器人|ai嗎|幾歲|在哪裡/.test(q)) {
           return {
-            text: `我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖，專門幫同學整理臺灣與馬來西亞之間的交換、雙聯、海外實習與政府補助資訊！\n\n${nextStepHint}`,
+            text: `我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖，內建 18 項官方計畫資料庫與臺馬申請攻略！\n\n${nextStepHint}`,
             programIds: [],
             suggestedTags: []
           };
@@ -4952,7 +5221,7 @@
 
         if (/是誰|這個人|認識.+嗎/.test(q)) {
           return {
-            text: `小幫手目前無法查證「${raw.replace(/[?？!！。]/g, '')}」的公開背景資料，平台收錄的 18 項官方計畫資料庫中也沒有這號人物的紀錄（若是指諮詢表單裡的「陳硯周」，那只是填寫範例的虛擬人名喔！）。\n\n${nextStepHint}`,
+            text: `小幫手目前在 18 項官方計畫資料庫與公開紀錄中查無「${raw.replace(/[?？!！。]/g, '')}」的相關資料（若是指諮詢表單裡的「陳硯周」，那只是填寫範例的虛擬人名喔！）。\n\n${nextStepHint}`,
             programIds: [],
             suggestedTags: []
           };
@@ -4964,7 +5233,7 @@
 
         if (!hasProgramSearchIntent) {
           return {
-            text: `收到你說的「${raw}」了！😊 雖然小幫手的主要專長是幫大家配對臺灣與馬來西亞的交流、實習和獎學金，但也很開心跟你聊天～\n\n${nextStepHint}`,
+            text: `收到你說的「${raw}」了！😊 目前小幫手正以「內建臺馬智能知識庫」為你服務（免登入即可查詢全站 18 項計畫與申請攻略；若想聊網站以外的開放主題，也可點右上角 🔑 貼上免費 Gemini 金鑰）。\n\n你可以直接輸入你的「科系年級」（例如：公領一、經研碩一、機械一），或問我「免雅思計畫、簽證辦理、補助金額比較、馬來西亞生活費」！`,
             programIds: [],
             suggestedTags: []
           };
@@ -4988,7 +5257,7 @@
               score += 30;
             }
           } else if (domain === 'law-pol-soc') {
-            if (['taiwan-fellowship', 'nottingham-malaysia-exchange', 'um-partner-exchange', 'astw-youth-forum', 'youth-dream-fund'].includes(p.id)) {
+            if (['astw-youth-forum', 'youth-dream-fund', 'yda-nsb-deep-study', 'nottingham-malaysia-exchange', 'um-partner-exchange', 'ipoh-creative-placemaking'].includes(p.id)) {
               score += 28;
             }
           } else if (domain === 'culture-design') {
@@ -5046,7 +5315,7 @@
           '2. 絕對不可編造不存在的職稱、協會或頭銜！如果資料庫與確切公開知識中查無此人（例如諮詢表單範例裡的虛擬人名「陳硯周」，或一般非公眾人物），必須坦誠回答「小幫手在官方資料庫與公開資訊中查無此人的相關紀錄」，嚴禁猜測或瞎編。',
           '3. 輸出格式請保持乾淨自然純文字，不要使用 ** 或 ### 等原始 Markdown 符號。',
           '【最高原則二 — 精準理解使用者系所與上下文】：',
-          '4. 務必精準辨識臺灣大學生與研究生的系所簡稱，絕不可張冠李戴！例如：「經研碩一」是「經濟學研究所碩士一年級」、「企研」是「企業管理研究所」、「資工所」是「資訊工程研究所」、「電信所」是「電信工程研究所」、「生醫所」是「生物醫學研究所」、「法研所」是「法律學研究所」、「政研所」是「政治學研究所」、「機械一」是「機械系大一」。',
+          '4. 務必精準辨識臺灣大學生與研究生的系所簡稱，絕不可張冠李戴！例如：「公領一」是「公民教育與活動領導學系大一」、「經研碩一」是「經濟學研究所碩士一年級」、「企研」是「企業管理研究所」、「資工所」是「資訊工程研究所」、「電信所」是「電信工程研究所」、「生醫所」是「生物醫學研究所」、「法研所」是「法律學研究所」、「政研所」是「政治學研究所」、「機械一」是「機械系大一」。',
           '5. 若使用者糾正之前的理解，請立即誠懇致歉並完全以使用者最新說明的系所年級為準。',
           '6. 無論使用者提出一般閒聊、流行文化（如 5566）、人物查詢、馬來西亞生活疑問，或具體申請流程追問，都必須正面針對當下這句話自然回答；不要每次都機械式貼出 3 點清單。',
           '7. 僅當使用者提供背景尋求建議或要求推薦計畫時，才從下方 18 項官方計畫中挑出最貼合的 2～3 項說明理由，並在回覆最末行附上隱藏標記（使用者畫面會自動轉為卡片按鈕）：',
@@ -5162,7 +5431,7 @@
           htmlParts.push(`
             <div class="ai-msg-row is-bot">
               <div class="ai-typing-bubble">
-                <span id="aiTypingStatusText">Gemini 思考中</span>
+                <span id="aiTypingStatusText">正在配對與思考中</span>
                 <span class="ai-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
               </div>
             </div>`);
@@ -5213,7 +5482,28 @@
           sources: replyObj.sources || []
         });
 
+        if (Array.isArray(replyObj.programIds) && replyObj.programIds.length > 0) {
+          state.lastRecommendedIds = [...replyObj.programIds];
+        }
+
         renderAiMessages();
+      }
+
+      function updateAiKeyBarUi() {
+        const keyBar = document.getElementById('aiKeyBar');
+        const modePill = document.getElementById('aiModePill');
+        const keyInput = document.getElementById('aiKeyInput');
+        if (keyBar) {
+          keyBar.classList.toggle('is-open', state.aiKeyBarOpen);
+        }
+        if (modePill) {
+          const hasKey = Boolean((state.customApiKey || '').trim());
+          modePill.textContent = hasKey ? '✨ Gemini 雲端模式（已套用金鑰）' : '📚 內建臺馬智能知識庫（免金鑰）';
+          modePill.classList.toggle('is-cloud', hasKey);
+        }
+        if (keyInput && !state.customApiKey) {
+          keyInput.value = '';
+        }
       }
 
       function toggleAiPanel(forceOpen) {
@@ -5609,7 +5899,46 @@
         // AI 小幫手事件
         document.getElementById('aiFloatingBtn').addEventListener('click', () => toggleAiPanel());
         document.getElementById('btnAiClose').addEventListener('click', () => toggleAiPanel(false));
+
+        document.getElementById('btnAiKeyToggle').addEventListener('click', () => {
+          state.aiKeyBarOpen = !state.aiKeyBarOpen;
+          updateAiKeyBarUi();
+          if (state.aiKeyBarOpen) {
+            const keyInput = document.getElementById('aiKeyInput');
+            if (keyInput) keyInput.focus();
+          }
+        });
+
+        document.getElementById('btnAiKeySave').addEventListener('click', () => {
+          const keyInput = document.getElementById('aiKeyInput');
+          const val = keyInput ? keyInput.value.trim() : '';
+          if (!val) {
+            showToast('請先貼上 Gemini API Key 或代理網址');
+            return;
+          }
+          state.customApiKey = val;
+          state.aiKeyBarOpen = false;
+          updateAiKeyBarUi();
+          showToast('已套用雲端 Gemini 設定（僅暫存於本次分頁）！');
+        });
+
+        document.getElementById('btnAiKeyClear').addEventListener('click', () => {
+          state.customApiKey = '';
+          const keyInput = document.getElementById('aiKeyInput');
+          if (keyInput) keyInput.value = '';
+          updateAiKeyBarUi();
+          showToast('已清除雲端設定，切換回內建智能知識庫');
+        });
+
+        document.getElementById('aiKeyInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('btnAiKeySave').click();
+          }
+        });
+
         document.getElementById('btnAiReset').addEventListener('click', () => {
+          state.lastRecommendedIds = [];
           resetAiChat();
           showToast('已重置 AI 小幫手對話與記憶');
         });
