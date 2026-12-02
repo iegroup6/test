@@ -2898,15 +2898,9 @@
         </div>
       </div>
       <div class="ai-chat-header-btns">
-        <button type="button" id="btnAiKey" class="ai-icon-btn" title="設定 Gemini API Key（外部部署選用）" aria-label="設定 Gemini API Key">🔑</button>
         <button type="button" id="btnAiReset" class="ai-icon-btn" title="重新開始對話" aria-label="重新開始對話">↺</button>
         <button type="button" id="btnAiClose" class="ai-icon-btn" title="縮小對話框" aria-label="縮小對話框">×</button>
       </div>
-    </div>
-
-    <div id="aiKeyBar" style="display:none; padding:8px 12px; background:#EFF6FF; border-bottom:1px solid #BFDBFE; gap:6px; align-items:center; flex-shrink:0;">
-      <input type="password" id="aiApiKeyInput" class="ai-input" style="padding:6px 10px; font-size:12px;" placeholder="選填：貼上 Google Gemini API Key（外部網站用）" />
-      <button type="button" id="btnSaveAiKey" class="ai-send-btn" style="padding:6px 10px; font-size:11.5px;">套用</button>
     </div>
 
     <div id="aiMessages" class="ai-messages"></div>
@@ -3555,7 +3549,6 @@
         aiLoading: false,
         aiAbortController: null,
         aiProgressTimer: null,
-        customGeminiApiKey: '',
         aiMessages: []
       };
 
@@ -4774,66 +4767,100 @@
 
       function buildGeminiContentsFromHistory() {
         const recent = state.aiMessages.slice(-10);
-        return recent.map((msg) => ({
-          role: msg.role === 'user' ? 'user' : 'model',
-          parts: [{ text: msg.text }]
-        }));
+        const contents = [];
+
+        recent.forEach((msg) => {
+          const role = msg.role === 'user' ? 'user' : 'model';
+          // 確保對話歷史的第一則訊息必須是 user（符合 Gemini API 嚴格多輪對話規範）
+          if (contents.length === 0 && role !== 'user') return;
+
+          const last = contents[contents.length - 1];
+          if (last && last.role === role) {
+            last.parts[0].text += `\n${msg.text}`;
+          } else {
+            contents.push({
+              role,
+              parts: [{ text: msg.text }]
+            });
+          }
+        });
+
+        return contents;
       }
 
       async function callGeminiWithExponentialBackoff(basePayload, signal) {
-        const apiKey = (state.customGeminiApiKey || '').trim();
-        const modelsToTry = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
-        const delays = [500, 1200];
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const delays = [1000, 2000, 4000];
+        const payloadVariants = [
+          { ...basePayload, tools: [{ google_search: {} }] },
+          { ...basePayload }
+        ];
         let lastError = null;
 
-        for (const modelName of modelsToTry) {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          // 先嘗試啟用 Google Search 事實驗證；若代理環境不支援 tools 參數則自動降級為純 Gemini 對話模式重試
-          const payloadVariants = [
-            { ...basePayload, tools: [{ google_search: {} }] },
-            { ...basePayload }
-          ];
+        for (const variantPayload of payloadVariants) {
+          for (let attempt = 0; attempt <= delays.length; attempt++) {
+            try {
+              const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(variantPayload),
+                signal
+              });
 
-          for (const variantPayload of payloadVariants) {
-            for (let attempt = 0; attempt <= delays.length; attempt++) {
-              try {
-                const response = await fetch(endpoint, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify(variantPayload),
-                  signal
-                });
+              if (response.ok) {
+                return await response.json();
+              }
 
-                if (response.ok) {
-                  return await response.json();
-                }
+              lastError = new Error(`HTTP ${response.status}`);
 
-                lastError = new Error(`${modelName} HTTP ${response.status}`);
-
-                // 若為 400（常見於代理環境不支援 google_search tool），直接切換下一組不帶 tools 的 payload
-                if (response.status === 400) {
-                  break;
-                }
-
-                if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
-                  await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
-                  continue;
-                }
-                break;
-              } catch (err) {
-                if (err && err.name === 'AbortError') throw err;
-                lastError = err;
-                if (attempt < delays.length) {
-                  await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
-                  continue;
-                }
+              // 若代理層不支援 tools 參數而回傳 400，立即切換標準 Gemini 對話模式重試
+              if (response.status === 400) {
                 break;
               }
+
+              if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+                await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+                continue;
+              }
+              break;
+            } catch (err) {
+              if (err && err.name === 'AbortError') throw err;
+              lastError = err;
+              if (attempt < delays.length) {
+                await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+                continue;
+              }
+              break;
             }
           }
         }
 
-        throw lastError || new Error('All Gemini endpoints failed');
+        throw lastError || new Error('Gemini 連線失敗');
+      }
+
+      function extractGroundingSources(candidate) {
+        const metadata = candidate && candidate.groundingMetadata;
+        if (!metadata) return [];
+
+        const rawList = Array.isArray(metadata.groundingAttributions)
+          ? metadata.groundingAttributions
+          : Array.isArray(metadata.groundingChunks)
+          ? metadata.groundingChunks
+          : [];
+
+        const seen = new Set();
+        return rawList
+          .map((item) => ({
+            uri: item && item.web && item.web.uri,
+            title: item && item.web && item.web.title
+          }))
+          .filter((src) => {
+            if (!src.uri || !src.title || seen.has(src.uri)) return false;
+            seen.add(src.uri);
+            return true;
+          })
+          .slice(0, 3);
       }
 
       function parseAiStructuredReply(rawReply, userInput) {
@@ -4879,7 +4906,6 @@
           ? `小幫手目前記得你的條件是「${profile.summaryText}」，隨時可以繼續問我適合的補助、實習或交換計畫喔！`
           : '你可以直接告訴我你的「科系年級」（例如：經研碩一、機械一）或「想找實習、交換還是獎學金」，小幫手馬上為你精準配對！';
 
-        // 1. 優先處理禮貌打招呼（必須排在單字防呆之前，避免單字「嗨」被誤判）
         if (/^(嗨|嘿|哈囉|哈摟|你好|您好|安安|早安|午安|晚安|hi|hello|hey)[!！~～。\s]*$/i.test(raw)) {
           return {
             text: `哈囉你好！很高興為你服務 😊\n\n${nextStepHint}`,
@@ -4888,7 +4914,6 @@
           };
         }
 
-        // 2. 優先處理道謝與確認
         if (/^(謝謝|感謝|多謝|太感謝了|懂了|了解|明白了|ok|okay|thanks|thank you)[!！~～。\s]*$/i.test(raw)) {
           return {
             text: `不客氣！很高興能幫上忙 😊 如果之後想到任何修課學分抵免或海外補助細節，隨時都可以再問小幫手喔！`,
@@ -4897,7 +4922,6 @@
           };
         }
 
-        // 3. 單一無意義字元防呆
         if (raw.length === 1) {
           return {
             text: `哈囉！看到你輸入了「${raw}」，是不是不小心按到了呢？\n\n${nextStepHint}`,
@@ -4906,7 +4930,6 @@
           };
         }
 
-        // 4. 網頁功能與使用教學
         if (/怎麼用|如何使用|網站.*功能|網頁.*功能|教學|怎麼篩選|怎麼比較/.test(q)) {
           return {
             text:
@@ -4919,7 +4942,6 @@
           };
         }
 
-        // 5. 身分與人物查證（嚴格零捏造）
         if (/你是誰|你叫什麼|真人|機器人|ai嗎|幾歲|在哪裡/.test(q)) {
           return {
             text: `我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖，專門幫同學整理臺灣與馬來西亞之間的交換、雙聯、海外實習與政府補助資訊！\n\n${nextStepHint}`,
@@ -4948,7 +4970,6 @@
           };
         }
 
-        // 6. 依據最新對話記憶與領域權重配對最適合的 3 項官方計畫
         const activeTags = profile.tags.length > 0 ? profile.tags : currentTurn.tags;
         const domain = profile.domainKey || currentTurn.domainKey;
 
@@ -5021,13 +5042,13 @@
         const systemInstructionText = [
           '你是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手（一律自稱「小幫手」，嚴禁使用「學姊」「學長姐」）。',
           '【最高原則一 — 嚴格事實查核、絕對禁止腦補與捏造】：',
-          '1. 回答任何人物、單位、計畫補助或法規問題時，只能依據「平台 18 項官方計畫資料庫」或「Google Search 搜尋到的真實公開資料」作答。',
-          '2. 絕對不可編造不存在的職稱、協會或頭銜！如果資料庫與 Google Search 都查無此人或無確切公開資訊（例如諮詢表單範例裡的虛擬人名「陳硯周」，或一般非公眾人物），必須坦誠回答「小幫手在官方資料庫與公開網路資訊中查無此人的相關紀錄」，嚴禁猜測或瞎編。',
+          '1. 回答任何人物、單位、計畫補助或法規問題時，只能依據「平台 18 項官方計畫資料庫」或確切公開事實作答。',
+          '2. 絕對不可編造不存在的職稱、協會或頭銜！如果資料庫與確切公開知識中查無此人（例如諮詢表單範例裡的虛擬人名「陳硯周」，或一般非公眾人物），必須坦誠回答「小幫手在官方資料庫與公開資訊中查無此人的相關紀錄」，嚴禁猜測或瞎編。',
           '3. 輸出格式請保持乾淨自然純文字，不要使用 ** 或 ### 等原始 Markdown 符號。',
           '【最高原則二 — 精準理解使用者系所與上下文】：',
           '4. 務必精準辨識臺灣大學生與研究生的系所簡稱，絕不可張冠李戴！例如：「經研碩一」是「經濟學研究所碩士一年級」、「企研」是「企業管理研究所」、「資工所」是「資訊工程研究所」、「電信所」是「電信工程研究所」、「生醫所」是「生物醫學研究所」、「法研所」是「法律學研究所」、「政研所」是「政治學研究所」、「機械一」是「機械系大一」。',
           '5. 若使用者糾正之前的理解，請立即誠懇致歉並完全以使用者最新說明的系所年級為準。',
-          '6. 無論使用者提出一般閒聊、人物查詢、馬來西亞生活疑問，或具體申請流程追問，都必須正面針對當下這句話自然回答；不要每次都機械式貼出 3 點清單。',
+          '6. 無論使用者提出一般閒聊、流行文化（如 5566）、人物查詢、馬來西亞生活疑問，或具體申請流程追問，都必須正面針對當下這句話自然回答；不要每次都機械式貼出 3 點清單。',
           '7. 僅當使用者提供背景尋求建議或要求推薦計畫時，才從下方 18 項官方計畫中挑出最貼合的 2～3 項說明理由，並在回覆最末行附上隱藏標記（使用者畫面會自動轉為卡片按鈕）：',
           '   [PROGRAMS: id1, id2, id3]',
           `   [TAGS: tag1, tag2]（可用標籤：${validTagSummary}）`,
@@ -5045,7 +5066,7 @@
             parts: [{ text: systemInstructionText }]
           },
           generationConfig: {
-            temperature: 0.15
+            temperature: 0.2
           }
         };
 
@@ -5060,35 +5081,14 @@
             : '';
 
           if (!rawReply.trim()) {
-            throw new Error('Empty Gemini response');
-          }
-
-          // 提取 Google Search Grounding 參考來源（若有使用搜尋驗證）
-          let sources = [];
-          const groundingMetadata = candidate && candidate.groundingMetadata;
-          if (groundingMetadata) {
-            if (Array.isArray(groundingMetadata.groundingAttributions)) {
-              sources = groundingMetadata.groundingAttributions
-                .map((attr) => ({
-                  uri: attr.web && attr.web.uri,
-                  title: attr.web && attr.web.title
-                }))
-                .filter((s) => s.uri && s.title);
-            } else if (Array.isArray(groundingMetadata.groundingChunks)) {
-              sources = groundingMetadata.groundingChunks
-                .map((chunk) => ({
-                  uri: chunk.web && chunk.web.uri,
-                  title: chunk.web && chunk.web.title
-                }))
-                .filter((s) => s.uri && s.title);
-            }
+            throw new Error('Gemini 回傳內容為空');
           }
 
           const parsed = parseAiStructuredReply(rawReply, userInput);
           if (!parsed.text) {
-            throw new Error('Empty parsed text');
+            throw new Error('Gemini 解析後內容為空');
           }
-          parsed.sources = sources.slice(0, 3);
+          parsed.sources = extractGroundingSources(candidate);
           return parsed;
         } catch (err) {
           clearTimeout(timeoutId);
@@ -5609,24 +5609,6 @@
         // AI 小幫手事件
         document.getElementById('aiFloatingBtn').addEventListener('click', () => toggleAiPanel());
         document.getElementById('btnAiClose').addEventListener('click', () => toggleAiPanel(false));
-        document.getElementById('btnAiKey').addEventListener('click', () => {
-          const keyBar = document.getElementById('aiKeyBar');
-          const keyInput = document.getElementById('aiApiKeyInput');
-          if (!keyBar) return;
-          const isHidden = keyBar.style.display === 'none' || !keyBar.style.display;
-          keyBar.style.display = isHidden ? 'flex' : 'none';
-          if (isHidden && keyInput) {
-            keyInput.value = state.customGeminiApiKey || '';
-            keyInput.focus();
-          }
-        });
-        document.getElementById('btnSaveAiKey').addEventListener('click', () => {
-          const keyInput = document.getElementById('aiApiKeyInput');
-          const keyBar = document.getElementById('aiKeyBar');
-          state.customGeminiApiKey = keyInput ? keyInput.value.trim() : '';
-          if (keyBar) keyBar.style.display = 'none';
-          showToast(state.customGeminiApiKey ? '已套用自訂 Gemini API Key！' : '已恢復預設連線設定');
-        });
         document.getElementById('btnAiReset').addEventListener('click', () => {
           resetAiChat();
           showToast('已重置 AI 小幫手對話與記憶');
