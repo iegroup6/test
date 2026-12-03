@@ -1126,7 +1126,262 @@
       text-decoration: underline;
     }
 
-    /* ==================== 3B. 計畫總覽 ALL PROGRAMS（底線頁籤 + 3欄卡片） ==================== */
+    /* ==================== 3B. 申請時程總覽 TIMELINE（低飽和度未來 12 個月甘特圖） ==================== */
+    .timeline-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-pill {
+      width: 18px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .legend-pill-urgent {
+      background-color: #EBD8DA;
+    }
+
+    .legend-pill-announced {
+      background-color: #CBD5E8;
+    }
+
+    .legend-pill-approx {
+      background-color: #FFFFFF;
+      border: 1.5px dashed #94A3B8;
+    }
+
+    .legend-pill-rolling {
+      background-color: #EEF2F6;
+      border: 1px solid #DCE3EC;
+    }
+
+    .timeline-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timeline-pill-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timeline-pill-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .timeline-pill-btn.is-active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .timeline-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .gantt-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .gantt-table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .gantt-table thead tr {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+    }
+
+    .gantt-table tbody tr {
+      border-bottom: 1px solid #F1F5F9;
+      transition: background-color 0.14s ease;
+    }
+
+    .gantt-table tbody tr:hover {
+      background-color: #FAFCFF;
+    }
+
+    .gantt-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .gantt-col-name {
+      width: 245px;
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background-color: #FFFFFF;
+      padding: 13px 16px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .gantt-table tbody tr:hover .gantt-col-name {
+      background-color: #FAFCFF;
+    }
+
+    .gantt-month-th {
+      padding: 12px 2px;
+      text-align: center;
+      vertical-align: top;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .gantt-month-th.is-current-month {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .gantt-year-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .gantt-prog-link {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .gantt-prog-link:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    .gantt-cell {
+      position: relative;
+      height: 52px;
+      padding: 0 4px;
+      vertical-align: middle;
+    }
+
+    .gantt-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px dashed #E2E8F0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gantt-bar {
+      position: relative;
+      z-index: 1;
+      height: 22px;
+      width: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0 8px;
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .gantt-bar:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.97);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .gantt-pill-urgent {
+      background-color: #EBD8DA;
+      color: #7C4D52;
+    }
+
+    .gantt-pill-announced-short {
+      background-color: #CBD5E8;
+      color: #3D4F6F;
+    }
+
+    .gantt-pill-announced-long {
+      background-color: #D9D2E9;
+      color: #4E436B;
+    }
+
+    .gantt-pill-announced-intern {
+      background-color: #C7DFDA;
+      color: #335852;
+    }
+
+    .gantt-pill-approx {
+      background-color: #FFFFFF;
+      border: 1.5px dashed #94A3B8;
+      color: #475569;
+    }
+
+    .gantt-pill-rolling {
+      background-color: #EEF2F6;
+      border: 1px solid #DCE3EC;
+      color: #475569;
+    }
+
+    @media (max-width: 640px) {
+      .gantt-col-name {
+        width: 185px;
+        padding: 11px 12px;
+      }
+    }
+
+    /* ==================== 3C. 計畫總覽 ALL PROGRAMS（底線頁籤 + 3欄卡片） ==================== */
     .tabs-bar-wrap {
       border-bottom: 1px solid var(--border);
       margin-bottom: 22px;
@@ -2745,7 +3000,40 @@
         <div id="recommendedGrid" class="recommended-grid"></div>
       </section>
 
-      <!-- 3B. 計畫總覽 ALL PROGRAMS（分類底線頁籤 + 3 欄卡片，一律依契合度由高到低） -->
+      <!-- 3B. 申請時程總覽 TIMELINE（低飽和度未來 12 個月甘特圖） -->
+      <section id="timelineSection" class="section-block" aria-labelledby="timelineTitle">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="timelineTitle" class="section-title-zh">申請時程總覽</h2>
+            <span class="section-title-en">TIMELINE</span>
+          </div>
+          <div class="section-status" style="color:var(--text-muted); font-weight:600;">
+            <span>以未來 12 個月、月份層級呈現；實際收件日請以詳情與官方公告為準</span>
+          </div>
+        </div>
+
+        <div class="timeline-top-bar">
+          <div class="timeline-legend">
+            <span class="legend-item"><span class="legend-pill legend-pill-urgent"></span>1–3 個月內即將截止</span>
+            <span class="legend-item"><span class="legend-pill legend-pill-announced"></span>公告所載申請／截止月份</span>
+            <span class="legend-item"><span class="legend-pill legend-pill-approx"></span>約略時段（春季／秋季梯次）</span>
+            <span class="legend-item"><span class="legend-pill legend-pill-rolling"></span>全年或每學期開放</span>
+          </div>
+
+          <div id="timelineModuleFilter" class="timeline-filter-group">
+            <button type="button" data-tl-mod="all" class="timeline-pill-btn is-active">全部</button>
+            <button type="button" data-tl-mod="short" class="timeline-pill-btn">短期研習</button>
+            <button type="button" data-tl-mod="long" class="timeline-pill-btn">長期交換</button>
+            <button type="button" data-tl-mod="intern" class="timeline-pill-btn">海外實習</button>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div id="timelineGanttContainer" class="gantt-scroll-wrap"></div>
+        </div>
+      </section>
+
+      <!-- 3C. 計畫總覽 ALL PROGRAMS（分類底線頁籤 + 3 欄卡片，一律依契合度由高到低） -->
       <section class="section-block" aria-labelledby="directoryTitle">
         <div class="section-header">
           <div class="section-title-group">
@@ -3647,6 +3935,99 @@
         { query: '大一', tag: '新生可關注' }
       ];
 
+      const PROGRAM_TIMELINE_SCHEDULES = {
+        'taiwan-fellowship': {
+          rank: 1,
+          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
+        },
+        'monash-malaysia-exchange': {
+          rank: 2,
+          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
+        },
+        'nottingham-malaysia-exchange': {
+          rank: 3,
+          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
+        },
+        'moe-xuehai-xizhu': {
+          rank: 4,
+          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
+        },
+        'asia-yungshin-ai-intern': {
+          rank: 5,
+          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
+        },
+        'moea-trade-vanguard': {
+          rank: 6,
+          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
+        },
+        'astw-youth-forum': {
+          rank: 7,
+          entries: [
+            { months: [3, 4, 5], label: '約 3–5 月', type: 'approx' },
+            { months: [9, 10, 11], label: '約 9–11 月', type: 'approx' }
+          ]
+        },
+        'yda-nsb-deep-study': {
+          rank: 8,
+          entries: [{ months: [3, 4], label: '3–4 月', type: 'announced' }]
+        },
+        'um-partner-exchange': {
+          rank: 9,
+          entries: [
+            { months: [3], label: '3 月', type: 'announced' },
+            { months: [10], label: '10 月', type: 'announced' }
+          ]
+        },
+        'usm-utm-stem-exchange': {
+          rank: 10,
+          entries: [
+            { months: [3], label: '3 月', type: 'announced' },
+            { months: [9], label: '9 月', type: 'announced' }
+          ]
+        },
+        'moe-xuehai-zhumeng': {
+          rank: 11,
+          entries: [
+            { months: [3], label: '3 月', type: 'announced' },
+            { months: [9], label: '9 月', type: 'announced' }
+          ]
+        },
+        'kl-architecture-design-intern': {
+          rank: 12,
+          entries: [
+            { months: [3], label: '3 月', type: 'announced' },
+            { months: [10], label: '10 月', type: 'announced' }
+          ]
+        },
+        'um-summer-research': {
+          rank: 13,
+          entries: [{ months: [4], label: '4 月', type: 'announced' }]
+        },
+        'ipoh-creative-placemaking': {
+          rank: 14,
+          entries: [{ months: [4], label: '4 月', type: 'announced' }]
+        },
+        'moe-nsb-elite-workshop': {
+          rank: 15,
+          entries: [
+            { months: [2, 3], label: '約 2–3 月', type: 'approx' },
+            { months: [9, 10], label: '約 9–10 月', type: 'approx' }
+          ]
+        },
+        'youth-dream-fund': {
+          rank: 16,
+          entries: [{ months: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], label: '依年度梯次公告（全年分梯）', type: 'rolling' }]
+        },
+        'utar-exchange-program': {
+          rank: 17,
+          entries: [{ months: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], label: '每學期開放申請', type: 'rolling' }]
+        },
+        'teep-iipp-tm-intern': {
+          rank: 18,
+          entries: [{ months: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], label: '全年滾動式申請', type: 'rolling' }]
+        }
+      };
+
       const INITIAL_AI_MESSAGE = {
         role: 'bot',
         text: '哈囉！我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖\n你可以直接輸入你的「科系年級」（例如：公領一、經研碩一、機械一、生物系大三），或詢問「簽證辦理、免雅思計畫、補助金額比較、馬來西亞生活費」，小幫手都會為你精準解答與配對！',
@@ -3661,6 +4042,7 @@
         searchQuery: '',
         activeChip: null,
         activeModule: 'all',
+        timelineModule: 'all',
         compareIds: [],
         activeDetailId: null,
         consultReturnContext: null,
@@ -3750,7 +4132,6 @@
       function textContainsToken(normalizedText, tok) {
         if (!tok) return false;
         if (tok === '大馬') return true;
-        // 英文與數字代碼（如 AI、UM、UTAR）必須符合獨立詞界，避免誤抓 Taiwan 中的 "ai"
         if (/^[a-z0-9]+$/.test(tok)) {
           const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const boundaryRegex = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
@@ -3785,7 +4166,6 @@
         return tokens.every((tok) => {
           if (textContainsToken(searchable, tok)) return true;
 
-          // 針對無空格的 4 字以上純中文複合詞（例如「馬來亞交換」、「生物實習」），進行多詞覆蓋度比對
           if (/^[\u4e00-\u9fa5]{4,}$/.test(tok)) {
             const covered = new Array(tok.length).fill(false);
             for (let len = 3; len >= 2; len--) {
@@ -4000,7 +4380,7 @@
         state.acHighlightIndex = -1;
       }
 
-      /* ==================== 6. 主畫面視圖渲染（推薦區 + 計畫總覽 + 比較列） ==================== */
+      /* ==================== 6. 主畫面視圖渲染（推薦區 + 甘特圖 + 計畫總覽 + 比較列） ==================== */
       function renderActiveInterestsBar() {
         const bar = document.getElementById('activeInterestsBar');
         const navBadge = document.getElementById('navInterestBadge');
@@ -4248,16 +4628,45 @@
                     <div class="card-subsidy-text">${escapeHtml(prog.subsidy)}</div>
                   </div>
 
-                  <p class="card-elig-summary"><strong>申請對象：</strong>${escapeHtml(prog.eligibilityShort)}</p>
+                  <p class="card-elig-summary">${escapeHtml(prog.eligibilityShort)}</p>
                 </div>
 
                 <div class="card-actions">
-                  <button type="button" class="btn btn-outline" data-open-detail="${prog.id}">查看申請重點</button>
-                  <a href="${escapeHtml(prog.url)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(prog.url)}" data-ext-title="${escapeHtml(prog.title)}" class="btn btn-primary external-link-trigger">前往官方網站 ↗</a>
+                  <button type="button" class="btn btn-outline" data-open-detail="${prog.id}">申請重點</button>
+                  <a href="${escapeHtml(prog.url)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(prog.url)}" data-ext-title="${escapeHtml(prog.title)}" class="btn btn-primary external-link-trigger">官方網站 ↗</a>
                 </div>
               </article>`;
           })
           .join('');
+      }
+
+      function renderSearchLiveStatus() {
+        const statusEl = document.getElementById('searchLiveStatus');
+        if (!statusEl) return;
+
+        const hasQuery = Boolean(state.searchQuery.trim());
+        const hasChip = Boolean(state.activeChip);
+        if (!hasQuery && !hasChip) {
+          statusEl.classList.remove('is-visible');
+          statusEl.innerHTML = '';
+          return;
+        }
+
+        const matchedCount = filterPrograms(true).length;
+        const chipNames = {
+          freshman: '大一即可關注',
+          'high-grant': '月領高額補助',
+          'corp-intern': '台商海外實習',
+          'urgent-sprint': '1–3 個月內即將截止'
+        };
+        const parts = [];
+        if (hasQuery) parts.push(`關鍵字「${escapeHtml(state.searchQuery.trim())}」`);
+        if (hasChip) parts.push(`快篩「${chipNames[state.activeChip] || state.activeChip}」`);
+
+        statusEl.innerHTML = `
+          <span>🔍 目前篩選（${parts.join(' ＋ ')}）：共找到 <strong>${matchedCount}</strong> 項符合計畫</span>
+          <button type="button" id="btnInlineClearFilter" class="btn-text-action" style="padding:0;">清除篩選 ✕</button>`;
+        statusEl.classList.add('is-visible');
       }
 
       function renderCompareDock() {
@@ -4265,73 +4674,199 @@
         const countEl = document.getElementById('compareDockCount');
         const namesEl = document.getElementById('compareDockNames');
         const openBtn = document.getElementById('btnOpenCompareModal');
-        const detailCompareBtn = document.getElementById('btnDetailToggleCompare');
-
-        if (detailCompareBtn && state.activeDetailId) {
-          const isDetailCompared = state.compareIds.includes(state.activeDetailId);
-          detailCompareBtn.textContent = isDetailCompared ? '✓ 已加入比較' : '＋ 加入比較';
-          detailCompareBtn.classList.toggle('btn-soft', isDetailCompared);
-          detailCompareBtn.classList.toggle('btn-outline', !isDetailCompared);
-        }
-
         if (!dock || !countEl || !namesEl || !openBtn) return;
 
         const count = state.compareIds.length;
-        if (count === 0) {
-          dock.classList.remove('is-visible');
-          return;
-        }
+        dock.classList.toggle('is-visible', count > 0);
+        if (count === 0) return;
 
-        dock.classList.add('is-visible');
         countEl.textContent = `${count}/3`;
-
-        const selectedTitles = state.compareIds
+        const titles = state.compareIds
           .map((id) => {
             const p = PROGRAMS.find((item) => item.id === id);
             return p ? p.title : '';
           })
           .filter(Boolean);
-        namesEl.textContent = selectedTitles.join(' ｜ ');
-
+        namesEl.textContent = titles.join('、');
         openBtn.classList.toggle('is-disabled', count < 2);
-        openBtn.textContent = count < 2 ? '再選 1 項可並排比較' : `並排比較 (${count}) →`;
       }
 
-      function renderSearchLiveStatus() {
-        const statusBar = document.getElementById('searchLiveStatus');
-        if (!statusBar) return;
+      function getRolling12Months() {
+        const now = new Date();
+        const startYear = now.getFullYear();
+        const startMonth = now.getMonth() + 1;
+        const result = [];
 
-        const q = state.searchQuery.trim();
-        const chipLabels = {
-          freshman: '大一即可關注',
-          'high-grant': '月領高額補助',
-          'corp-intern': '台商海外實習',
-          'urgent-sprint': '1–3 個月內即將截止'
-        };
+        for (let i = 0; i < 12; i++) {
+          const total = startMonth - 1 + i;
+          const year = startYear + Math.floor(total / 12);
+          const month = (total % 12) + 1;
+          result.push({
+            index: i,
+            year,
+            month,
+            label: `${month}月`,
+            yearSub: i === 0 || month === 1 ? String(year) : '',
+            isCurrent: i === 0
+          });
+        }
+        return result;
+      }
 
-        if (!q && !state.activeChip) {
-          statusBar.classList.remove('is-visible');
-          statusBar.innerHTML = '';
+      function buildRollingGanttSlots(entries, rollingMonths) {
+        const slots = new Array(12).fill(null);
+        const monthToIndex = new Map();
+        rollingMonths.forEach((rm) => monthToIndex.set(rm.month, rm.index));
+
+        (entries || []).forEach((entry) => {
+          const indices = (entry.months || [])
+            .map((m) => monthToIndex.get(m))
+            .filter((idx) => typeof idx === 'number')
+            .sort((a, b) => a - b);
+
+          if (indices.length === 0) return;
+
+          let ptr = 0;
+          while (ptr < indices.length) {
+            const startIdx = indices[ptr];
+            let span = 1;
+            while (ptr + span < indices.length && indices[ptr + span] === startIdx + span) {
+              span++;
+            }
+
+            if (!slots[startIdx]) {
+              slots[startIdx] = {
+                span,
+                label: entry.label,
+                type: entry.type
+              };
+              for (let k = 1; k < span; k++) {
+                slots[startIdx + k] = 'occupied';
+              }
+            }
+            ptr += span;
+          }
+        });
+
+        return slots;
+      }
+
+      function renderTimeline() {
+        const section = document.getElementById('timelineSection');
+        const container = document.getElementById('timelineGanttContainer');
+        if (!section || !container) return;
+
+        const hasPreference = state.selectedInterests.length > 0;
+        const baseFiltered = filterPrograms(true).sort((a, b) => {
+          if (hasPreference) {
+            const ma = calculateProgramMatch(a);
+            const mb = calculateProgramMatch(b);
+            if (mb.percent !== ma.percent) return mb.percent - ma.percent;
+          }
+          const ra = (PROGRAM_TIMELINE_SCHEDULES[a.id] && PROGRAM_TIMELINE_SCHEDULES[a.id].rank) || a.defaultOrder;
+          const rb = (PROGRAM_TIMELINE_SCHEDULES[b.id] && PROGRAM_TIMELINE_SCHEDULES[b.id].rank) || b.defaultOrder;
+          return ra - rb;
+        });
+
+        if (baseFiltered.length === 0) {
+          section.classList.add('is-hidden');
+          return;
+        }
+        section.classList.remove('is-hidden');
+
+        const rows = baseFiltered.filter(
+          (p) => state.timelineModule === 'all' || p.module === state.timelineModule
+        );
+
+        if (rows.length === 0) {
+          container.innerHTML =
+            '<div style="padding:28px; text-align:center; font-size:13px; color:var(--text-muted);">目前分類下無符合搜尋條件的時程資料，請切換上方類別檢視。</div>';
           return;
         }
 
-        const matchedTotal = filterPrograms(true).length;
-        const conditions = [];
-        if (q) conditions.push(`關鍵字「${escapeHtml(q)}」`);
-        if (state.activeChip && chipLabels[state.activeChip]) {
-          conditions.push(`快篩「${chipLabels[state.activeChip]}」`);
-        }
+        const rollingMonths = getRolling12Months();
+        const colgroupHtml = `
+          <colgroup>
+            <col style="width:245px;" />
+            ${rollingMonths.map(() => '<col />').join('')}
+          </colgroup>`;
 
-        statusBar.innerHTML = `
-          <span>目前篩選條件：${conditions.join(' ＋ ')}（共找到 ${matchedTotal} 項符合計畫）</span>
-          <button type="button" id="btnInlineClearFilter" class="btn-text-action" style="padding:0;">清除篩選 ×</button>`;
-        statusBar.classList.add('is-visible');
+        const headerCells = rollingMonths
+          .map(
+            (rm) => `
+              <th class="gantt-month-th ${rm.isCurrent ? 'is-current-month' : ''}">
+                <span>${rm.label}</span>
+                ${rm.yearSub ? `<span class="gantt-year-sub">${rm.yearSub}</span>` : ''}
+              </th>`
+          )
+          .join('');
+
+        const bodyRows = rows
+          .map((prog) => {
+            const sched = PROGRAM_TIMELINE_SCHEDULES[prog.id] || {
+              entries: [{ months: [3, 9], label: '依公告', type: 'announced' }]
+            };
+            const slots = buildRollingGanttSlots(sched.entries, rollingMonths);
+
+            let cellsHtml = '';
+            for (let i = 0; i < 12; i++) {
+              const slot = slots[i];
+              if (slot === 'occupied') continue;
+
+              if (!slot) {
+                cellsHtml += '<td class="gantt-cell"></td>';
+                continue;
+              }
+
+              let pillClass = 'gantt-pill-announced-short';
+              if (slot.type === 'urgent') {
+                pillClass = 'gantt-pill-urgent';
+              } else if (slot.type === 'approx') {
+                pillClass = 'gantt-pill-approx';
+              } else if (slot.type === 'rolling') {
+                pillClass = 'gantt-pill-rolling';
+              } else if (prog.module === 'long') {
+                pillClass = 'gantt-pill-announced-long';
+              } else if (prog.module === 'intern') {
+                pillClass = 'gantt-pill-announced-intern';
+              }
+
+              cellsHtml += `
+                <td colspan="${slot.span}" class="gantt-cell">
+                  <div class="gantt-bar ${pillClass}" data-open-detail="${prog.id}" title="${escapeHtml(prog.title)}（${escapeHtml(prog.deadline)}）">
+                    ${escapeHtml(slot.label)}
+                  </div>
+                </td>`;
+            }
+
+            return `
+              <tr>
+                <td class="gantt-col-name">
+                  <span class="gantt-prog-link" data-open-detail="${prog.id}" title="${escapeHtml(prog.title)}">${escapeHtml(prog.title)}</span>
+                </td>
+                ${cellsHtml}
+              </tr>`;
+          })
+          .join('');
+
+        container.innerHTML = `
+          <table class="gantt-table">
+            ${colgroupHtml}
+            <thead>
+              <tr>
+                <th class="gantt-col-name" aria-label="計畫名稱"></th>
+                ${headerCells}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>`;
       }
 
       function renderAllViews() {
         renderSearchLiveStatus();
         renderActiveInterestsBar();
         renderRecommended();
+        renderTimeline();
         renderDirectory();
         renderCompareDock();
       }
@@ -4795,7 +5330,6 @@
         const isCorrection = /不是|明明是|哪裡看出|搞錯|說錯|更正|糾正/.test(raw);
         const numMap = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六' };
 
-        // 1. 優先解析研究所簡稱與年級（例如：經研碩一、企研碩二、資工所博一）
         const gradGradeMatch = cleaned.match(/(碩[一二三四1-4]|博[一二三四五六七1-7]|碩士班?|博士班?|研究生)/);
         if (gradGradeMatch) {
           const g = gradGradeMatch[1];
@@ -4828,7 +5362,6 @@
           }
         }
 
-        // 2. 解析大學部系級簡稱（例如：公領一、機械一、政治五、歷史四、資工大二、生物系大三）
         if (!deptLabel) {
           for (const [shortKey, fullDept] of Object.entries(DEPT_SHORT_MAP)) {
             const abbrGradeRegex = new RegExp(`${shortKey}(?:學?系|組|學院)?(?:大)?([一二三四五六1-6])(?:年級)?`);
@@ -4846,7 +5379,6 @@
           }
         }
 
-        // 3. 通用型「[2~4字系名] + [大一~大六 / 一~六]」智慧補捉（確保任何冷門或新設科系簡稱如「公領一」「視傳二」都能直接辨識）
         if (!deptLabel) {
           const genericAbbrGrade = cleaned.match(/^([\u4e00-\u9fa5]{2,4})(?:學?系|組)?(?:大)?([一二三四五六1-6])(?:年級)?(?:$|[\s,，。！!？?])/);
           if (genericAbbrGrade && !NON_DEPT_GRADE_WORDS.test(genericAbbrGrade[1])) {
@@ -4872,7 +5404,6 @@
           }
         }
 
-        // 4. 解析需求標籤
         const tags = [];
         const domainKey = classifyAcademicDomain(deptLabel || cleaned);
 
@@ -4949,7 +5480,6 @@
 
         recent.forEach((msg) => {
           const role = msg.role === 'user' ? 'user' : 'model';
-          // 確保對話歷史的第一則訊息必須是 user（符合 Gemini API 嚴格多輪對話規範）
           if (contents.length === 0 && role !== 'user') return;
 
           const last = contents[contents.length - 1];
@@ -4997,7 +5527,6 @@
 
               lastError = new Error(`HTTP ${response.status}`);
 
-              // 若無金鑰或參數不支援（400 / 403），立即切換至內建智能知識庫，不浪費等待時間
               if (response.status === 400 || response.status === 403) {
                 break;
               }
@@ -5113,7 +5642,6 @@
           };
         }
 
-        // 1. 網頁導覽與使用教學
         if (/怎麼用|如何使用|網站.*功能|網頁.*功能|教學|怎麼篩選|怎麼比較/.test(q)) {
           return {
             text:
@@ -5126,7 +5654,6 @@
           };
         }
 
-        // 2. 簽證與入境規定 FAQ
         if (/簽證|visa|emgs|入境|護照|mdac|居留/.test(q)) {
           return {
             text:
@@ -5138,7 +5665,6 @@
           };
         }
 
-        // 3. 免雅思／免托福／語言門檻 FAQ
         if (/雅思|托福|多益|英檢|英文門檻|語言門檻|免雅思|沒雅思|無雅思|不會英文/.test(q)) {
           return {
             text:
@@ -5151,7 +5677,6 @@
           };
         }
 
-        // 4. 學分抵免與原校學費規則 FAQ
         if (/學分|抵免|原校學費|繳學費|雙聯|延畢/.test(q)) {
           return {
             text:
@@ -5163,7 +5688,6 @@
           };
         }
 
-        // 5. 馬來西亞物價、生活費、氣候、文化安全 FAQ
         if (/生活費|物價|住宿|安全|氣候|天氣|飲食|清真|馬幣|語言環境|生活/.test(q)) {
           return {
             text:
@@ -5176,7 +5700,6 @@
           };
         }
 
-        // 6. 補助金額比較與疊加攻略 FAQ
         if (/補助最多|哪個補助|錢最多|金額|生活津貼|疊加|獎學金比較/.test(q)) {
           return {
             text:
@@ -5189,7 +5712,6 @@
           };
         }
 
-        // 7. 針對上一輪推薦計畫的追問指代（例如：「這幾個怎麼選」「第一個適合我嗎」）
         if (
           state.lastRecommendedIds.length > 0 &&
           /這幾個|上面|剛才|第一個|第二個|第三個|比較推薦哪個|怎麼選/.test(q) &&
@@ -5538,13 +6060,11 @@
 
       /* ==================== 10. 事件綁定與初始化 ==================== */
       function bindEvents() {
-        // 頁首按鈕
         document.getElementById('btnOpenOnboarding').addEventListener('click', openOnboardingModal);
         document.getElementById('btnOpenConsult').addEventListener('click', () => {
           openConsultModal('尚未確定，想請團隊協助評估', null);
         });
 
-        // 搜尋框與自動完成下拉
         const searchInput = document.getElementById('searchInput');
         const btnClearSearch = document.getElementById('btnClearSearch');
         const searchWrap = document.getElementById('searchInputWrap');
@@ -5631,7 +6151,6 @@
           }
         });
 
-        // 情境快篩膠囊
         document.getElementById('quickFilterBar').addEventListener('click', (e) => {
           const chipBtn = e.target.closest('.quick-chip');
           if (!chipBtn) return;
@@ -5643,7 +6162,6 @@
           renderAllViews();
         });
 
-        // 分類底線頁籤
         document.getElementById('moduleTabsBar').addEventListener('click', (e) => {
           const tabBtn = e.target.closest('.tab-btn');
           if (!tabBtn) return;
@@ -5654,21 +6172,33 @@
           renderDirectory();
         });
 
-        // 重設所有篩選按鈕
+        document.getElementById('timelineModuleFilter').addEventListener('click', (e) => {
+          const pillBtn = e.target.closest('.timeline-pill-btn');
+          if (!pillBtn) return;
+          state.timelineModule = pillBtn.getAttribute('data-tl-mod') || 'all';
+          document.querySelectorAll('.timeline-pill-btn').forEach((btn) => {
+            btn.classList.toggle('is-active', btn === pillBtn);
+          });
+          renderTimeline();
+        });
+
         document.getElementById('btnResetAll').addEventListener('click', () => {
           state.searchQuery = '';
           state.activeChip = null;
           state.activeModule = 'all';
+          state.timelineModule = 'all';
           searchInput.value = '';
           btnClearSearch.classList.remove('is-visible');
           document.querySelectorAll('.quick-chip').forEach((btn) => btn.classList.remove('is-active'));
           document.querySelectorAll('.tab-btn').forEach((btn) => {
             btn.classList.toggle('is-active', btn.getAttribute('data-module') === 'all');
           });
+          document.querySelectorAll('.timeline-pill-btn').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.getAttribute('data-tl-mod') === 'all');
+          });
           renderAllViews();
         });
 
-        // 全域委派點擊（詳情開啟、比較切換、外部連結確認、興趣標籤移除）
         document.addEventListener('click', (e) => {
           const inlineClearBtn = e.target.closest('#btnInlineClearFilter');
           if (inlineClearBtn) {
@@ -5734,7 +6264,6 @@
           }
         });
 
-        // 興趣挑選引導彈窗事件
         document.getElementById('onboardingGrid').addEventListener('click', (e) => {
           const topicBtn = e.target.closest('.topic-card');
           if (!topicBtn) return;
@@ -5769,7 +6298,6 @@
           closeModal('onboardingModal');
         });
 
-        // 計畫詳情彈窗事件
         document.getElementById('btnDetailCloseX').addEventListener('click', () => closeModal('detailModal'));
         document.getElementById('btnDetailCloseBottom').addEventListener('click', () => closeModal('detailModal'));
 
@@ -5801,7 +6329,6 @@
           openConsultModal(prog ? prog.title : '尚未確定，想請團隊協助評估', returnCtx);
         });
 
-        // 諮詢彈窗事件
         document.getElementById('btnConsultCloseX').addEventListener('click', () => closeModal('consultModal'));
         document.getElementById('btnConsultDone').addEventListener('click', () => closeModal('consultModal'));
 
@@ -5813,7 +6340,6 @@
           document.getElementById('consultSuccessView').classList.add('is-visible');
         });
 
-        // 外部連結確認彈窗事件
         document.getElementById('btnExtCloseX').addEventListener('click', () => closeModal('externalConfirmModal'));
         document.getElementById('btnExtCancel').addEventListener('click', () => closeModal('externalConfirmModal'));
         document.getElementById('btnExtCopyUrl').addEventListener('click', () => {
@@ -5822,7 +6348,6 @@
           }
         });
 
-        // 並排比較浮動列與彈窗事件
         document.getElementById('btnOpenCompareModal').addEventListener('click', openCompareModal);
         document.getElementById('btnClearCompare').addEventListener('click', () => {
           state.compareIds = [];
@@ -5875,7 +6400,6 @@
           copyToClipboard(summaryLines.join('\n'), '已複製並排比較結果！');
         });
 
-        // 點擊彈窗遮罩空白處關閉與 ESC 鍵關閉
         document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
           backdrop.addEventListener('click', (e) => {
             if (e.target === backdrop) {
@@ -5896,7 +6420,6 @@
           }
         });
 
-        // AI 小幫手事件
         document.getElementById('aiFloatingBtn').addEventListener('click', () => toggleAiPanel());
         document.getElementById('btnAiClose').addEventListener('click', () => toggleAiPanel(false));
 
