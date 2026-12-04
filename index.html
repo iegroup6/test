@@ -1016,8 +1016,12 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 10px;
+    }
+
+    .top1-banner .compare-toggle-btn {
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
     }
 
     .rec-stack {
@@ -1064,6 +1068,13 @@
       gap: 10px;
     }
 
+    .rec-sub-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .rec-sub-title {
       margin: 6px 0 4px;
       font-size: 15px;
@@ -1097,8 +1108,8 @@
       border-top: 1px solid var(--bg-subtle);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -1763,9 +1774,9 @@
     }
 
     #onboardingModal { z-index: 60; }
-    #consultModal { z-index: 65; }
     #compareModal { z-index: 70; }
     #detailModal { z-index: 75; }
+    #consultModal { z-index: 80; }
     #externalConfirmModal { z-index: 85; }
 
     .modal-panel {
@@ -2955,7 +2966,7 @@
             aria-expanded="false"
             aria-autocomplete="list"
             aria-controls="searchAutocompleteList"
-            placeholder="模糊搜尋計畫、補助或關鍵字（例如：馬來亞大學、百億圓夢、永信AI、拉曼、大馬）"
+            placeholder="模糊搜尋計畫、補助或關鍵字（例如：馬來亞大學、百億圓夢、INGO實習、拉曼、大馬）"
           />
           <button type="button" id="btnClearSearch" class="search-clear-btn" aria-label="清除搜尋" title="清除搜尋">×</button>
 
@@ -3046,7 +3057,7 @@
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <polyline points="19 12 12 19 5 12"></polyline>
               </svg>
-              <span>排序方式：依契合度由高到低</span>
+              <span id="directorySortText">排序方式：依申請截止時程由近到遠（設定興趣後依契合度重排）</span>
             </span>
           </div>
         </div>
@@ -3086,24 +3097,30 @@
           </svg>
           <span>官方資料來源與申請入口</span>
         </div>
-        <span class="footer-updated">資料檢核更新：2026 年 11 月（共收錄 18 項臺馬交流計畫）</span>
+        <span class="footer-updated">資料檢核更新：2026 年 12 月（共收錄 18 項臺馬交流計畫）</span>
       </div>
 
       <div class="footer-links">
         <a href="https://taiwanfellowship.ncl.edu.tw/" target="_blank" rel="noopener noreferrer" data-ext-url="https://taiwanfellowship.ncl.edu.tw/" data-ext-title="外交部臺灣獎助金" class="footer-source-link external-link-trigger">
           <span>外交部臺灣獎助金</span><span>↗</span>
         </a>
-        <a href="https://twpathfinder.org/" target="_blank" rel="noopener noreferrer" data-ext-url="https://twpathfinder.org/" data-ext-title="青年百億海外圓夢基金" class="footer-source-link external-link-trigger">
+        <a href="https://twpathfinder.yda.gov.tw/" target="_blank" rel="noopener noreferrer" data-ext-url="https://twpathfinder.yda.gov.tw/" data-ext-title="青年百億海外圓夢基金" class="footer-source-link external-link-trigger">
           <span>青年百億海外圓夢基金</span><span>↗</span>
         </a>
         <a href="https://www.studyabroad.moe.gov.tw/" target="_blank" rel="noopener noreferrer" data-ext-url="https://www.studyabroad.moe.gov.tw/" data-ext-title="教育部學海計畫資訊網" class="footer-source-link external-link-trigger">
           <span>教育部學海計畫資訊網</span><span>↗</span>
         </a>
-        <a href="https://www.edutwmy.com/" target="_blank" rel="noopener noreferrer" data-ext-url="https://www.edutwmy.com/" data-ext-title="駐馬來西亞代表處教育組" class="footer-source-link external-link-trigger">
-          <span>駐馬代表處教育組</span><span>↗</span>
+        <a href="https://www.taiwanembassy.org/my/post/2947.html" target="_blank" rel="noopener noreferrer" data-ext-url="https://www.taiwanembassy.org/my/post/2947.html" data-ext-title="駐馬來西亞台北經濟文化辦事處教育組" class="footer-source-link external-link-trigger">
+          <span>駐馬來西亞台北經濟文化辦事處教育組</span><span>↗</span>
         </a>
         <a href="https://iyouth.yda.gov.tw" target="_blank" rel="noopener noreferrer" data-ext-url="https://iyouth.yda.gov.tw" data-ext-title="iYouth 青年國際圓夢平臺" class="footer-source-link external-link-trigger">
           <span>iYouth 青年國際圓夢平臺</span><span>↗</span>
+        </a>
+        <a href="https://youthtaiwan.mofa.gov.tw/News_Content.aspx?n=6240&s=112484" target="_blank" rel="noopener noreferrer" data-ext-url="https://youthtaiwan.mofa.gov.tw/News_Content.aspx?n=6240&s=112484" data-ext-title="外交部臺灣青年FUN眼世界（馬來西亞 MyAPEC）" class="footer-source-link external-link-trigger">
+          <span>外交部青年FUN眼世界（馬來西亞 MyAPEC）</span><span>↗</span>
+        </a>
+        <a href="https://www.ocac.gov.tw/ocac/Pages/VDetail.aspx?nodeid=3467&pid=498332" target="_blank" rel="noopener noreferrer" data-ext-url="https://www.ocac.gov.tw/ocac/Pages/VDetail.aspx?nodeid=3467&pid=498332" data-ext-title="僑務委員會臺灣青年海外搭僑計畫" class="footer-source-link external-link-trigger">
+          <span>僑務委員會海外搭僑計畫</span><span>↗</span>
         </a>
       </div>
 
@@ -3183,7 +3200,7 @@
     </div>
   </div>
 
-  <!-- ==================== 5C. 一對一申請諮詢彈窗 (z-index: 65) ==================== -->
+  <!-- ==================== 5C. 一對一申請諮詢彈窗 (z-index: 80，可疊加於詳情彈窗上方) ==================== -->
   <div id="consultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consultHeading">
     <div class="modal-panel modal-sm">
       <div class="modal-header">
@@ -3264,7 +3281,7 @@
 
       <div class="modal-footer" style="justify-content:flex-end;">
         <button type="button" id="btnExtCancel" class="btn btn-ghost">取消</button>
-        <a id="confirmExternalLink" href="https://www.studyabroad.moe.gov.tw/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">確認前往 ↗</a>
+        <a id="confirmExternalLink" href="https://www.studyabroad.moe.gov.tw/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-primary">確認前往 ↗</a>
       </div>
     </div>
   </div>
@@ -3456,7 +3473,7 @@
             '撰寫 1,500 字赴馬行動計畫書與預期社會影響力評估',
             '準備在學證明、基本英文能力說明或指導老師推薦意見'
           ],
-          url: 'https://twpathfinder.org/',
+          url: 'https://twpathfinder.yda.gov.tw/',
           keywords: '百億圓夢 圓夢基金 青年署 大一 全額補助 機票 築夢工場 海外翱翔 馬來西亞',
           interestTags: ['freshman', 'high-grant', 'short-forum']
         },
@@ -3488,30 +3505,30 @@
           interestTags: ['high-grant', 'short-forum', 'urgent-sprint']
         },
         {
-          id: 'astw-youth-forum',
+          id: 'ocac-overseas-bridge',
           defaultOrder: 3,
           module: 'short',
           moduleLabel: '短期學術與研習',
-          title: '臺馬青年永續與創新論壇（ASTW 交流營）',
-          organizer: '臺馬高等教育交流聯盟／駐馬代表處教育組協辦',
-          subsidy: '全額落地招待（食宿交通）與企業參訪補助',
-          subsidyDetail: '錄取學員享吉隆坡與檳城期間全額食宿、當地交通、論壇講義及科技園區參訪費用，僅需自理部分機票。',
-          deadline: '每年春季／秋季梯次開放',
+          title: '僑務委員會「臺灣青年海外搭僑計畫」（馬來西亞吉隆坡組）',
+          organizer: '中華民國僑務委員會（OCAC）／駐馬來西亞代表處僑務組',
+          subsidy: '吉隆坡 7 日全額食宿交通＋定額機票補助 6,000 元（清寒全額機票）',
+          subsidyDetail: '選送國內大專青年於暑假（7 月）赴馬來西亞吉隆坡進行為期 7 日僑務與青年交流見習，當地食宿、參訪交通與保險由僑委會全額負擔，並定額補助機票簽證費新臺幣 6,000 元（低收／中低收全額補助機票）。',
+          deadline: '每年 1–3 月開放報名（7 月赴吉隆坡）',
           urgent: false,
-          eligibilityShort: '全臺大專校院在學學士生與碩士生（大一即可報名、免英檢）',
+          eligibilityShort: '18–30 歲具中華民國國籍之大專校院在學學生（含大一新生及碩博士班）',
           eligibility: [
-            '全臺公私立大專校院在學學生（含大一新生、學士班及碩士班）',
-            '對 ESG 永續發展、東南亞數位經濟或跨文化團隊合作具高度熱忱',
-            '無強制要求雅思或托福成績，具備基礎英語溝通意願即可'
+            '年滿 18 至 30 歲具中華民國國籍之國內大專校院在學學生（大一至碩博士班皆可，不含在職專班）',
+            '報名「新南向組（馬來西亞吉隆坡／越南胡志明市）」需具相當全民英檢（GEPT）中級以上之英語能力證明',
+            '未曾參加歷年臺灣青年海外搭僑計畫赴海外參訪見習，具向海外行銷臺灣熱忱或才藝專長尤佳'
           ],
-          summary: '為期 7 至 10 天的跨國青年黑客松與產業參訪營隊，與馬來亞大學、拉曼大學學生混合編組完成創新提案。',
+          summary: '僑委會官方旗艦暑期交流計畫，每年錄取 12 名臺灣大專青年赴吉隆坡見習 7 日，拜會駐馬代表處、星洲日報、巴生濱華中學及僑臺商企業並與大馬青年交流。',
           prepSteps: [
-            '填寫線上報名表並提交 500 字自我介紹與關注的臺馬永續議題',
-            '上傳在學證明（學生證正反面影本）',
-            '參與 15 分鐘線上團體面談（中英文皆可）'
+            '備妥相當全民英檢（GEPT）中級以上之英語檢定成績單（如多益、雅思或英檢證明）',
+            '撰寫中文自傳及才藝／跨文化交流構想（可展現社團、設計、表演或華語文推廣專長）',
+            '於每年 1 至 3 月簡章公告期間至僑務活動報名系統完成線上報名並準備複審面試'
           ],
-          url: 'https://www.edutwmy.com/',
-          keywords: '論壇 營隊 短期 寒假 暑假 ASTW 永續 大一 免英檢 吉隆坡 檳城',
+          url: 'https://www.ocac.gov.tw/ocac/Pages/VDetail.aspx?nodeid=3467&pid=498332',
+          keywords: '搭僑計畫 僑委會 吉隆坡 暑假 7日 短期 交流 大一 機票補助 食宿全免',
           interestTags: ['freshman', 'short-forum', 'culture-creative']
         },
         {
@@ -3519,26 +3536,26 @@
           defaultOrder: 4,
           module: 'short',
           moduleLabel: '短期學術與研習',
-          title: '教育部青年署「新南向國家深度研習計畫」（iYouth）',
-          organizer: '教育部青年發展署',
-          subsidy: '組隊赴馬研習最高補助 15 萬元',
-          subsidyDetail: '每隊 3 至 6 名青年自主規劃赴馬來西亞進行 10 至 21 天主題研習（如清真產業、華人文化或生技醫療），最高補助 15 萬元。',
-          deadline: '每年 3–4 月開放提案',
+          title: '教育部青年署「iYouth voice」青年國際發聲及蹲點研習計畫',
+          organizer: '教育部青年發展署（iYouth 青年國際圓夢平臺）',
+          subsidy: '團隊赴馬參與國際交流／蹲點研習最高補助 15–20 萬元',
+          subsidyDetail: '鼓勵 18–35 歲青年組隊透過大專校院或非營利組織申請，赴馬來西亞等海外地區參與國際論壇、會議或進行海外蹲點研習（分階段受理：5/31、9/30、12/31 截止）。',
+          deadline: '每年 3–5 月／9–12 月分階段受理',
           urgent: false,
-          eligibilityShort: '18–35 歲在學大專青年 3–6 人組隊申請（大一即可組隊）',
+          eligibilityShort: '18–35 歲具中華民國國籍在學大專青年團隊（大一即可組隊透過學校申請）',
           eligibility: [
-            '隊員皆須具中華民國國籍，年齡 18 至 35 歲之大專校院在學學生',
-            '每隊至少 3 人、至多 6 人，可跨校跨系自由組隊（大一新生可擔任隊員）',
-            '研習行程須包含拜會馬來西亞當地組織、大學或非營利機構'
+            '團隊成員皆須具中華民國國籍，年齡 18 至 35 歲之大專校院在學學生（大一新生即可組隊參與）',
+            '須透過就讀之國內公私立大專校院或依法設立之非營利組織備文提出申請',
+            '分為「類別1：海外執行國際交流行動」與「類別2：海外蹲點研習」，可赴馬來西亞國際組織或大學交流'
           ],
-          summary: '鼓勵臺灣大學生自主設計赴馬來西亞深度田野調查與專業參訪路線，自由度極高的跨國團隊補助。',
+          summary: '教育部青年署官方國際交流補助計畫（原新南向深度研習轉型整合），支持臺灣大學生組隊赴馬來西亞進行蹲點研習、跨國議題交流與田野實踐。',
           prepSteps: [
-            '召集 3–6 位同學確定赴馬研習主題（例如：馬國生醫產業或新創生態）',
-            '透過 Email 聯繫馬來西亞當地大學社團或機構取得拜會確認信',
-            '於 iYouth 平臺提交企劃書與經費概算表'
+            '召集青年團隊並確定赴馬來西亞國際交流或海外蹲點研習主題與合作接待單位',
+            '撰寫完整活動企劃書、青年名冊與經費申請表',
+            '洽請所屬大學國際處／課外活動組或合法非營利組織協助於截止日前備文函送青年署'
           ],
-          url: 'https://iyouth.yda.gov.tw',
-          keywords: 'iYouth 新南向 深度研習 組隊 15萬 補助 大一 寒暑假 短期',
+          url: 'https://www.yda.gov.tw/plan.aspx?p=1020',
+          keywords: 'iYouth voice 青年國際發聲 蹲點研習 新南向 深度研習 組隊 補助 大一 寒暑假 短期 青年署',
           interestTags: ['freshman', 'short-forum', 'culture-creative']
         },
         {
@@ -3564,7 +3581,7 @@
             '準備歷年成績單與 1 頁中文／英文研習動機表',
             '確認寒暑假或學期間可配合出國之時段'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://cltc.ntut.edu.tw/p/412-1035-18008.php?Lang=zh-tw',
           keywords: '教育部 新南向 菁英培育 短期研習 學分 機票 生活費 寒暑假',
           interestTags: ['short-forum', 'ai-tech', 'freshman']
         },
@@ -3591,7 +3608,7 @@
             '備妥有效護照影本、在學證明與英文簡歷',
             '同步查詢校內學海或新南向機票補助申請時程'
           ],
-          url: 'https://www.edutwmy.com/',
+          url: 'https://studyabroad.um.edu.my/inbound-short-term-home',
           keywords: '馬來亞大學 UM 暑期 營隊 短期 百大 免雅思 吉隆坡 大一',
           interestTags: ['short-forum', 'freshman', 'uk-au-branch']
         },
@@ -3620,7 +3637,7 @@
             '向原校國際處遞交校內交換生甄選申請並同步申請「學海飛颺」補助',
             '比對蒙納許大學與原系所之專業必修／選修學分抵免表'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://www.monash.edu.my/study-abroad/inbound/study-abroad-or-exchange',
           keywords: 'Monash 蒙納許 澳洲分校 雙聯 交換 學海飛颺 免學費 商管 工程 生醫',
           interestTags: ['uk-au-branch', 'high-grant', 'urgent-sprint']
         },
@@ -3647,7 +3664,7 @@
             '準備中英文讀書計畫（Study Plan）、歷年成績單與師長推薦信',
             '校內錄取後同步送出「教育部學海飛颺」獎助學金申請'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://studyabroad.um.edu.my/inbound-long-term-home',
           keywords: '馬來亞大學 UM 姊妹校 交換 學海飛颺 經濟 政治 理工 商管 獎學金',
           interestTags: ['uk-au-branch', 'high-grant']
         },
@@ -3674,7 +3691,7 @@
             '申請學校開立之英文授課／語言能力證明文件',
             '擬定選課清單並與系辦確認回國後學分抵免原則'
           ],
-          url: 'https://www.edutwmy.com/',
+          url: 'https://cee.utar.edu.my/Inbound_Student_Exchange_Programme.php',
           keywords: '拉曼大學 UTAR 免雅思 交換 雙聯 商管 經濟 資工 華語友善',
           interestTags: ['uk-au-branch', 'freshman']
         },
@@ -3701,7 +3718,7 @@
             '準備英文版歷年成績單、英文讀書計畫與語言檢定證明',
             '於截止日前完成校內提名與學海飛颺經費申請'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://www.nottingham.edu.my/International/student-exchange-transfer-programmes/index.aspx',
           keywords: '諾丁漢 Nottingham 英國分校 交換 政治 經濟 商管 工程 學海飛颺',
           interestTags: ['uk-au-branch', 'high-grant', 'urgent-sprint']
         },
@@ -3728,7 +3745,7 @@
             '整理修課紀錄與專題實驗經驗（研究生可提前聯繫指導教授）',
             '同步申請教育部學海飛颺新南向專案補助'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://io.usm.my/index.php/mobility',
           keywords: '理科大學 USM 工藝大學 UTM 理工 機械 電機 資工 檳城 交換 學海飛颺',
           interestTags: ['uk-au-branch', 'ai-tech', 'high-grant']
         },
@@ -3755,38 +3772,38 @@
             '取得馬來西亞姊妹校交換錄取通知或校內推薦資格',
             '向原校國際事務處提出「學海惜珠」專案申請'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://www.studyabroad.moe.gov.tw/new/index/brochure/planType/2',
           keywords: '學海惜珠 清寒 全額補助 獎學金 交換 機票 生活費 教育部',
           interestTags: ['high-grant', 'uk-au-branch', 'urgent-sprint']
         },
 
         /* ---------- C. 文化與海外實習 (6 項) ---------- */
         {
-          id: 'asia-yungshin-ai-intern',
+          id: 'mofa-ingo-youth-intern',
           defaultOrder: 13,
           module: 'intern',
           moduleLabel: '文化與海外實習',
-          title: '亞洲大學×永信製藥 馬來西亞生成式 AI 與生醫實習',
-          organizer: '亞洲大學／馬來西亞永信製藥集團（Y.S.P. Industries）',
-          subsidy: '教育部新南向學海築夢機票生活費＋企業實習津貼',
-          subsidyDetail: '結合教育部新南向學海築夢全額／高額機票與生活費補助，並由馬來西亞最大臺資製藥集團提供實習指導與專案津貼。',
-          deadline: '1–3 個月內即將截止',
-          urgent: true,
-          eligibilityShort: '生醫、生物、藥學、資工、AI 與商管相關領域大三以上及研究生',
+          title: '外交部「選送青年學子赴海外國際非政府組織（INGO）實習計畫」',
+          organizer: '中華民國外交部非政府組織國際事務會',
+          subsidy: '最高補助 20 萬元（往返經濟艙機票＋海外生活費＋保險費）',
+          subsidyDetail: '全臺大專校院在學學生皆可個人報名申請，錄取赴馬來西亞等海外 INGO 實習 1 至 3 個月，補助臺灣至實習地往返最直接航程經濟艙機票、海外生活費及綜合保險費（總額上限新臺幣 20 萬元）。',
+          deadline: '每年 3–5 月受理（約 5 月上旬截止）',
+          urgent: false,
+          eligibilityShort: '全臺大專校院在學學士生與研究生（具中華民國國籍、不限科系皆可個人報名）',
           eligibility: [
-            '生物科技、生物醫學、藥學、資訊工程、人工智慧或數位行銷相關系所學生',
-            '大學部三年級以上或碩士班在學學生（具專題或程式／實驗基礎尤佳）',
-            '能配合暑期或學期赴馬來西亞吉隆坡／萬宜廠區進行 2 至 6 個月實習'
+            '具中華民國國籍且在臺灣地區設有戶籍之國內公私立大專校院在學學生（不限就讀學校與科系）',
+            '可自行聯繫或依外交部公布之海外 INGO 實習參考名單（含馬來西亞區域組織）取得實習同意書',
+            '具備良好外語溝通能力（英語或當地語言），能赴海外執行 1 至 3 個月全職實習'
           ],
-          summary: '深入東南亞知名臺商製藥大廠，參與生成式 AI 智慧醫療應用、生醫數據分析與跨國營運實戰。',
+          summary: '外交部官方開放全臺大學生個人申請的跨國實習旗艦計畫，支持青年深入國際非政府組織參與人權、永續環境、公共衛生與區域發展實務。',
           prepSteps: [
-            '準備中英文履歷（CV）、歷年成績單與 1 頁專案／作品集摘要',
-            '參與產學合作計畫書審與企業主管線上技術／動機面談',
-            '錄取後由學校統一向教育部申請「新南向學海築夢」補助經費'
+            '於每年 3 至 5 月至外交部 NGO 雙語網站下載當年度「青年學子赴 INGO 實習計畫」甄選簡章與參考名單',
+            '聯繫馬來西亞或亞太區目標 INGO 取得實習錄取／同意接待證明文件',
+            '線上登錄簡要資料並於截止日前（以郵戳為憑）郵寄完整書面報名表與英文實習計畫書'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
-          keywords: '永信製藥 永信AI 生成式AI 生醫 生物 藥學 資工 臺商 實習 學海築夢',
-          interestTags: ['ai-tech', 'corp-intern', 'high-grant', 'urgent-sprint']
+          url: 'https://taiwanngo.tw/Post/86823',
+          keywords: '外交部 INGO 實習 國際組織 非政府組織 機票 生活費 20萬 個人申請 全臺開放',
+          interestTags: ['corp-intern', 'high-grant', 'culture-creative']
         },
         {
           id: 'moe-xuehai-zhumeng',
@@ -3811,36 +3828,36 @@
             '向計畫主持人提交履歷、成績單並參加面試甄選',
             '完成行前安全講習與實習合約簽署'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://www.studyabroad.moe.gov.tw/new/index/brochure/planType/4',
           keywords: '學海築夢 新南向 實習 臺商 機票 生活費 教育部 暑假 企業',
           interestTags: ['corp-intern', 'high-grant']
         },
         {
-          id: 'ipoh-creative-placemaking',
+          id: 'ocac-sea-school-service',
           defaultOrder: 15,
           module: 'intern',
           moduleLabel: '文化與海外實習',
-          title: '怡保舊街場文化創生與華語文教學海外實習',
-          organizer: '臺馬地方創生文化聯盟／馬來西亞華文獨立中學與文創聚落',
-          subsidy: '住宿全免＋每月文化實習津貼與機票補助',
-          subsidyDetail: '實習期間入住霹靂州怡保歷史街區合作青旅／宿舍（住宿全免），並提供每月生活津貼與文化田野交通補助。',
-          deadline: '每年 4 月底截止（暑期梯次）',
+          title: '僑務委員會「輔助國內大專院校及民間團體赴東南亞僑校志願服務作業計畫」（馬來西亞華校組）',
+          organizer: '中華民國僑務委員會（OCAC）／教育部青年海外和平志工團',
+          subsidy: '往返機票補助＋在馬食宿接待與服務經費補助',
+          subsidyDetail: '開放全臺各大專校院社團、系學會及青年民間團體組隊申請，於暑假（7 至 9 月）赴馬來西亞華文獨立中學與僑校執行華文教育、資訊數位與文化推廣服務，獲僑委會機票與服務經費補助。',
+          deadline: '每年 2–4 月受理（4 月 15 日截止）',
           urgent: false,
-          eligibilityShort: '人文、歷史、中文、外文、教育、傳播與設計相關科系學生（大一可關注）',
+          eligibilityShort: '全臺大專校院在學學生團隊（大一即可組隊參加、華語溝通友善）',
           eligibility: [
-            '對東南亞華人歷史、文化資產保存、社區營造或華語文教學有熱忱之在學學生',
-            '大學部一年級至碩士班皆可報名（具備攝影、社群策展或教學經驗加分）',
-            '溝通語言以華語及英語為主，無強制英檢門檻'
+            '全臺公私立大專校院在學學生（含大一新生至研究生）透過學校課外活動組或依法設立之青年民間團體組隊申請',
+            '服務內容涵蓋華文教育、文化藝術推廣、資訊科技教學與圖書館數位化服務',
+            '溝通語言以華語及英語為主，無強制英檢門檻，適合大一、大二累積跨國實務經驗'
           ],
-          summary: '走進馬來西亞怡保百年錫礦文化街區與華文獨中，參與地方故事策展、文創商品企劃與跨文化教育實踐。',
+          summary: '由僑務委員會調查馬來西亞華文獨中與僑校實際需求並媒合全臺大學生團隊赴馬服務，結合文化交流、資訊教育與在地華社深度體驗。',
           prepSteps: [
-            '準備個人履歷與文化企劃／教學設計構想（約 800 字）',
-            '參與線上雙向媒合面談，確認實習單位（文創空間或華文獨中）',
-            '可同步申請學校學海築夢或青年署海外志工／研習補助'
+            '於每年 2 至 4 月查詢僑委會與青年海外和平志工團公布之馬來西亞僑（華）校需求彙整表',
+            '召集志工團隊並撰寫赴馬服務企劃書（涵蓋華文教學、文化推廣或資訊服務課程設計）',
+            '於 4 月 15 日前透過就讀大學或民間團體備文向僑務委員會提出補助申請'
           ],
-          url: 'https://www.edutwmy.com/',
-          keywords: '怡保 地方創生 文化 文創 華語教學 歷史 中文 設計 實習 免英檢',
-          interestTags: ['culture-creative', 'corp-intern', 'freshman']
+          url: 'https://yopc.yda.gov.tw/index.php/index/m3/s1more.html?id=292',
+          keywords: '僑委會 僑校 志願服務 馬來西亞 華校 華文教育 資訊服務 文化推廣 大一 暑假 機票補助',
+          interestTags: ['culture-creative', 'corp-intern', 'freshman', 'ai-tech']
         },
         {
           id: 'kl-architecture-design-intern',
@@ -3865,211 +3882,116 @@
             '透過系上國際實習窗口或建築聯盟遞交作品集與履歷',
             '錄取後辦理馬來西亞實習簽證與學海築夢補助核銷'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
+          url: 'https://www.fcu.edu.tw/news/2026082601/',
           keywords: '吉隆坡 建築 設計 事務所 空間設計 城鄉 作品集 實習 學海築夢',
           interestTags: ['culture-creative', 'corp-intern']
         },
         {
-          id: 'moea-trade-vanguard',
+          id: 'myapec-youthconnect-malaysia',
           defaultOrder: 17,
           module: 'intern',
           moduleLabel: '文化與海外實習',
-          title: '經濟部「貿易小尖兵」新南向企業數位貿易實習',
-          organizer: '經濟部國際貿易署／台北市進出口商業同業公會',
-          subsidy: '往返機票＋每月 2–3 萬元海外實習生活津貼',
-          subsidyDetail: '政府全額補助往返機票、海外保險及每月優渥生活津貼，派赴馬來西亞吉隆坡、檳城臺商與跨境電商企業實習 1 至 2 個月。',
-          deadline: '1–3 個月內即將截止',
-          urgent: true,
-          eligibilityShort: '國貿、經濟、商管、資管、外文及跨領域在學學士生與碩士生',
+          title: '馬來西亞「MyAPEC YouthConnect」赴馬企業短期工作實習計畫',
+          organizer: '馬來西亞投資貿易及工業部（MITI）／TalentCorp（外交部臺灣青年FUN眼世界轉介）',
+          subsidy: '馬來西亞企業給薪實習工作（4–12 個月）＋企業協助申辦工作簽證',
+          subsidyDetail: '由馬來西亞政府委辦單位 TalentCorp 線上媒合當地參與企業，錄取後提供 4 至 12 個月企業短期工作實習待遇，並由錄取企業及 TalentCorp 協助申辦馬來西亞簽證與證明函。',
+          deadline: '全年線上開放申請媒合（21–30 歲）',
+          urgent: false,
+          eligibilityShort: '21–30 歲具中華民國國籍（APEC 經濟體）且具學士學位或專業證照之青年',
           eligibility: [
-            '國內公私立大專校院在學學士班（大二以上）或碩士班在學學生',
-            '具備英文溝通能力（多益 600 分以上或同等英檢證明）',
-            '對跨境電商、東南亞市場開發、供應鏈管理或 B2B 數位行銷有興趣'
+            '具 APEC 經濟體會員國籍（含中華民國臺灣），年齡介於 21 至 30 歲',
+            '具學士學位或專業證照，在校累計平均成績（GPA）3.0 以上或具二級甲等（Second Class Upper）同等學位',
+            '英文流利並具備良好跨文化職場溝通技巧，能赴馬來西亞企業工作 4 至 12 個月'
           ],
-          summary: '高含金量的政府旗艦海外實習計畫，實際協助臺灣品牌與臺商企業拓展馬來西亞及東協清真與電商市場。',
+          summary: '馬來西亞政府官方推動之 APEC 青年跨國企業工作媒合計畫，協助臺灣畢業青年直接對接馬來西亞優質企業累積東協國際職場經驗。',
           prepSteps: [
-            '備妥多益或英檢成績單、中英文履歷及自傳',
-            '於「貿易小尖兵」官網線上報名並選擇馬來西亞實習企業志願',
-            '參加全國統一舉辦之書審與中英文面試甄選'
+            '備妥英文履歷（CV）、學士學位／專業證照影本及歷年英文成績單（確認 GPA 達 3.0 以上）',
+            '前往外交部「臺灣青年FUN眼世界」專頁檢視申請流程圖並至 TalentCorp 網站線上填寫申請表',
+            '通過馬來西亞企業線上面試錄取後，配合錄取企業與 TalentCorp 辦理馬來西亞入境工作簽證'
           ],
-          url: 'https://iyouth.yda.gov.tw',
-          keywords: '貿易小尖兵 經濟部 數位貿易 跨境電商 商管 國貿 實習 津貼 機票',
-          interestTags: ['corp-intern', 'high-grant', 'urgent-sprint']
+          url: 'https://youthtaiwan.mofa.gov.tw/News_Content.aspx?n=6240&s=112484',
+          keywords: 'MyAPEC YouthConnect 馬來西亞 企業實習 短期工作 TalentCorp APEC 外交部 給薪 簽證',
+          interestTags: ['corp-intern', 'uk-au-branch']
         },
         {
           id: 'teep-iipp-tm-intern',
           defaultOrder: 18,
           module: 'intern',
           moduleLabel: '文化與海外實習',
-          title: '國科會／教育部「優秀青年學子蹲點與實習計畫（TEEP / IIPP）」',
-          organizer: '國家科學及技術委員會（NSTC）／中華民國教育部',
-          subsidy: '每月 1.5–2 萬元研究實習津貼（視專案核定）',
-          subsidyDetail: '支持臺馬雙邊大學實驗室與研發中心互派青年學子進行 2 至 6 個月蹲點實習，提供每月生活津貼與研究指導。',
-          deadline: '全年滾動式申請（大三以上可投）',
+          title: '國科會「千里馬計畫」赴外研究 ＆ 教育部「TEEP」來臺蹲點',
+          organizer: '國家科學及技術委員會（NSTC）／中華民國教育部（TEEP）',
+          subsidy: '千里馬全額生活機票補助 ／ TEEP 每月 NT$15,000+ 蹲點津貼',
+          subsidyDetail: '雙向科研實習資源：臺灣博士生可申請國科會千里馬計畫赴馬來西亞頂尖實驗室；馬來西亞大學生與研究生可申請教育部 TEEP 來臺半導體與 AI 實驗室蹲點。',
+          deadline: '每年 6–7 月申請（TEEP 全年滾動開放）',
           urgent: false,
-          eligibilityShort: '大三、大四專題生、碩士生及博士生（生醫、AI、工程、社科皆有專案）',
+          eligibilityShort: '在學博士生（赴外研究）及馬來西亞大專校院在學生（來臺實驗室實習）',
           eligibility: [
-            '國內外公私立大專校院大學部三年級以上、碩士班或博士班在學學生',
-            '具備基礎英文學術閱讀與實驗室協作能力',
-            '可直接向各領域計畫主持人（PI）投遞履歷進行滾動式媒合'
+            '國科會千里馬計畫：具中華民國國籍之國內在學博士生，取得馬來西亞研究機構同意函',
+            '教育部 TEEP 計畫：馬來西亞籍大專校院在學學士生或碩博士生，直接向臺灣實驗室主持人申請',
+            '涵蓋半導體、人工智慧、智慧製造、生醫工程與永續能源領域'
           ],
-          summary: '全年滾動開放媒合之彈性研究實習平臺，涵蓋生物醫學、人工智慧、智慧農業與永續能源等多元跨國專題。',
+          summary: '串聯臺馬雙邊高等教育與科研實驗室之雙向實習橋梁，累積跨國論文發表與研發實戰履歷。',
           prepSteps: [
-            '瀏覽平臺上開放中之生醫、AI 或跨領域蹲點專案清單',
-            '準備 1 頁英文簡歷（CV）與動機信直接聯繫計畫主持人',
-            '確認實習起訖月份與學校暑期／學期學分採認方式'
+            '確認申請方向（臺灣赴馬「千里馬計畫」或馬來西亞來臺「TEEP 實驗室蹲點」）',
+            '聯繫目標實驗室指導教授並取得研究同意書（Acceptance Letter）',
+            '依簡章上傳英文研究計畫、在學證明與指導教授推薦信'
           ],
-          url: 'https://www.studyabroad.moe.gov.tw/',
-          keywords: 'TEEP IIPP 國科會 蹲點 實習 生物 生醫 AI 大三 滾動式 津貼',
-          interestTags: ['ai-tech', 'corp-intern', 'high-grant']
+          url: 'https://teep.studyintaiwan.org/',
+          keywords: '國科會 千里馬 TEEP 實驗室 蹲點 半導體 AI 博士 碩士 科研實習',
+          interestTags: ['ai-tech', 'high-grant', 'corp-intern']
         }
       ];
 
-      const HOT_SEARCH_KEYWORDS = [
-        { query: '馬來亞大學', tag: '百大交換' },
-        { query: '百億圓夢', tag: '全額補助' },
-        { query: '永信AI', tag: '生醫實習' },
-        { query: '拉曼大學', tag: '免雅思交換' },
-        { query: '學海飛颺', tag: '政府獎助' },
-        { query: 'Monash', tag: '澳洲分校' },
-        { query: '大一', tag: '新生可關注' }
+      /* ==================== 2. 甘特圖時程對照表（月份 1–12） ==================== */
+      const TIMELINE_SCHEDULE = {
+        'youth-dream-fund': { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], type: 'rolling', label: '依年度梯次滾動公告', shortLabel: '分梯開放' },
+        'taiwan-fellowship': { months: [1, 2], type: 'urgent', label: '1–3 個月內即將截止', shortLabel: '即將截止' },
+        'ocac-overseas-bridge': { months: [1, 2, 3], type: 'announced', label: '1–3 月報名（7 月赴馬）', shortLabel: '1–3月報名' },
+        'yda-nsb-deep-study': { months: [3, 4, 5, 9, 10, 11, 12], type: 'approx', label: '3–5月／9–12月分階段', shortLabel: '分階段' },
+        'moe-nsb-elite-workshop': { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], type: 'rolling', label: '每學期依各校國際處公告', shortLabel: '每學期' },
+        'um-summer-research': { months: [3, 4], type: 'announced', label: '3–4 月開放（4月底截止）', shortLabel: '4月底截止' },
+        'monash-malaysia-exchange': { months: [1, 2], type: 'urgent', label: '1–3 個月內即將截止', shortLabel: '即將截止' },
+        'um-partner-exchange': { months: [3, 10], type: 'announced', label: '3月（秋）／10月（春）', shortLabel: '3月／10月' },
+        'utar-exchange-program': { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], type: 'rolling', label: '每學期開放（免雅思）', shortLabel: '每學期' },
+        'nottingham-malaysia-exchange': { months: [1, 2], type: 'urgent', label: '1–3 個月內即將截止', shortLabel: '即將截止' },
+        'usm-utm-stem-exchange': { months: [3, 9], type: 'announced', label: '3月／9月開放申請', shortLabel: '3月／9月' },
+        'moe-xuehai-xizhu': { months: [1, 2], type: 'urgent', label: '1–3 個月內即將截止', shortLabel: '即將截止' },
+        'mofa-ingo-youth-intern': { months: [3, 4, 5], type: 'announced', label: '3–5 月受理（5月上旬截止）', shortLabel: '3–5月受理' },
+        'moe-xuehai-zhumeng': { months: [3, 9], type: 'announced', label: '3月（第一梯）／9月（第二梯）', shortLabel: '3月／9月' },
+        'ocac-sea-school-service': { months: [2, 3, 4], type: 'announced', label: '2–4 月受理（4/15 截止）', shortLabel: '4/15截止' },
+        'kl-architecture-design-intern': { months: [3, 10], type: 'announced', label: '3月底／10月底截止', shortLabel: '3月／10月' },
+        'myapec-youthconnect-malaysia': { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], type: 'rolling', label: '全年線上開放申請媒合', shortLabel: '全年開放' },
+        'teep-iipp-tm-intern': { months: [6, 7], type: 'announced', label: '6–7 月申請（TEEP全年）', shortLabel: '6–7月' }
+      };
+
+      const HOT_SEARCH_SUGGESTIONS = [
+        { query: '馬來亞大學', tag: '頂尖名校' },
+        { query: '百億圓夢', tag: '大一可申請' },
+        { query: '免雅思', tag: '語言友善' },
+        { query: '學海築夢', tag: '海外實習' },
+        { query: 'INGO', tag: '外交部實習' },
+        { query: 'MyAPEC', tag: '給薪工作' },
+        { query: '搭僑計畫', tag: '吉隆坡見習' },
+        { query: '學海惜珠', tag: '清寒全額' }
       ];
 
-      const PROGRAM_TIMELINE_SCHEDULES = {
-        'taiwan-fellowship': {
-          rank: 1,
-          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
-        },
-        'monash-malaysia-exchange': {
-          rank: 2,
-          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
-        },
-        'nottingham-malaysia-exchange': {
-          rank: 3,
-          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
-        },
-        'moe-xuehai-xizhu': {
-          rank: 4,
-          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
-        },
-        'asia-yungshin-ai-intern': {
-          rank: 5,
-          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
-        },
-        'moea-trade-vanguard': {
-          rank: 6,
-          entries: [{ months: [12, 1, 2], label: '即將截止', type: 'urgent' }]
-        },
-        'astw-youth-forum': {
-          rank: 7,
-          entries: [
-            { months: [3, 4, 5], label: '約 3–5 月', type: 'approx' },
-            { months: [9, 10, 11], label: '約 9–11 月', type: 'approx' }
-          ]
-        },
-        'yda-nsb-deep-study': {
-          rank: 8,
-          entries: [{ months: [3, 4], label: '3–4 月', type: 'announced' }]
-        },
-        'um-partner-exchange': {
-          rank: 9,
-          entries: [
-            { months: [3], label: '3 月', type: 'announced' },
-            { months: [10], label: '10 月', type: 'announced' }
-          ]
-        },
-        'usm-utm-stem-exchange': {
-          rank: 10,
-          entries: [
-            { months: [3], label: '3 月', type: 'announced' },
-            { months: [9], label: '9 月', type: 'announced' }
-          ]
-        },
-        'moe-xuehai-zhumeng': {
-          rank: 11,
-          entries: [
-            { months: [3], label: '3 月', type: 'announced' },
-            { months: [9], label: '9 月', type: 'announced' }
-          ]
-        },
-        'kl-architecture-design-intern': {
-          rank: 12,
-          entries: [
-            { months: [3], label: '3 月', type: 'announced' },
-            { months: [10], label: '10 月', type: 'announced' }
-          ]
-        },
-        'um-summer-research': {
-          rank: 13,
-          entries: [{ months: [4], label: '4 月', type: 'announced' }]
-        },
-        'ipoh-creative-placemaking': {
-          rank: 14,
-          entries: [{ months: [4], label: '4 月', type: 'announced' }]
-        },
-        'moe-nsb-elite-workshop': {
-          rank: 15,
-          entries: [
-            { months: [2, 3], label: '約 2–3 月', type: 'approx' },
-            { months: [9, 10], label: '約 9–10 月', type: 'approx' }
-          ]
-        },
-        'youth-dream-fund': {
-          rank: 16,
-          entries: [{ months: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], label: '依年度梯次公告（全年分梯）', type: 'rolling' }]
-        },
-        'utar-exchange-program': {
-          rank: 17,
-          entries: [{ months: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], label: '每學期開放申請', type: 'rolling' }]
-        },
-        'teep-iipp-tm-intern': {
-          rank: 18,
-          entries: [{ months: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], label: '全年滾動式申請', type: 'rolling' }]
-        }
-      };
-
-      const INITIAL_AI_MESSAGE = {
-        role: 'bot',
-        text: '哈囉！我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖\n你可以直接輸入你的「科系年級」（例如：公領一、經研碩一、機械一、生物系大三），或詢問「簽證辦理、免雅思計畫、補助金額比較、馬來西亞生活費」，小幫手都會為你精準解答與配對！',
-        programIds: [],
-        suggestedTags: []
-      };
-
-      /* ==================== 2. 記憶體內應用狀態（零 localStorage） ==================== */
+      /* ==================== 3. 記憶體內應用狀態（零 localStorage） ==================== */
       const state = {
+        search: '',
+        activeChip: '',
         selectedInterests: [],
         draftInterests: [],
-        searchQuery: '',
-        activeChip: null,
         activeModule: 'all',
         timelineModule: 'all',
         compareIds: [],
-        activeDetailId: null,
-        consultReturnContext: null,
-        externalTarget: { url: '', title: '' },
-        acItems: [],
+        currentDetailId: null,
         acHighlightIndex: -1,
-        aiOpen: false,
-        aiKeyBarOpen: false,
-        customApiKey: '',
-        aiLoading: false,
-        aiAbortController: null,
-        aiProgressTimer: null,
-        lastRecommendedIds: [],
-        aiMessages: []
+        aiHistory: [],
+        aiApiKey: '',
+        aiBusy: false
       };
 
-      let toastTimer = null;
-
-      /* ==================== 3. 工具函式 ==================== */
-      function normalizeText(str) {
-        return String(str || '')
-          .toLowerCase()
-          .replace(/台/g, '臺')
-          .replace(/\s+/g, ' ')
-          .trim();
-      }
-
+      /* ==================== 4. 工具函式 ==================== */
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -4085,18 +4007,19 @@
         if (!banner || !msgEl) return;
         msgEl.textContent = message;
         banner.classList.add('is-visible');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
           banner.classList.remove('is-visible');
-        }, 2600);
+        }, 2800);
       }
 
-      function copyToClipboard(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(text)
-            .then(() => showToast(successMsg))
-            .catch(() => fallbackCopyText(text, successMsg));
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || '已複製到剪貼簿！');
+          }).catch(function () {
+            fallbackCopyText(text, successMsg);
+          });
         } else {
           fallbackCopyText(text, successMsg);
         }
@@ -4106,463 +4029,460 @@
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
-        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
-          showToast(successMsg);
+          showToast(successMsg || '已複製到剪貼簿！');
         } catch (err) {
-          showToast('複製失敗，請手動選取文字複製');
+          showToast('無法自動複製，請手動選取文字複製');
         }
         document.body.removeChild(ta);
       }
 
-      /* ==================== 4. 契合度計算與智能搜尋篩選引擎 ==================== */
-      function tokenizeSearchQuery(rawQuery) {
-        const q = normalizeText(rawQuery);
-        if (!q) return [];
-        return q
-          .replace(/([\u4e00-\u9fa5])([a-z0-9])/g, '$1 $2')
-          .replace(/([a-z0-9])([\u4e00-\u9fa5])/g, '$1 $2')
-          .split(/[\s,，、。；;：:/／+＋&＆()（）「」【】]+/)
-          .filter(Boolean);
+      function getTopicLabel(topicId) {
+        const found = INTEREST_TOPICS.find(function (t) { return t.id === topicId; });
+        return found ? found.label : topicId;
       }
 
-      function textContainsToken(normalizedText, tok) {
-        if (!tok) return false;
-        if (tok === '大馬') return true;
-        if (/^[a-z0-9]+$/.test(tok)) {
-          const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const boundaryRegex = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
-          return boundaryRegex.test(normalizedText);
+      function getTopicEmoji(topicId) {
+        const found = INTEREST_TOPICS.find(function (t) { return t.id === topicId; });
+        return found ? found.emoji : '✨';
+      }
+
+      function getModuleBadgeClass(mod) {
+        if (mod === 'short') return 'cat-tag-short';
+        if (mod === 'long') return 'cat-tag-long';
+        return 'cat-tag-intern';
+      }
+
+      function getCardTopClass(mod) {
+        if (mod === 'short') return 'card-top-short';
+        if (mod === 'long') return 'card-top-long';
+        return 'card-top-intern';
+      }
+
+      function getStripClass(mod) {
+        if (mod === 'short') return 'strip-short';
+        if (mod === 'long') return 'strip-long';
+        return 'strip-intern';
+      }
+
+      /* ==================== 5. 契合度計算與模糊搜尋引擎 ==================== */
+      function computeMatchResult(program) {
+        const selected = state.selectedInterests;
+        if (!selected || selected.length === 0) {
+          return { score: null, matchedTopics: [] };
         }
-        return normalizedText.includes(tok);
+        const matched = selected.filter(function (tag) {
+          return program.interestTags.includes(tag);
+        });
+        if (matched.length === 0) {
+          return { score: 25, matchedTopics: [] };
+        }
+        const userCoverage = matched.length / selected.length;
+        const progPrecision = matched.length / Math.max(program.interestTags.length, 1);
+        const raw = 52 + userCoverage * 34 + progPrecision * 14;
+        const score = Math.min(99, Math.max(45, Math.round(raw)));
+        return {
+          score: score,
+          matchedTopics: matched
+        };
       }
 
-      function buildProgramSearchableText(prog) {
-        return normalizeText(
-          [
-            prog.title,
-            prog.moduleLabel,
-            prog.organizer,
-            prog.subsidy,
-            prog.subsidyDetail,
-            prog.deadline,
-            prog.eligibilityShort,
-            (prog.eligibility || []).join(' '),
-            prog.summary,
-            prog.keywords
-          ].join(' ')
-        );
-      }
+      function matchesFuzzySearch(program, query) {
+        if (!query || !query.trim()) return true;
+        const tokens = query.trim().toLowerCase().split(/\s+/);
+        const corpus = [
+          program.title,
+          program.organizer,
+          program.moduleLabel,
+          program.subsidy,
+          program.subsidyDetail,
+          program.deadline,
+          program.eligibilityShort,
+          program.summary,
+          program.keywords,
+          program.interestTags.map(getTopicLabel).join(' ')
+        ].join(' ').toLowerCase();
 
-      function matchesProgramSearch(prog, rawQuery) {
-        const tokens = tokenizeSearchQuery(rawQuery);
-        if (tokens.length === 0) return true;
-
-        const searchable = buildProgramSearchableText(prog);
-
-        return tokens.every((tok) => {
-          if (textContainsToken(searchable, tok)) return true;
-
-          if (/^[\u4e00-\u9fa5]{4,}$/.test(tok)) {
-            const covered = new Array(tok.length).fill(false);
-            for (let len = 3; len >= 2; len--) {
-              for (let i = 0; i <= tok.length - len; i++) {
-                const sub = tok.slice(i, i + len);
-                if (searchable.includes(sub)) {
-                  for (let k = i; k < i + len; k++) {
-                    covered[k] = true;
-                  }
-                }
-              }
-            }
-            const coveredCount = covered.filter(Boolean).length;
-            if (coveredCount / tok.length >= 0.75) {
-              return true;
-            }
-          }
-
+        return tokens.every(function (tok) {
+          if (corpus.includes(tok)) return true;
+          if (tok === '大馬' && corpus.includes('馬來西亞')) return true;
+          if (tok === '獎學金' && (corpus.includes('補助') || corpus.includes('獎助'))) return true;
+          if (tok === '實習' && (corpus.includes('蹲點') || corpus.includes('見習') || corpus.includes('工作'))) return true;
           return false;
         });
       }
 
-      function scoreProgramSearchRelevance(prog, rawQuery) {
-        const tokens = tokenizeSearchQuery(rawQuery);
-        if (tokens.length === 0) return 0;
-
-        const titleNorm = normalizeText(prog.title);
-        const keywordsNorm = normalizeText(`${prog.keywords} ${prog.subsidy}`);
-        const bodyNorm = normalizeText(`${prog.summary} ${prog.organizer} ${prog.eligibilityShort}`);
-
-        let score = 0;
-        tokens.forEach((tok) => {
-          if (textContainsToken(titleNorm, tok)) score += 60;
-          else if (textContainsToken(keywordsNorm, tok)) score += 30;
-          else if (textContainsToken(bodyNorm, tok)) score += 12;
-          else score += 5;
-        });
-        return score;
+      function matchesQuickChip(program) {
+        if (!state.activeChip) return true;
+        if (state.activeChip === 'urgent-sprint') return Boolean(program.urgent);
+        return program.interestTags.includes(state.activeChip);
       }
 
-      function calculateProgramMatch(prog) {
-        const selected = state.selectedInterests;
-        if (!selected || selected.length === 0) {
-          return { hasPreference: false, percent: 0, matchedTopics: [] };
-        }
-
-        const matchedTopicObjs = INTEREST_TOPICS.filter(
-          (topic) => selected.includes(topic.id) && prog.interestTags.includes(topic.id)
-        );
-        const overlapCount = matchedTopicObjs.length;
-
-        if (overlapCount === 0) {
-          return { hasPreference: true, percent: 25, matchedTopics: [] };
-        }
-
-        const userRecall = overlapCount / selected.length;
-        const progPrecision = overlapCount / Math.max(1, prog.interestTags.length);
-        const weighted = 0.68 * userRecall + 0.32 * progPrecision;
-        const percent = Math.min(99, Math.max(48, Math.round(45 + weighted * 54)));
-
-        return {
-          hasPreference: true,
-          percent,
-          matchedTopics: matchedTopicObjs.map((t) => t.label)
-        };
-      }
-
-      function matchesQuickChip(prog, chipKey) {
-        if (!chipKey) return true;
-        if (chipKey === 'freshman') return prog.interestTags.includes('freshman');
-        if (chipKey === 'high-grant') return prog.interestTags.includes('high-grant');
-        if (chipKey === 'corp-intern') return prog.module === 'intern' || prog.interestTags.includes('corp-intern');
-        if (chipKey === 'urgent-sprint') return Boolean(prog.urgent) || prog.interestTags.includes('urgent-sprint');
-        return true;
-      }
-
-      function filterPrograms(ignoreModule) {
-        const rawQuery = state.searchQuery.trim();
-
-        return PROGRAMS.filter((prog) => {
-          if (!ignoreModule && state.activeModule !== 'all' && prog.module !== state.activeModule) {
-            return false;
-          }
-          if (!matchesQuickChip(prog, state.activeChip)) {
-            return false;
-          }
-          if (!matchesProgramSearch(prog, rawQuery)) {
-            return false;
-          }
+      function getFilteredAndSortedPrograms(moduleFilter) {
+        const list = PROGRAMS.filter(function (p) {
+          if (moduleFilter && moduleFilter !== 'all' && p.module !== moduleFilter) return false;
+          if (!matchesQuickChip(p)) return false;
+          if (!matchesFuzzySearch(p, state.search)) return false;
           return true;
+        }).map(function (p) {
+          return {
+            program: p,
+            match: computeMatchResult(p)
+          };
         });
-      }
 
-      function sortProgramsByMatch(list) {
-        const rawQuery = state.searchQuery.trim();
-        return [...list].sort((a, b) => {
-          const ma = calculateProgramMatch(a);
-          const mb = calculateProgramMatch(b);
-          if (ma.hasPreference && mb.hasPreference && mb.percent !== ma.percent) {
-            return mb.percent - ma.percent;
-          }
-          if (rawQuery) {
-            const sa = scoreProgramSearchRelevance(a, rawQuery);
-            const sb = scoreProgramSearchRelevance(b, rawQuery);
-            if (sb !== sa) return sb - sa;
-          }
-          return a.defaultOrder - b.defaultOrder;
-        });
-      }
-
-      /* ==================== 5. 搜尋列自動完成下拉 ==================== */
-      function highlightKeywordHtml(text, query) {
-        let result = escapeHtml(text);
-        const tokens = tokenizeSearchQuery(query).filter((t) => t.length >= 1);
-        if (tokens.length === 0) return result;
-
-        tokens.forEach((tok) => {
-          const escaped = escapeHtml(tok).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          try {
-            if (/^[a-z0-9]+$/i.test(tok)) {
-              const regex = new RegExp(`(^|[^a-zA-Z0-9])(${escaped})(?=$|[^a-zA-Z0-9])`, 'ig');
-              result = result.replace(regex, '$1<strong>$2</strong>');
-            } else {
-              const regex = new RegExp(`(${escaped})`, 'ig');
-              result = result.replace(regex, '<strong>$1</strong>');
+        list.sort(function (a, b) {
+          if (state.selectedInterests.length > 0) {
+            if (b.match.score !== a.match.score) {
+              return b.match.score - a.match.score;
             }
-          } catch (e) {}
+          }
+          if (a.program.urgent !== b.program.urgent) {
+            return a.program.urgent ? -1 : 1;
+          }
+          return a.program.defaultOrder - b.program.defaultOrder;
         });
-        return result;
+
+        return list;
       }
 
-      function openAutocompleteDropdown() {
-        const wrap = document.getElementById('searchInputWrap');
-        const listEl = document.getElementById('searchAutocompleteList');
-        const hintEl = document.getElementById('acHeaderHint');
-        const inputEl = document.getElementById('searchInput');
-        if (!wrap || !listEl || !hintEl || !inputEl) return;
-
-        const rawQ = state.searchQuery.trim();
-        const items = [];
-
-        if (!rawQ) {
-          hintEl.innerHTML = '<span>🔥 熱門搜尋關鍵字</span><span>↑↓ 選擇・Enter 確認</span>';
-          HOT_SEARCH_KEYWORDS.forEach((kw) => {
-            items.push({ type: 'keyword', query: kw.query, tag: kw.tag });
-          });
-        } else {
-          hintEl.innerHTML = `<span>🔍「${escapeHtml(rawQ)}」快速匹配結果</span><span>點擊直接開啟詳情</span>`;
-          const matchedProgs = PROGRAMS.filter((p) => matchesProgramSearch(p, rawQ))
-            .sort(
-              (a, b) =>
-                scoreProgramSearchRelevance(b, rawQ) - scoreProgramSearchRelevance(a, rawQ) ||
-                a.defaultOrder - b.defaultOrder
-            )
-            .slice(0, 6);
-
-          matchedProgs.forEach((prog) => {
-            items.push({ type: 'program', program: prog });
-          });
-
-          if (items.length === 0) {
-            HOT_SEARCH_KEYWORDS.slice(0, 4).forEach((kw) => {
-              items.push({ type: 'keyword', query: kw.query, tag: kw.tag });
-            });
-          }
+      /* ==================== 6. 渲染：搜尋狀態列與已選興趣列 ==================== */
+      function renderSearchAndInterestsUI() {
+        const clearBtn = document.getElementById('btnClearSearch');
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', state.search.trim().length > 0);
         }
 
-        state.acItems = items;
-        state.acHighlightIndex = -1;
+        document.querySelectorAll('#quickFilterBar .quick-chip').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.dataset.chip === state.activeChip);
+        });
 
-        listEl.innerHTML = items
-          .map((item, idx) => {
-            if (item.type === 'keyword') {
-              return `
-                <li class="ac-item" role="option" data-ac-index="${idx}">
-                  <div class="ac-item-left">
-                    <span class="ac-icon-search" aria-hidden="true">🔍</span>
-                    <div class="ac-text-wrap">
-                      <span class="ac-text-main">${escapeHtml(item.query)}</span>
-                    </div>
-                  </div>
-                  <span class="ac-item-tag">${escapeHtml(item.tag)}</span>
-                </li>`;
-            }
+        const badge = document.getElementById('navInterestBadge');
+        if (badge) {
+          badge.textContent = String(state.selectedInterests.length);
+          badge.classList.toggle('is-visible', state.selectedInterests.length > 0);
+        }
 
-            const p = item.program;
-            const modClass = p.module === 'short' ? 'mod-short' : p.module === 'long' ? 'mod-long' : 'mod-intern';
-            const modShortIcon = p.module === 'short' ? '短' : p.module === 'long' ? '換' : '實';
-            return `
-              <li class="ac-item" role="option" data-ac-index="${idx}">
-                <div class="ac-item-left">
-                  <span class="ac-icon-prog ${modClass}" aria-hidden="true">${modShortIcon}</span>
-                  <div class="ac-text-wrap">
-                    <span class="ac-text-main">${highlightKeywordHtml(p.title, rawQ)}</span>
-                    <span class="ac-text-sub">${escapeHtml(p.subsidy)}</span>
-                  </div>
-                </div>
-                <span class="ac-item-tag">${escapeHtml(p.moduleLabel)}</span>
-              </li>`;
-          })
-          .join('');
-
-        wrap.classList.add('is-dropdown-open');
-        inputEl.setAttribute('aria-expanded', 'true');
-      }
-
-      function closeAutocompleteDropdown() {
-        const wrap = document.getElementById('searchInputWrap');
-        const inputEl = document.getElementById('searchInput');
-        if (wrap) wrap.classList.remove('is-dropdown-open');
-        if (inputEl) inputEl.setAttribute('aria-expanded', 'false');
-        state.acHighlightIndex = -1;
-      }
-
-      /* ==================== 6. 主畫面視圖渲染（推薦區 + 甘特圖 + 計畫總覽 + 比較列） ==================== */
-      function renderActiveInterestsBar() {
         const bar = document.getElementById('activeInterestsBar');
-        const navBadge = document.getElementById('navInterestBadge');
-        if (!bar || !navBadge) return;
+        if (bar) {
+          if (state.selectedInterests.length === 0) {
+            bar.classList.remove('is-visible');
+            bar.innerHTML = '';
+          } else {
+            bar.classList.add('is-visible');
+            const pillsHtml = state.selectedInterests.map(function (id) {
+              return (
+                '<span class="interest-pill">' +
+                  '<span>' + escapeHtml(getTopicEmoji(id) + ' ' + getTopicLabel(id)) + '</span>' +
+                  '<button type="button" class="interest-pill-remove" data-remove-interest="' + escapeHtml(id) + '" aria-label="移除 ' + escapeHtml(getTopicLabel(id)) + '">×</button>' +
+                '</span>'
+              );
+            }).join('');
 
-        const count = state.selectedInterests.length;
-        navBadge.textContent = String(count);
-        navBadge.classList.toggle('is-visible', count > 0);
-
-        if (count === 0) {
-          bar.classList.remove('is-visible');
-          bar.innerHTML = '';
-          return;
+            bar.innerHTML =
+              '<div class="interest-pills-group">' +
+                '<span style="font-size:12px; font-weight:800; color:var(--navy);">🎯 目前個人化偏好：</span>' +
+                pillsHtml +
+              '</div>' +
+              '<div class="interest-controls">' +
+                '<button type="button" id="btnBarEditInterests" class="btn-text-action">+ 增減方向</button>' +
+                '<button type="button" id="btnBarClearInterests" class="btn-text-danger">清除全部</button>' +
+              '</div>';
+          }
         }
 
-        const pillsHtml = state.selectedInterests
-          .map((tid) => {
-            const topic = INTEREST_TOPICS.find((t) => t.id === tid);
-            if (!topic) return '';
-            return `
-              <span class="interest-pill">
-                <span>${topic.emoji} ${escapeHtml(topic.label)}</span>
-                <button type="button" class="interest-pill-remove" data-remove-interest="${topic.id}" aria-label="移除 ${escapeHtml(topic.label)}">×</button>
-              </span>`;
-          })
-          .join('');
-
-        bar.innerHTML = `
-          <div class="interest-pills-group">
-            <span style="font-size:12px; font-weight:800; color:var(--navy);">🎯 目前個人偏好：</span>
-            ${pillsHtml}
-          </div>
-          <div class="interest-controls">
-            <button type="button" id="btnBarEditInterests" class="btn-text-action">調整方向</button>
-            <button type="button" id="btnBarClearInterests" class="btn-text-danger">全部清除</button>
-          </div>`;
-        bar.classList.add('is-visible');
+        const liveStatus = document.getElementById('searchLiveStatus');
+        const allFiltered = getFilteredAndSortedPrograms('all');
+        const hasFilter = state.search.trim().length > 0 || Boolean(state.activeChip);
+        if (liveStatus) {
+          if (!hasFilter) {
+            liveStatus.classList.remove('is-visible');
+            liveStatus.innerHTML = '';
+          } else {
+            liveStatus.classList.add('is-visible');
+            liveStatus.innerHTML =
+              '<span>🔍 目前條件共篩選出 <strong>' + allFiltered.length + '</strong> 項符合計畫</span>' +
+              '<button type="button" id="btnLiveReset" class="btn-text-action">清除搜尋與快篩</button>';
+          }
+        }
       }
 
-      function renderRecommended() {
+      /* ==================== 7. 渲染：為你推薦 RECOMMENDED ==================== */
+      function renderRecommendedSection() {
         const section = document.getElementById('recommendedSection');
-        const headerRight = document.getElementById('recommendedHeaderRight');
         const grid = document.getElementById('recommendedGrid');
-        if (!section || !headerRight || !grid) return;
+        const headerRight = document.getElementById('recommendedHeaderRight');
+        if (!section || !grid || !headerRight) return;
 
-        const candidates = sortProgramsByMatch(filterPrograms(true));
-
-        if (candidates.length === 0) {
+        const ranked = getFilteredAndSortedPrograms('all');
+        if (ranked.length === 0) {
           section.classList.add('is-hidden');
           return;
         }
         section.classList.remove('is-hidden');
 
-        const hasPref = state.selectedInterests.length > 0;
-        headerRight.innerHTML = hasPref
-          ? `<span class="status-dot"></span><span>已依據你的 <strong>${state.selectedInterests.length} 項興趣偏好</strong> 即時計算契合度並排序</span>`
-          : `<span class="status-dot"></span><span>精選 4 大指標臺馬交流計畫・<button type="button" class="btn-text-action" data-quick-open-onboarding="1" style="padding:0;">設定興趣可解鎖個人契合度 →</button></span>`;
+        const topItems = ranked.slice(0, 4);
+        const hasInterests = state.selectedInterests.length > 0;
 
-        const top1 = candidates[0];
-        const subList = candidates.slice(1, 4);
-        const top1Match = calculateProgramMatch(top1);
-        const top1Compared = state.compareIds.includes(top1.id);
+        headerRight.innerHTML = hasInterests
+          ? '<span class="status-dot"></span><span>已依你勾選的 <strong>' + state.selectedInterests.length + '</strong> 項興趣計算契合度並精選 Top ' + topItems.length + '</span>'
+          : '<span class="status-dot"></span><span>精選 4 大代表性計畫（點擊右上角「✨ 調整興趣偏好」解鎖個人化契合度）</span>';
 
-        const top1MatchBadgeHtml = top1Match.hasPreference
-          ? `<span class="match-badge">🎯 契合度 ${top1Match.percent}%</span>`
+        const top1 = topItems[0];
+        const p1 = top1.program;
+        const m1 = top1.match;
+        const isComp1 = state.compareIds.includes(p1.id);
+
+        const matchBadge1 = hasInterests
+          ? '<span class="match-badge">🎯 ' + m1.score + '% 契合</span>'
+          : '<span class="match-badge">★ 編輯精選</span>';
+
+        const reasonHtml1 = hasInterests
+          ? (m1.matchedTopics.length > 0
+              ? '<div class="match-reason-box"><span>符合你的方向：</span>' +
+                  m1.matchedTopics.map(function (tid) {
+                    return '<span class="match-reason-chip">' + escapeHtml(getTopicEmoji(tid) + ' ' + getTopicLabel(tid)) + '</span>';
+                  }).join('') +
+                '</div>'
+              : '<div class="match-reason-box" style="background:var(--bg-subtle); border-color:var(--border); color:var(--text-secondary);"><span>跨領域延伸推薦方案</span></div>')
           : '';
 
-        const top1MatchReasonsHtml =
-          top1Match.hasPreference && top1Match.matchedTopics.length > 0
-            ? `<div class="match-reason-box">
-                <span>✨ 符合你的興趣方向：</span>
-                ${top1Match.matchedTopics.map((lbl) => `<span class="match-reason-chip">${escapeHtml(lbl)}</span>`).join('')}
-              </div>`
-            : '';
+        const leftCardHtml =
+          '<article class="rec-top1-card">' +
+            '<div>' +
+              '<div class="top1-banner">' +
+                '<svg class="top1-banner-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">' +
+                  '<circle cx="520" cy="40" r="140" fill="none" stroke="#93C5FD" stroke-width="1.5" />' +
+                  '<circle cx="520" cy="40" r="95" fill="none" stroke="#60A5FA" stroke-width="1.5" />' +
+                  '<path d="M0 190 Q 180 120 360 175 T 600 130" fill="none" stroke="#DBEAFE" stroke-width="2" />' +
+                '</svg>' +
+                '<div class="top1-banner-top">' +
+                  '<div class="badge-group">' +
+                    '<span class="rank-badge rank-top1">TOP 1 推薦</span>' +
+                    matchBadge1 +
+                    '<span class="deadline-badge-banner ' + (p1.urgent ? 'is-urgent' : '') + '">' + (p1.urgent ? '⏰ ' : '📅 ') + escapeHtml(p1.deadline) + '</span>' +
+                  '</div>' +
+                  '<button type="button" class="compare-toggle-btn ' + (isComp1 ? 'is-compared' : '') + '" data-compare-id="' + escapeHtml(p1.id) + '">' +
+                    (isComp1 ? '✓ 已加入比較' : '＋ 比較') +
+                  '</button>' +
+                '</div>' +
+                '<div class="top1-banner-bottom">' +
+                  '<div>' +
+                    '<div class="top1-kicker">' + escapeHtml(p1.moduleLabel) + '</div>' +
+                    '<div class="top1-org">' + escapeHtml(p1.organizer) + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="top1-body">' +
+                '<h3 class="top1-title" data-detail-id="' + escapeHtml(p1.id) + '">' + escapeHtml(p1.title) + '</h3>' +
+                '<div class="subsidy-highlight-box">' +
+                  '<span class="subsidy-label">獎補助與待遇亮點</span>' +
+                  '<span class="subsidy-value">' + escapeHtml(p1.subsidy) + '</span>' +
+                '</div>' +
+                '<p class="top1-summary">' + escapeHtml(p1.summary) + '</p>' +
+                reasonHtml1 +
+              '</div>' +
+            '</div>' +
+            '<div class="card-footer-bar">' +
+              '<button type="button" class="btn btn-outline" data-detail-id="' + escapeHtml(p1.id) + '">申請重點與準備清單</button>' +
+              '<a href="' + escapeHtml(p1.url) + '" target="_blank" rel="noopener noreferrer" data-ext-url="' + escapeHtml(p1.url) + '" data-ext-title="' + escapeHtml(p1.title) + '" class="btn btn-primary external-link-trigger">前往官方網站 ↗</a>' +
+            '</div>' +
+          '</article>';
 
-        const top1Html = `
-          <article class="rec-top1-card">
-            <div>
-              <div class="top1-banner">
-                <svg class="top1-banner-svg" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
-                  <circle cx="520" cy="40" r="140" fill="#60A5FA" />
-                  <circle cx="80" cy="180" r="110" fill="#3B82F6" />
-                </svg>
-                <div class="top1-banner-top">
-                  <div class="badge-group">
-                    <span class="rank-badge rank-top1">TOP 1 首選推薦</span>
-                    ${top1MatchBadgeHtml}
-                  </div>
-                  <span class="deadline-badge-banner ${top1.urgent ? 'is-urgent' : ''}">
-                    ${top1.urgent ? '⏰ ' : '📅 '}${escapeHtml(top1.deadline)}
-                  </span>
-                </div>
-                <div class="top1-banner-bottom">
-                  <div>
-                    <div class="top1-kicker">${escapeHtml(top1.moduleLabel)}</div>
-                    <div class="top1-org">${escapeHtml(top1.organizer)}</div>
-                  </div>
-                  <button type="button" class="compare-toggle-btn ${top1Compared ? 'is-compared' : ''}" data-toggle-compare="${top1.id}">
-                    ${top1Compared ? '✓ 已加入比較' : '＋ 比較'}
-                  </button>
-                </div>
-              </div>
+        const subItems = topItems.slice(1);
+        const rightStackHtml = subItems.length > 0
+          ? '<div class="rec-stack">' +
+              subItems.map(function (entry, idx) {
+                const p = entry.program;
+                const m = entry.match;
+                const rankNum = idx + 2;
+                const rankCls = rankNum === 2 ? 'rank-top2' : (rankNum === 3 ? 'rank-top3' : 'rank-top4');
+                const isComp = state.compareIds.includes(p.id);
+                const subMatch = hasInterests
+                  ? '<span class="match-badge">🎯 ' + m.score + '%</span>'
+                  : '';
 
-              <div class="top1-body">
-                <h3 class="top1-title" data-open-detail="${top1.id}">${escapeHtml(top1.title)}</h3>
-                <div class="subsidy-highlight-box">
-                  <span class="subsidy-label">補助亮點</span>
-                  <span class="subsidy-value">${escapeHtml(top1.subsidy)}</span>
-                </div>
-                <p class="top1-summary">${escapeHtml(top1.summary)}</p>
-                ${top1MatchReasonsHtml}
-              </div>
-            </div>
+                return (
+                  '<article class="rec-sub-card">' +
+                    '<div class="accent-strip ' + getStripClass(p.module) + '"></div>' +
+                    '<div class="rec-sub-body">' +
+                      '<div>' +
+                        '<div class="rec-sub-top-row">' +
+                          '<div class="badge-group">' +
+                            '<span class="rank-badge ' + rankCls + '">TOP ' + rankNum + '</span>' +
+                            subMatch +
+                            '<span class="cat-tag ' + getModuleBadgeClass(p.module) + '">' + escapeHtml(p.moduleLabel) + '</span>' +
+                          '</div>' +
+                          '<button type="button" class="compare-toggle-btn ' + (isComp ? 'is-compared' : '') + '" data-compare-id="' + escapeHtml(p.id) + '">' +
+                            (isComp ? '✓ 比較中' : '＋ 比較') +
+                          '</button>' +
+                        '</div>' +
+                        '<h3 class="rec-sub-title" data-detail-id="' + escapeHtml(p.id) + '">' + escapeHtml(p.title) + '</h3>' +
+                        '<div class="rec-sub-subsidy">' + escapeHtml(p.subsidy) + '</div>' +
+                        '<div class="rec-sub-meta">' + (p.urgent ? '⏰ ' : '📅 ') + escapeHtml(p.deadline) + '</div>' +
+                      '</div>' +
+                      '<div class="rec-sub-actions">' +
+                        '<button type="button" class="text-link-btn" data-detail-id="' + escapeHtml(p.id) + '">申請重點</button>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer" data-ext-url="' + escapeHtml(p.url) + '" data-ext-title="' + escapeHtml(p.title) + '" class="text-link-ext external-link-trigger">官方網站 ↗</a>' +
+                      '</div>' +
+                    '</div>' +
+                  '</article>'
+                );
+              }).join('') +
+            '</div>'
+          : '';
 
-            <div class="card-footer-bar">
-              <button type="button" class="btn btn-outline" data-open-detail="${top1.id}">查看申請重點</button>
-              <a href="${escapeHtml(top1.url)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(top1.url)}" data-ext-title="${escapeHtml(top1.title)}" class="btn btn-primary external-link-trigger">前往官方網站 ↗</a>
-            </div>
-          </article>`;
-
-        const subHtml = subList
-          .map((prog, index) => {
-            const rankNum = index + 2;
-            const rankClass = rankNum === 2 ? 'rank-top2' : rankNum === 3 ? 'rank-top3' : 'rank-top4';
-            const stripClass =
-              prog.module === 'short' ? 'strip-short' : prog.module === 'long' ? 'strip-long' : 'strip-intern';
-            const mInfo = calculateProgramMatch(prog);
-            const isComp = state.compareIds.includes(prog.id);
-
-            return `
-              <article class="rec-sub-card">
-                <div class="accent-strip ${stripClass}"></div>
-                <div class="rec-sub-body">
-                  <div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-                      <div class="badge-group">
-                        <span class="rank-badge ${rankClass}">TOP ${rankNum}</span>
-                        ${mInfo.hasPreference ? `<span class="match-badge">🎯 ${mInfo.percent}%</span>` : ''}
-                      </div>
-                      <button type="button" class="compare-toggle-btn ${isComp ? 'is-compared' : ''}" data-toggle-compare="${prog.id}">
-                        ${isComp ? '✓ 已比較' : '＋ 比較'}
-                      </button>
-                    </div>
-                    <h3 class="rec-sub-title" data-open-detail="${prog.id}">${escapeHtml(prog.title)}</h3>
-                    <div class="rec-sub-subsidy">${escapeHtml(prog.subsidy)}</div>
-                    <div class="rec-sub-meta">${escapeHtml(prog.moduleLabel)}・${escapeHtml(prog.deadline)}</div>
-                  </div>
-
-                  <div class="rec-sub-actions">
-                    <button type="button" class="text-link-btn" data-open-detail="${prog.id}">查看申請重點 →</button>
-                    <a href="${escapeHtml(prog.url)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(prog.url)}" data-ext-title="${escapeHtml(prog.title)}" class="text-link-ext external-link-trigger">官方網站 ↗</a>
-                  </div>
-                </div>
-              </article>`;
-          })
-          .join('');
-
-        grid.innerHTML = `${top1Html}<div class="rec-stack">${subHtml}</div>`;
+        grid.innerHTML = leftCardHtml + rightStackHtml;
       }
 
-      function renderDirectory() {
+      /* ==================== 8. 渲染：申請時程總覽 TIMELINE（跨月份連續橫條甘特圖） ==================== */
+      function renderTimelineGantt() {
+        const container = document.getElementById('timelineGanttContainer');
+        if (!container) return;
+
+        document.querySelectorAll('#timelineModuleFilter .timeline-pill-btn').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.dataset.tlMod === state.timelineModule);
+        });
+
+        const now = new Date();
+        const startYear = now.getFullYear();
+        const startMonth = now.getMonth() + 1;
+        const cols = [];
+        for (let i = 0; i < 12; i++) {
+          const m = ((startMonth - 1 + i) % 12) + 1;
+          const y = startYear + Math.floor((startMonth - 1 + i) / 12);
+          cols.push({ month: m, year: y, isCurrent: i === 0 });
+        }
+
+        const rows = PROGRAMS.filter(function (p) {
+          if (state.timelineModule !== 'all' && p.module !== state.timelineModule) return false;
+          if (!matchesQuickChip(p)) return false;
+          if (!matchesFuzzySearch(p, state.search)) return false;
+          return true;
+        });
+
+        if (rows.length === 0) {
+          container.innerHTML =
+            '<div style="padding:32px 20px; text-align:center; color:var(--text-muted); font-size:13px;">' +
+              '目前篩選條件下無對應時程項目，請調整上方搜尋或模組篩選。' +
+            '</div>';
+          return;
+        }
+
+        const theadHtml =
+          '<thead>' +
+            '<tr>' +
+              '<th class="gantt-col-name" style="font-size:12px; font-weight:800; color:var(--navy);">計畫名稱（點擊檢視詳情）</th>' +
+              cols.map(function (c) {
+                return (
+                  '<th class="gantt-month-th ' + (c.isCurrent ? 'is-current-month' : '') + '">' +
+                    c.month + '月' +
+                    '<span class="gantt-year-sub">' + c.year + '</span>' +
+                  '</th>'
+                );
+              }).join('') +
+            '</tr>' +
+          '</thead>';
+
+        const tbodyHtml = '<tbody>' + rows.map(function (p) {
+          const sched = TIMELINE_SCHEDULE[p.id] || {
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            type: 'rolling',
+            label: p.deadline,
+            shortLabel: '開放'
+          };
+
+          const activeFlags = cols.map(function (c) {
+            return sched.months.includes(c.month);
+          });
+
+          let cellsHtml = '';
+          let idx = 0;
+          while (idx < 12) {
+            if (!activeFlags[idx]) {
+              cellsHtml += '<td class="gantt-cell"></td>';
+              idx += 1;
+            } else {
+              let span = 1;
+              while (idx + span < 12 && activeFlags[idx + span]) {
+                span += 1;
+              }
+
+              let pillCls = 'gantt-pill-rolling';
+              if (sched.type === 'urgent') {
+                pillCls = 'gantt-pill-urgent';
+              } else if (sched.type === 'approx') {
+                pillCls = 'gantt-pill-approx';
+              } else if (sched.type === 'announced') {
+                if (p.module === 'short') pillCls = 'gantt-pill-announced-short';
+                else if (p.module === 'long') pillCls = 'gantt-pill-announced-long';
+                else pillCls = 'gantt-pill-announced-intern';
+              }
+
+              let barText = '';
+              if (span === 12) {
+                barText = sched.label;
+              } else if (span >= 2) {
+                barText = sched.shortLabel || sched.label;
+              } else {
+                barText = sched.shortLabel || (cols[idx].month + '月');
+              }
+
+              cellsHtml +=
+                '<td class="gantt-cell" colspan="' + span + '">' +
+                  '<div class="gantt-bar ' + pillCls + '" data-detail-id="' + escapeHtml(p.id) + '" title="' + escapeHtml(p.title + '｜' + sched.label) + '">' +
+                    escapeHtml(barText) +
+                  '</div>' +
+                '</td>';
+              idx += span;
+            }
+          }
+
+          return (
+            '<tr>' +
+              '<td class="gantt-col-name">' +
+                '<span class="gantt-prog-link" data-detail-id="' + escapeHtml(p.id) + '">' + escapeHtml(p.title) + '</span>' +
+              '</td>' +
+              cellsHtml +
+            '</tr>'
+          );
+        }).join('') + '</tbody>';
+
+        container.innerHTML = '<table class="gantt-table">' + theadHtml + tbodyHtml + '</table>';
+      }
+
+      /* ==================== 9. 渲染：計畫總覽 ALL PROGRAMS ==================== */
+      function renderDirectorySection() {
         const grid = document.getElementById('directoryGrid');
         const emptyState = document.getElementById('emptyState');
+        const sortText = document.getElementById('directorySortText');
         if (!grid || !emptyState) return;
 
-        const allFiltered = filterPrograms(true);
-        const countAll = allFiltered.length;
-        const countShort = allFiltered.filter((p) => p.module === 'short').length;
-        const countLong = allFiltered.filter((p) => p.module === 'long').length;
-        const countIntern = allFiltered.filter((p) => p.module === 'intern').length;
+        const allMatches = getFilteredAndSortedPrograms('all');
+        const shortCount = allMatches.filter(function (x) { return x.program.module === 'short'; }).length;
+        const longCount = allMatches.filter(function (x) { return x.program.module === 'long'; }).length;
+        const internCount = allMatches.filter(function (x) { return x.program.module === 'intern'; }).length;
 
-        const tabAll = document.querySelector('.tab-btn[data-module="all"]');
-        const tabShort = document.querySelector('.tab-btn[data-module="short"]');
-        const tabLong = document.querySelector('.tab-btn[data-module="long"]');
-        const tabIntern = document.querySelector('.tab-btn[data-module="intern"]');
-        if (tabAll) tabAll.textContent = `全部計畫 (${countAll})`;
-        if (tabShort) tabShort.textContent = `短期學術與研習 (${countShort})`;
-        if (tabLong) tabLong.textContent = `長期交換與雙聯 (${countLong})`;
-        if (tabIntern) tabIntern.textContent = `文化與海外實習 (${countIntern})`;
+        document.querySelectorAll('#moduleTabsBar .tab-btn').forEach(function (btn) {
+          const mod = btn.dataset.module;
+          btn.classList.toggle('is-active', mod === state.activeModule);
+          if (mod === 'all') btn.textContent = '全部計畫 (' + allMatches.length + ')';
+          if (mod === 'short') btn.textContent = '短期學術與研習 (' + shortCount + ')';
+          if (mod === 'long') btn.textContent = '長期交換與雙聯 (' + longCount + ')';
+          if (mod === 'intern') btn.textContent = '文化與海外實習 (' + internCount + ')';
+        });
 
-        const items = sortProgramsByMatch(filterPrograms(false));
+        if (sortText) {
+          sortText.textContent = state.selectedInterests.length > 0
+            ? '排序方式：已依你的 ' + state.selectedInterests.length + ' 項興趣契合度由高到低排列'
+            : '排序方式：依申請截止時程由近到遠（設定興趣後依契合度重排）';
+        }
 
+        const items = getFilteredAndSortedPrograms(state.activeModule);
         if (items.length === 0) {
           grid.innerHTML = '';
           emptyState.classList.add('is-visible');
@@ -4570,105 +4490,58 @@
         }
         emptyState.classList.remove('is-visible');
 
-        grid.innerHTML = items
-          .map((prog) => {
-            const topClass =
-              prog.module === 'short'
-                ? 'card-top-short'
-                : prog.module === 'long'
-                ? 'card-top-long'
-                : 'card-top-intern';
-            const catClass =
-              prog.module === 'short'
-                ? 'cat-tag-short'
-                : prog.module === 'long'
-                ? 'cat-tag-long'
-                : 'cat-tag-intern';
+        const hasInterests = state.selectedInterests.length > 0;
 
-            const mInfo = calculateProgramMatch(prog);
-            const isCompared = state.compareIds.includes(prog.id);
+        grid.innerHTML = items.map(function (entry) {
+          const p = entry.program;
+          const m = entry.match;
+          const isComp = state.compareIds.includes(p.id);
 
-            const matchRowHtml = mInfo.hasPreference
-              ? `<div class="card-match-row">
-                  <span class="card-match-score">🎯 契合度 ${mInfo.percent}%</span>
-                  <span class="card-match-tags">${
-                    mInfo.matchedTopics.length > 0
-                      ? '・符合：' + escapeHtml(mInfo.matchedTopics.join('、'))
-                      : '・跨領域參考選項'
-                  }</span>
-                </div>`
-              : `<div class="card-match-row-muted">
-                  <span>設定興趣偏好可顯示個人契合度</span>
-                  <button type="button" class="btn-text-action" data-quick-open-onboarding="1" style="padding:0; font-size:11.5px;">設定 →</button>
-                </div>`;
+          const matchBannerHtml = hasInterests
+            ? (m.matchedTopics.length > 0
+                ? '<div class="card-match-row">' +
+                    '<span class="card-match-score">🎯 ' + m.score + '% 契合</span>' +
+                    '<span class="card-match-tags">・' + m.matchedTopics.map(getTopicLabel).join('、') + '</span>' +
+                  '</div>'
+                : '<div class="card-match-row-muted">' +
+                    '<span>契合度 ' + m.score + '%</span>' +
+                    '<span>其他領域可選計畫</span>' +
+                  '</div>')
+            : '';
 
-            return `
-              <article class="program-card ${topClass}">
-                <div>
-                  <div class="card-meta-top">
-                    <span class="cat-tag ${catClass}">${escapeHtml(prog.moduleLabel)}</span>
-                    <button type="button" class="compare-toggle-btn ${isCompared ? 'is-compared' : ''}" data-toggle-compare="${prog.id}">
-                      ${isCompared ? '✓ 已加入比較' : '＋ 比較'}
-                    </button>
-                  </div>
-
-                  <div class="card-deadline-row">
-                    <span class="${prog.urgent ? 'urgent-badge' : 'deadline-plain'}">
-                      ${prog.urgent ? '⏰ ' : ''}${escapeHtml(prog.deadline)}
-                    </span>
-                  </div>
-
-                  ${matchRowHtml}
-
-                  <h3 class="card-title" data-open-detail="${prog.id}">${escapeHtml(prog.title)}</h3>
-                  <p class="card-org">${escapeHtml(prog.organizer)}</p>
-
-                  <div class="card-subsidy-box">
-                    <div class="card-subsidy-kicker">補助亮點與資源</div>
-                    <div class="card-subsidy-text">${escapeHtml(prog.subsidy)}</div>
-                  </div>
-
-                  <p class="card-elig-summary">${escapeHtml(prog.eligibilityShort)}</p>
-                </div>
-
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline" data-open-detail="${prog.id}">申請重點</button>
-                  <a href="${escapeHtml(prog.url)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(prog.url)}" data-ext-title="${escapeHtml(prog.title)}" class="btn btn-primary external-link-trigger">官方網站 ↗</a>
-                </div>
-              </article>`;
-          })
-          .join('');
+          return (
+            '<article class="program-card ' + getCardTopClass(p.module) + '">' +
+              '<div>' +
+                '<div class="card-meta-top">' +
+                  '<span class="cat-tag ' + getModuleBadgeClass(p.module) + '">' + escapeHtml(p.moduleLabel) + '</span>' +
+                  '<button type="button" class="compare-toggle-btn ' + (isComp ? 'is-compared' : '') + '" data-compare-id="' + escapeHtml(p.id) + '">' +
+                    (isComp ? '✓ 比較中' : '＋ 比較') +
+                  '</button>' +
+                '</div>' +
+                '<div class="card-deadline-row">' +
+                  (p.urgent
+                    ? '<span class="urgent-badge">⏰ ' + escapeHtml(p.deadline) + '</span>'
+                    : '<span class="deadline-plain">📅 ' + escapeHtml(p.deadline) + '</span>') +
+                '</div>' +
+                matchBannerHtml +
+                '<h3 class="card-title" data-detail-id="' + escapeHtml(p.id) + '">' + escapeHtml(p.title) + '</h3>' +
+                '<p class="card-org">' + escapeHtml(p.organizer) + '</p>' +
+                '<div class="card-subsidy-box">' +
+                  '<div class="card-subsidy-kicker">獎補助與待遇</div>' +
+                  '<div class="card-subsidy-text">' + escapeHtml(p.subsidy) + '</div>' +
+                '</div>' +
+                '<p class="card-elig-summary">' + escapeHtml(p.eligibilityShort) + '</p>' +
+              '</div>' +
+              '<div class="card-actions">' +
+                '<button type="button" class="btn btn-outline" data-detail-id="' + escapeHtml(p.id) + '">申請重點</button>' +
+                '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer" data-ext-url="' + escapeHtml(p.url) + '" data-ext-title="' + escapeHtml(p.title) + '" class="btn btn-primary external-link-trigger">官方網站 ↗</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
       }
 
-      function renderSearchLiveStatus() {
-        const statusEl = document.getElementById('searchLiveStatus');
-        if (!statusEl) return;
-
-        const hasQuery = Boolean(state.searchQuery.trim());
-        const hasChip = Boolean(state.activeChip);
-        if (!hasQuery && !hasChip) {
-          statusEl.classList.remove('is-visible');
-          statusEl.innerHTML = '';
-          return;
-        }
-
-        const matchedCount = filterPrograms(true).length;
-        const chipNames = {
-          freshman: '大一即可關注',
-          'high-grant': '月領高額補助',
-          'corp-intern': '台商海外實習',
-          'urgent-sprint': '1–3 個月內即將截止'
-        };
-        const parts = [];
-        if (hasQuery) parts.push(`關鍵字「${escapeHtml(state.searchQuery.trim())}」`);
-        if (hasChip) parts.push(`快篩「${chipNames[state.activeChip] || state.activeChip}」`);
-
-        statusEl.innerHTML = `
-          <span>🔍 目前篩選（${parts.join(' ＋ ')}）：共找到 <strong>${matchedCount}</strong> 項符合計畫</span>
-          <button type="button" id="btnInlineClearFilter" class="btn-text-action" style="padding:0;">清除篩選 ✕</button>`;
-        statusEl.classList.add('is-visible');
-      }
-
+      /* ==================== 10. 渲染：比較浮動列與並排比較表 ==================== */
       function renderCompareDock() {
         const dock = document.getElementById('compareDock');
         const countEl = document.getElementById('compareDockCount');
@@ -4676,1852 +4549,1023 @@
         const openBtn = document.getElementById('btnOpenCompareModal');
         if (!dock || !countEl || !namesEl || !openBtn) return;
 
-        const count = state.compareIds.length;
-        dock.classList.toggle('is-visible', count > 0);
-        if (count === 0) return;
-
-        countEl.textContent = `${count}/3`;
-        const titles = state.compareIds
-          .map((id) => {
-            const p = PROGRAMS.find((item) => item.id === id);
-            return p ? p.title : '';
-          })
-          .filter(Boolean);
-        namesEl.textContent = titles.join('、');
-        openBtn.classList.toggle('is-disabled', count < 2);
-      }
-
-      function getRolling12Months() {
-        const now = new Date();
-        const startYear = now.getFullYear();
-        const startMonth = now.getMonth() + 1;
-        const result = [];
-
-        for (let i = 0; i < 12; i++) {
-          const total = startMonth - 1 + i;
-          const year = startYear + Math.floor(total / 12);
-          const month = (total % 12) + 1;
-          result.push({
-            index: i,
-            year,
-            month,
-            label: `${month}月`,
-            yearSub: i === 0 || month === 1 ? String(year) : '',
-            isCurrent: i === 0
-          });
-        }
-        return result;
-      }
-
-      function buildRollingGanttSlots(entries, rollingMonths) {
-        const slots = new Array(12).fill(null);
-        const monthToIndex = new Map();
-        rollingMonths.forEach((rm) => monthToIndex.set(rm.month, rm.index));
-
-        (entries || []).forEach((entry) => {
-          const indices = (entry.months || [])
-            .map((m) => monthToIndex.get(m))
-            .filter((idx) => typeof idx === 'number')
-            .sort((a, b) => a - b);
-
-          if (indices.length === 0) return;
-
-          let ptr = 0;
-          while (ptr < indices.length) {
-            const startIdx = indices[ptr];
-            let span = 1;
-            while (ptr + span < indices.length && indices[ptr + span] === startIdx + span) {
-              span++;
-            }
-
-            if (!slots[startIdx]) {
-              slots[startIdx] = {
-                span,
-                label: entry.label,
-                type: entry.type
-              };
-              for (let k = 1; k < span; k++) {
-                slots[startIdx + k] = 'occupied';
-              }
-            }
-            ptr += span;
-          }
-        });
-
-        return slots;
-      }
-
-      function renderTimeline() {
-        const section = document.getElementById('timelineSection');
-        const container = document.getElementById('timelineGanttContainer');
-        if (!section || !container) return;
-
-        const hasPreference = state.selectedInterests.length > 0;
-        const baseFiltered = filterPrograms(true).sort((a, b) => {
-          if (hasPreference) {
-            const ma = calculateProgramMatch(a);
-            const mb = calculateProgramMatch(b);
-            if (mb.percent !== ma.percent) return mb.percent - ma.percent;
-          }
-          const ra = (PROGRAM_TIMELINE_SCHEDULES[a.id] && PROGRAM_TIMELINE_SCHEDULES[a.id].rank) || a.defaultOrder;
-          const rb = (PROGRAM_TIMELINE_SCHEDULES[b.id] && PROGRAM_TIMELINE_SCHEDULES[b.id].rank) || b.defaultOrder;
-          return ra - rb;
-        });
-
-        if (baseFiltered.length === 0) {
-          section.classList.add('is-hidden');
+        if (state.compareIds.length === 0) {
+          dock.classList.remove('is-visible');
           return;
         }
-        section.classList.remove('is-hidden');
+        dock.classList.add('is-visible');
+        countEl.textContent = state.compareIds.length + '/3';
+        const titles = state.compareIds.map(function (id) {
+          const found = PROGRAMS.find(function (p) { return p.id === id; });
+          return found ? found.title : '';
+        }).filter(Boolean);
+        namesEl.textContent = titles.join(' ｜ ');
+        openBtn.classList.toggle('is-disabled', state.compareIds.length < 2);
+      }
 
-        const rows = baseFiltered.filter(
-          (p) => state.timelineModule === 'all' || p.module === state.timelineModule
-        );
+      function toggleCompareItem(id) {
+        const idx = state.compareIds.indexOf(id);
+        if (idx >= 0) {
+          state.compareIds.splice(idx, 1);
+          showToast('已從比較清單移除');
+        } else {
+          if (state.compareIds.length >= 3) {
+            showToast('最多可同時並排比較 3 項計畫，請先移除其中一項');
+            return;
+          }
+          state.compareIds.push(id);
+          showToast('已加入計畫比較清單（' + state.compareIds.length + '/3）');
+        }
+        renderAll();
+        if (state.currentDetailId === id) {
+          syncDetailCompareButton(id);
+        }
+        if (document.getElementById('compareModal').classList.contains('is-open')) {
+          renderCompareModalBody();
+        }
+      }
 
-        if (rows.length === 0) {
+      function renderCompareModalBody() {
+        const container = document.getElementById('compareTableContainer');
+        if (!container) return;
+
+        const items = state.compareIds.map(function (id) {
+          return PROGRAMS.find(function (p) { return p.id === id; });
+        }).filter(Boolean);
+
+        if (items.length === 0) {
           container.innerHTML =
-            '<div style="padding:28px; text-align:center; font-size:13px; color:var(--text-muted);">目前分類下無符合搜尋條件的時程資料，請切換上方類別檢視。</div>';
+            '<div style="padding:40px 20px; text-align:center; color:var(--text-muted); font-size:13.5px;">' +
+              '目前尚未選取比較項目，請點擊任一計畫卡片右上角的「＋ 比較」（最多 3 項）。' +
+            '</div>';
           return;
         }
 
-        const rollingMonths = getRolling12Months();
-        const colgroupHtml = `
-          <colgroup>
-            <col style="width:245px;" />
-            ${rollingMonths.map(() => '<col />').join('')}
-          </colgroup>`;
-
-        const headerCells = rollingMonths
-          .map(
-            (rm) => `
-              <th class="gantt-month-th ${rm.isCurrent ? 'is-current-month' : ''}">
-                <span>${rm.label}</span>
-                ${rm.yearSub ? `<span class="gantt-year-sub">${rm.yearSub}</span>` : ''}
-              </th>`
-          )
-          .join('');
-
-        const bodyRows = rows
-          .map((prog) => {
-            const sched = PROGRAM_TIMELINE_SCHEDULES[prog.id] || {
-              entries: [{ months: [3, 9], label: '依公告', type: 'announced' }]
-            };
-            const slots = buildRollingGanttSlots(sched.entries, rollingMonths);
-
-            let cellsHtml = '';
-            for (let i = 0; i < 12; i++) {
-              const slot = slots[i];
-              if (slot === 'occupied') continue;
-
-              if (!slot) {
-                cellsHtml += '<td class="gantt-cell"></td>';
-                continue;
-              }
-
-              let pillClass = 'gantt-pill-announced-short';
-              if (slot.type === 'urgent') {
-                pillClass = 'gantt-pill-urgent';
-              } else if (slot.type === 'approx') {
-                pillClass = 'gantt-pill-approx';
-              } else if (slot.type === 'rolling') {
-                pillClass = 'gantt-pill-rolling';
-              } else if (prog.module === 'long') {
-                pillClass = 'gantt-pill-announced-long';
-              } else if (prog.module === 'intern') {
-                pillClass = 'gantt-pill-announced-intern';
-              }
-
-              cellsHtml += `
-                <td colspan="${slot.span}" class="gantt-cell">
-                  <div class="gantt-bar ${pillClass}" data-open-detail="${prog.id}" title="${escapeHtml(prog.title)}（${escapeHtml(prog.deadline)}）">
-                    ${escapeHtml(slot.label)}
-                  </div>
-                </td>`;
-            }
-
-            return `
-              <tr>
-                <td class="gantt-col-name">
-                  <span class="gantt-prog-link" data-open-detail="${prog.id}" title="${escapeHtml(prog.title)}">${escapeHtml(prog.title)}</span>
-                </td>
-                ${cellsHtml}
-              </tr>`;
-          })
-          .join('');
-
-        container.innerHTML = `
-          <table class="gantt-table">
-            ${colgroupHtml}
-            <thead>
-              <tr>
-                <th class="gantt-col-name" aria-label="計畫名稱"></th>
-                ${headerCells}
-              </tr>
-            </thead>
-            <tbody>${bodyRows}</tbody>
-          </table>`;
+        container.innerHTML =
+          '<div class="compare-table-wrap">' +
+            '<table class="compare-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th class="compare-row-label">比較項目</th>' +
+                  items.map(function (p) {
+                    return (
+                      '<th class="compare-col-head">' +
+                        '<div class="compare-col-top">' +
+                          '<span class="cat-tag ' + getModuleBadgeClass(p.module) + '">' + escapeHtml(p.moduleLabel) + '</span>' +
+                          '<button type="button" class="compare-remove-col" data-compare-id="' + escapeHtml(p.id) + '">移除</button>' +
+                        '</div>' +
+                        '<h3 class="compare-col-title">' + escapeHtml(p.title) + '</h3>' +
+                        '<div class="compare-col-org">' + escapeHtml(p.organizer) + '</div>' +
+                      '</th>'
+                    );
+                  }).join('') +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' +
+                '<tr>' +
+                  '<td class="compare-row-label">獎補助與待遇</td>' +
+                  items.map(function (p) {
+                    return (
+                      '<td>' +
+                        '<div class="compare-highlight-val">' + escapeHtml(p.subsidy) + '</div>' +
+                        '<div style="font-size:12px; color:var(--text-secondary);">' + escapeHtml(p.subsidyDetail) + '</div>' +
+                      '</td>'
+                    );
+                  }).join('') +
+                '</tr>' +
+                '<tr>' +
+                  '<td class="compare-row-label">申請截止時程</td>' +
+                  items.map(function (p) {
+                    return '<td>' + (p.urgent ? '<span class="urgent-badge">⏰ ' + escapeHtml(p.deadline) + '</span>' : escapeHtml(p.deadline)) + '</td>';
+                  }).join('') +
+                '</tr>' +
+                '<tr>' +
+                  '<td class="compare-row-label">申請資格對象</td>' +
+                  items.map(function (p) {
+                    return (
+                      '<td>' +
+                        '<ul class="compare-mini-list">' +
+                          p.eligibility.map(function (e) { return '<li>' + escapeHtml(e) + '</li>'; }).join('') +
+                        '</ul>' +
+                      '</td>'
+                    );
+                  }).join('') +
+                '</tr>' +
+                '<tr>' +
+                  '<td class="compare-row-label">準備重點步驟</td>' +
+                  items.map(function (p) {
+                    return (
+                      '<td>' +
+                        '<ol class="compare-mini-list">' +
+                          p.prepSteps.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') +
+                        '</ol>' +
+                      '</td>'
+                    );
+                  }).join('') +
+                '</tr>' +
+                '<tr>' +
+                  '<td class="compare-row-label">操作連結</td>' +
+                  items.map(function (p) {
+                    return (
+                      '<td>' +
+                        '<div class="compare-cell-actions">' +
+                          '<button type="button" class="btn btn-soft" data-consult-prog="' + escapeHtml(p.title) + '">💬 諮詢此計畫</button>' +
+                          '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer" data-ext-url="' + escapeHtml(p.url) + '" data-ext-title="' + escapeHtml(p.title) + '" class="btn btn-primary external-link-trigger">前往官方網站 ↗</a>' +
+                        '</div>' +
+                      '</td>'
+                    );
+                  }).join('') +
+                '</tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>';
       }
 
-      function renderAllViews() {
-        renderSearchLiveStatus();
-        renderActiveInterestsBar();
-        renderRecommended();
-        renderTimeline();
-        renderDirectory();
-        renderCompareDock();
-      }
-
-      /* ==================== 7. 彈窗控制與詳細內容渲染 ==================== */
-      function openModal(modalId) {
-        const el = document.getElementById(modalId);
-        if (!el) return;
-        el.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeModal(modalId) {
-        const el = document.getElementById(modalId);
-        if (!el) return;
-        el.classList.remove('is-open');
-
-        if (modalId === 'consultModal' && state.consultReturnContext) {
-          const ctx = state.consultReturnContext;
-          state.consultReturnContext = null;
-          if (ctx.type === 'detail' && ctx.id) {
-            openProgramDetail(ctx.id);
-            return;
-          }
-          if (ctx.type === 'compare') {
-            openCompareModal();
-            return;
-          }
-        }
-
-        const anyOpen = document.querySelector('.modal-backdrop.is-open');
-        if (!anyOpen) {
-          document.body.style.overflow = '';
-        }
-      }
-
+      /* ==================== 11. 互動彈窗控制（興趣引導 / 詳情 / 諮詢 / 外部跳轉） ==================== */
       function renderOnboardingGrid() {
         const grid = document.getElementById('onboardingGrid');
         const counter = document.getElementById('onboardingCounter');
         const clearBtn = document.getElementById('btnOnboardingClear');
         if (!grid) return;
 
-        grid.innerHTML = INTEREST_TOPICS.map((topic) => {
+        grid.innerHTML = INTEREST_TOPICS.map(function (topic) {
           const isSel = state.draftInterests.includes(topic.id);
-          return `
-            <button type="button" class="topic-card ${isSel ? 'is-selected' : ''}" data-topic-id="${topic.id}">
-              <span class="topic-emoji" aria-hidden="true">${topic.emoji}</span>
-              <div>
-                <div class="topic-label">${escapeHtml(topic.label)}</div>
-                <p class="topic-desc">${escapeHtml(topic.desc)}</p>
-              </div>
-              <span class="topic-check" aria-hidden="true">✓</span>
-            </button>`;
+          return (
+            '<button type="button" class="topic-card ' + (isSel ? 'is-selected' : '') + '" data-topic-id="' + escapeHtml(topic.id) + '">' +
+              '<span class="topic-emoji" aria-hidden="true">' + topic.emoji + '</span>' +
+              '<div>' +
+                '<div class="topic-label">' + escapeHtml(topic.label) + '</div>' +
+                '<p class="topic-desc">' + escapeHtml(topic.desc) + '</p>' +
+              '</div>' +
+              '<span class="topic-check" aria-hidden="true">✓</span>' +
+            '</button>'
+          );
         }).join('');
 
-        const count = state.draftInterests.length;
         if (counter) {
-          counter.textContent = `已選擇 ${count} 個方向（可複選）`;
+          counter.textContent = '已選擇 ' + state.draftInterests.length + ' 個方向（可複選）';
         }
         if (clearBtn) {
-          clearBtn.style.display = count > 0 ? 'inline-block' : 'none';
+          clearBtn.style.display = state.draftInterests.length > 0 ? 'inline-block' : 'none';
         }
       }
 
       function openOnboardingModal() {
-        state.draftInterests = [...state.selectedInterests];
+        state.draftInterests = state.selectedInterests.slice();
         renderOnboardingGrid();
-        openModal('onboardingModal');
+        document.getElementById('onboardingModal').classList.add('is-open');
       }
 
-      function openProgramDetail(programId) {
-        const prog = PROGRAMS.find((p) => p.id === programId);
-        if (!prog) return;
-        state.activeDetailId = prog.id;
+      function closeOnboardingModal() {
+        document.getElementById('onboardingModal').classList.remove('is-open');
+      }
 
-        document.getElementById('detailModuleBadge').textContent = prog.moduleLabel;
-        document.getElementById('detailTitle').textContent = prog.title;
-        document.getElementById('detailOrganizer').textContent = prog.organizer;
+      function syncDetailCompareButton(id) {
+        const btn = document.getElementById('btnDetailToggleCompare');
+        if (!btn) return;
+        const isComp = state.compareIds.includes(id);
+        btn.textContent = isComp ? '✓ 已加入比較' : '＋ 加入比較';
+      }
+
+      function openDetailModal(programId) {
+        const p = PROGRAMS.find(function (item) { return item.id === programId; });
+        if (!p) return;
+        state.currentDetailId = p.id;
+
+        document.getElementById('detailModuleBadge').textContent = p.moduleLabel;
+        document.getElementById('detailTitle').textContent = p.title;
+        document.getElementById('detailOrganizer').textContent = p.organizer;
 
         const deadlinePill = document.getElementById('detailDeadlinePill');
-        deadlinePill.textContent = (prog.urgent ? '⏰ ' : '📅 ') + prog.deadline;
-        deadlinePill.className = prog.urgent ? 'urgent-badge' : 'deadline-plain';
+        deadlinePill.className = p.urgent ? 'urgent-badge' : 'deadline-plain';
+        deadlinePill.textContent = (p.urgent ? '⏰ ' : '📅 ') + p.deadline;
 
-        document.getElementById('detailSubsidyHeadline').textContent = prog.subsidy;
-        document.getElementById('detailSubsidyDesc').textContent = prog.subsidyDetail;
+        document.getElementById('detailSubsidyHeadline').textContent = p.subsidy;
+        document.getElementById('detailSubsidyDesc').textContent = p.subsidyDetail;
 
-        document.getElementById('detailEligibility').innerHTML = prog.eligibility
-          .map((item) => `<li><span style="color:var(--teal); font-weight:800;">✓</span><span>${escapeHtml(item)}</span></li>`)
-          .join('');
+        document.getElementById('detailEligibility').innerHTML = p.eligibility.map(function (item) {
+          return '<li><span style="color:var(--teal); font-weight:800;">✓</span><span>' + escapeHtml(item) + '</span></li>';
+        }).join('');
 
-        document.getElementById('detailPrepSteps').innerHTML = prog.prepSteps
-          .map((step, i) => `<li><span class="prep-num">0${i + 1}.</span><span>${escapeHtml(step)}</span></li>`)
-          .join('');
+        document.getElementById('detailPrepSteps').innerHTML = p.prepSteps.map(function (step, idx) {
+          return '<li><span class="prep-num">0' + (idx + 1) + '</span><span>' + escapeHtml(step) + '</span></li>';
+        }).join('');
 
         const extBtn = document.getElementById('btnDetailExternal');
-        extBtn.setAttribute('href', prog.url);
-        extBtn.setAttribute('data-ext-url', prog.url);
-        extBtn.setAttribute('data-ext-title', prog.title);
+        extBtn.href = p.url;
+        extBtn.setAttribute('data-ext-url', p.url);
+        extBtn.setAttribute('data-ext-title', p.title);
 
-        const isComp = state.compareIds.includes(prog.id);
-        const toggleBtn = document.getElementById('btnDetailToggleCompare');
-        toggleBtn.textContent = isComp ? '✓ 已加入比較' : '＋ 加入比較';
-        toggleBtn.classList.toggle('btn-soft', isComp);
-        toggleBtn.classList.toggle('btn-outline', !isComp);
+        syncDetailCompareButton(p.id);
+        document.getElementById('detailModal').classList.add('is-open');
+      }
 
-        openModal('detailModal');
+      function closeDetailModal() {
+        document.getElementById('detailModal').classList.remove('is-open');
       }
 
       function populateConsultPrograms() {
-        const selectEl = document.getElementById('cProgram');
-        if (!selectEl) return;
-        const optionsHtml = PROGRAMS.map(
-          (p) => `<option value="${escapeHtml(p.title)}">【${escapeHtml(p.moduleLabel)}】${escapeHtml(p.title)}</option>`
-        ).join('');
-        selectEl.innerHTML =
-          `<option value="尚未確定，想請團隊協助評估">尚未確定，想請團隊協助評估</option>` + optionsHtml;
+        const select = document.getElementById('cProgram');
+        if (!select) return;
+        const options = ['<option value="尚未確定，想請團隊協助評估">尚未確定，想請團隊協助評估</option>'];
+        PROGRAMS.forEach(function (p) {
+          options.push('<option value="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</option>');
+        });
+        select.innerHTML = options.join('');
       }
 
-      function openConsultModal(defaultProgramTitle, returnContext) {
-        state.consultReturnContext = returnContext || null;
-
+      function openConsultModal(presetProgramTitle) {
         const form = document.getElementById('consultForm');
         const successView = document.getElementById('consultSuccessView');
-        const selectEl = document.getElementById('cProgram');
-
-        if (form) {
-          form.reset();
-          form.style.display = 'block';
+        const select = document.getElementById('cProgram');
+        if (form) form.style.display = 'block';
+        if (successView) successView.classList.remove('is-visible');
+        if (select && presetProgramTitle) {
+          select.value = presetProgramTitle;
         }
-        if (successView) {
-          successView.classList.remove('is-visible');
-        }
-        if (selectEl) {
-          selectEl.value = defaultProgramTitle || '尚未確定，想請團隊協助評估';
-        }
-
-        openModal('consultModal');
+        document.getElementById('consultModal').classList.add('is-open');
       }
 
-      function openExternalConfirm(url, title) {
-        state.externalTarget = { url, title };
+      function closeConsultModal() {
+        document.getElementById('consultModal').classList.remove('is-open');
+      }
+
+      function openExternalConfirmModal(url, title) {
         document.getElementById('extConfirmTitle').textContent = title || '官方網站';
         document.getElementById('externalUrlPreview').textContent = url;
-        document.getElementById('confirmExternalLink').setAttribute('href', url);
-        openModal('externalConfirmModal');
+        const link = document.getElementById('confirmExternalLink');
+        link.href = url;
+        document.getElementById('externalConfirmModal').classList.add('is-open');
       }
 
-      /* ==================== 8. 計畫並排比較邏輯 ==================== */
-      function toggleCompareProgram(programId) {
-        const idx = state.compareIds.indexOf(programId);
-        if (idx >= 0) {
-          state.compareIds.splice(idx, 1);
-          renderAllViews();
-          showToast('已從比較清單移除');
-          return;
-        }
-
-        if (state.compareIds.length >= 3) {
-          showToast('最多只能同時比較 3 項計畫，請先移除其中一項！');
-          return;
-        }
-
-        state.compareIds.push(programId);
-        renderAllViews();
-        const prog = PROGRAMS.find((p) => p.id === programId);
-        showToast(`已加入比較（${state.compareIds.length}/3）：${prog ? prog.title : ''}`);
+      function closeExternalConfirmModal() {
+        document.getElementById('externalConfirmModal').classList.remove('is-open');
       }
 
-      function openCompareModal() {
-        if (state.compareIds.length < 2) {
-          showToast('請至少勾選 2 項計畫再進行並排比較喔！');
-          return;
-        }
+      /* ==================== 12. 搜尋自動完成下拉選單 ==================== */
+      function renderAutocompleteDropdown() {
+        const wrap = document.getElementById('searchInputWrap');
+        const headerHint = document.getElementById('acHeaderHint');
+        const listEl = document.getElementById('searchAutocompleteList');
+        const input = document.getElementById('searchInput');
+        if (!wrap || !headerHint || !listEl || !input) return;
 
-        const items = state.compareIds.map((id) => PROGRAMS.find((p) => p.id === id)).filter(Boolean);
-        const container = document.getElementById('compareTableContainer');
-        if (!container || items.length === 0) return;
+        const q = state.search.trim();
+        const items = [];
 
-        const colWidthPct = Math.floor(82 / items.length);
-
-        const headerCols = items
-          .map((p) => {
-            const catClass =
-              p.module === 'short'
-                ? 'cat-tag-short'
-                : p.module === 'long'
-                ? 'cat-tag-long'
-                : 'cat-tag-intern';
-            return `
-              <th class="compare-col-head" style="width:${colWidthPct}%;">
-                <div class="compare-col-top">
-                  <span class="cat-tag ${catClass}">${escapeHtml(p.moduleLabel)}</span>
-                  <button type="button" class="compare-remove-col" data-remove-compare-col="${p.id}">移除 ×</button>
-                </div>
-                <h3 class="compare-col-title">${escapeHtml(p.title)}</h3>
-                <div class="compare-col-org">${escapeHtml(p.organizer)}</div>
-              </th>`;
-          })
-          .join('');
-
-        const subsidyRow = items
-          .map(
-            (p) => `
-            <td>
-              <div class="compare-highlight-val">${escapeHtml(p.subsidy)}</div>
-              <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(p.subsidyDetail)}</div>
-            </td>`
-          )
-          .join('');
-
-        const deadlineRow = items
-          .map(
-            (p) => `
-            <td>
-              <span class="${p.urgent ? 'urgent-badge' : 'deadline-plain'}">
-                ${p.urgent ? '⏰ ' : '📅 '}${escapeHtml(p.deadline)}
-              </span>
-            </td>`
-          )
-          .join('');
-
-        const eligRow = items
-          .map(
-            (p) => `
-            <td>
-              <div style="font-weight:700; color:var(--text-main); margin-bottom:6px;">${escapeHtml(p.eligibilityShort)}</div>
-              <ul class="compare-mini-list">
-                ${p.eligibility.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}
-              </ul>
-            </td>`
-          )
-          .join('');
-
-        const prepRow = items
-          .map(
-            (p) => `
-            <td>
-              <ol class="compare-mini-list">
-                ${p.prepSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
-              </ol>
-            </td>`
-          )
-          .join('');
-
-        const actionRow = items
-          .map(
-            (p) => `
-            <td>
-              <div class="compare-cell-actions">
-                <button type="button" class="btn btn-outline" data-compare-detail="${p.id}" style="width:100%;">查看完整詳情</button>
-                <button type="button" class="btn btn-soft" data-compare-consult="${escapeHtml(p.title)}" style="width:100%;">💬 諮詢此計畫</button>
-                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(p.url)}" data-ext-title="${escapeHtml(p.title)}" class="btn btn-primary external-link-trigger" style="width:100%;">前往官方網站 ↗</a>
-              </div>
-            </td>`
-          )
-          .join('');
-
-        container.innerHTML = `
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th class="compare-row-label">比較維度</th>
-                  ${headerCols}
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="compare-row-label">💰 補助金額與亮點</td>
-                  ${subsidyRow}
-                </tr>
-                <tr>
-                  <td class="compare-row-label">⏰ 申請時程與截止</td>
-                  ${deadlineRow}
-                </tr>
-                <tr>
-                  <td class="compare-row-label">🎓 申請資格與門檻</td>
-                  ${eligRow}
-                </tr>
-                <tr>
-                  <td class="compare-row-label">📋 截止前準備重點</td>
-                  ${prepRow}
-                </tr>
-                <tr>
-                  <td class="compare-row-label">🔗 下一步行動</td>
-                  ${actionRow}
-                </tr>
-              </tbody>
-            </table>
-          </div>`;
-
-        openModal('compareModal');
-      }
-
-      /* ==================== 9. AI 選計畫與網頁導覽小幫手（雙軌引擎：內建臺馬智能知識庫 + 選填 Gemini API） ==================== */
-      const AI_MAX_THINKING_MS = 28000;
-
-      const GRAD_INSTITUTE_MAP = {
-        經研: '經濟學研究所',
-        經濟所: '經濟學研究所',
-        企研: '企業管理研究所',
-        財金所: '財務金融研究所',
-        會研: '會計學研究所',
-        國企所: '國際企業研究所',
-        資管所: '資訊管理研究所',
-        科管所: '科技管理研究所',
-        資工所: '資訊工程研究所',
-        電機所: '電機工程研究所',
-        電子所: '電子工程研究所',
-        電信所: '電信工程研究所',
-        光電所: '光電工程研究所',
-        機械所: '機械工程研究所',
-        化工所: '化學工程研究所',
-        材料所: '材料科學與工程研究所',
-        土木所: '土木工程研究所',
-        環工所: '環境工程研究所',
-        醫工所: '生物醫學工程研究所',
-        生醫所: '生物醫學研究所',
-        生科所: '生命科學研究所',
-        藥學所: '藥學研究所',
-        公衛所: '公共衛生研究所',
-        護理所: '護理學研究所',
-        法研: '法律學研究所',
-        科法所: '科技法律研究所',
-        政研: '政治學研究所',
-        國發所: '國家發展研究所',
-        公行所: '公共行政研究所',
-        外交所: '外交學研究所',
-        社會所: '社會學研究所',
-        社工所: '社會工作研究所',
-        心理所: '心理學研究所',
-        歷史所: '歷史學研究所',
-        中文所: '中國文學研究所',
-        外文所: '外國語文學研究所',
-        語言所: '語言學研究所',
-        教育所: '教育學研究所',
-        公領所: '公民教育與活動領導學研究所',
-        心輔所: '教育心理與輔導學研究所',
-        圖資所: '圖書資訊學研究所',
-        建築所: '建築學研究所',
-        城鄉所: '建築與城鄉研究所',
-        傳播所: '傳播研究所',
-        新聞所: '新聞研究所',
-        農經所: '農業經濟研究所',
-        森林所: '森林環境暨資源研究所'
-      };
-
-      const DEPT_SHORT_MAP = {
-        公領: '公民教育與活動領導學系',
-        心輔: '教育心理與輔導學系',
-        社教: '社會教育學系',
-        衛教: '健康促進與衛生教育學系',
-        人發: '人類發展與家庭學系',
-        特教: '特殊教育學系',
-        圖資: '圖書資訊學系',
-        東亞: '東亞學系',
-        華語: '華語文教學系',
-        臺文: '臺灣語文學系',
-        台文: '臺灣語文學系',
-        地政: '地政學系',
-        民族: '民族學系',
-        財政: '財政學系',
-        風管: '風險管理與保險學系',
-        統計: '統計學系',
-        生傳: '生物產業傳播暨發展學系',
-        生機: '生物機電工程學系',
-        工海: '工程科學及海洋工程學系',
-        工管: '工業管理系',
-        航太: '航空太空工程學系',
-        水利: '水利及海洋工程學系',
-        環工: '環境工程學系',
-        觀餐: '觀光餐旅系',
-        休運: '運動休閒與餐旅管理系',
-        體育: '體育與運動科學系',
-        視傳: '視覺傳達設計系',
-        工設: '工業設計系',
-        數媒: '數位媒體設計系',
-        美術: '美術學系',
-        音樂: '音樂學系',
-        戲劇: '戲劇學系',
-        機械: '機械系',
-        資工: '資工系',
-        電機: '電機系',
-        電子: '電子系',
-        化工: '化工系',
-        材料: '材料系',
-        土木: '土木系',
-        醫工: '醫工系',
-        生物: '生物系',
-        生科: '生科系',
-        生技: '生技系',
-        化學: '化學系',
-        物理: '物理系',
-        數學: '數學系',
-        藥學: '藥學系',
-        護理: '護理系',
-        公衛: '公衛系',
-        醫學: '醫學系',
-        牙醫: '牙醫系',
-        獸醫: '獸醫系',
-        農藝: '農藝系',
-        園藝: '園藝系',
-        森林: '森林系',
-        經濟: '經濟系',
-        財金: '財金系',
-        會計: '會計系',
-        國貿: '國貿系',
-        國企: '國企系',
-        企管: '企管系',
-        資管: '資管系',
-        商管: '商管學院',
-        管院: '管理學院',
-        政治: '政治系',
-        外交: '外交系',
-        公行: '公行系',
-        法律: '法律系',
-        社會: '社會系',
-        社工: '社工系',
-        心理: '心理系',
-        歷史: '歷史系',
-        中文: '中文系',
-        外文: '外文系',
-        英文: '英文系',
-        日文: '日文系',
-        韓文: '韓文系',
-        法文: '法文系',
-        德文: '德文系',
-        教育: '教育系',
-        建築: '建築系',
-        設計: '設計系',
-        傳播: '傳播系',
-        新聞: '新聞系',
-        廣電: '廣電系'
-      };
-
-      const NON_DEPT_GRADE_WORDS = /^(?:等|看|說|想|試|問|猜|查|找|選|比|買|吃|喝|玩|去|來|做|寫|讀|聽|聊|走|跑|休息|考慮|思考|準備|了解|確認|參考|比較|哪|這|那|每|第|萬|唯|統|單|唯獨|其中|任何|隨便|大|碩|博)/;
-
-      function classifyAcademicDomain(label) {
-        if (!label) return null;
-        if (/經濟|財金|會計|國貿|國企|企管|商管|管理|農經|財政|風管|統計/.test(label)) return 'econ-biz';
-        if (/機械|資工|電機|電子|電信|光電|化工|材料|土木|環工|醫工|生物|生醫|生科|生技|化學|物理|數學|藥學|護理|公衛|醫學|牙醫|獸醫|農藝|園藝|森林|生機|工海|航太|水利/.test(label)) {
-          return 'ai-bio-stem';
-        }
-        if (/公民教育|活動領導|公領|政治|外交|公行|法律|科法|國發|社會|社工|心理|心輔|社教|衛教|地政|民族|東亞/.test(label)) {
-          return 'law-pol-soc';
-        }
-        if (/歷史|中文|外文|英文|日文|韓文|法文|德文|語言|教育|人發|特教|圖資|華語|臺文|台文|建築|城鄉|設計|視傳|工設|數媒|美術|音樂|戲劇|傳播|新聞|廣電|生傳|觀餐|休運|體育/.test(label)) {
-          return 'culture-design';
-        }
-        return null;
-      }
-
-      function parseUserUtterance(rawText) {
-        const raw = String(rawText || '').trim();
-        const cleaned = raw
-          .replace(/^(?:其實|現在|目前|我現在是|我目前是|我其實是|我本來是|我是|我念|我讀|我唸|就讀|目前|我)+/, '')
-          .trim();
-
-        let deptLabel = null;
-        let gradeLabel = null;
-        const isCorrection = /不是|明明是|哪裡看出|搞錯|說錯|更正|糾正/.test(raw);
-        const numMap = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六' };
-
-        const gradGradeMatch = cleaned.match(/(碩[一二三四1-4]|博[一二三四五六七1-7]|碩士班?|博士班?|研究生)/);
-        if (gradGradeMatch) {
-          const g = gradGradeMatch[1];
-          if (/^碩[一1]$/.test(g)) gradeLabel = '碩一';
-          else if (/^碩[二2]$/.test(g)) gradeLabel = '碩二';
-          else if (/^碩[三3]$/.test(g)) gradeLabel = '碩三';
-          else if (/^碩[四4]$/.test(g)) gradeLabel = '碩四';
-          else if (/^博[一1]$/.test(g)) gradeLabel = '博一';
-          else if (/^博[二2]$/.test(g)) gradeLabel = '博二';
-          else if (/^博/.test(g)) gradeLabel = '博士生';
-          else gradeLabel = '碩士生';
-        }
-
-        for (const [abbr, fullName] of Object.entries(GRAD_INSTITUTE_MAP)) {
-          if (cleaned.includes(abbr)) {
-            deptLabel = fullName;
-            break;
-          }
-        }
-
-        if (!deptLabel) {
-          const fullInstMatch = cleaned.match(/([\u4e00-\u9fa5]{2,12}研究所)/);
-          if (fullInstMatch) {
-            deptLabel = fullInstMatch[1];
-          } else if (gradGradeMatch) {
-            const shortInstMatch = cleaned.match(/([\u4e00-\u9fa5]{2,6}所)/);
-            if (shortInstMatch && !/所以|所有|所在/.test(shortInstMatch[1])) {
-              deptLabel = shortInstMatch[1];
-            }
-          }
-        }
-
-        if (!deptLabel) {
-          for (const [shortKey, fullDept] of Object.entries(DEPT_SHORT_MAP)) {
-            const abbrGradeRegex = new RegExp(`${shortKey}(?:學?系|組|學院)?(?:大)?([一二三四五六1-6])(?:年級)?`);
-            const m = cleaned.match(abbrGradeRegex);
-            if (m) {
-              deptLabel = fullDept;
-              const gChar = numMap[m[1]] || m[1];
-              gradeLabel = `大${gChar}`;
-              break;
-            }
-            if (cleaned.includes(`${shortKey}系`) || cleaned.includes(`${shortKey}學系`) || cleaned.includes(`${shortKey}學院`) || cleaned === shortKey) {
-              deptLabel = fullDept;
-              break;
-            }
-          }
-        }
-
-        if (!deptLabel) {
-          const genericAbbrGrade = cleaned.match(/^([\u4e00-\u9fa5]{2,4})(?:學?系|組)?(?:大)?([一二三四五六1-6])(?:年級)?(?:$|[\s,，。！!？?])/);
-          if (genericAbbrGrade && !NON_DEPT_GRADE_WORDS.test(genericAbbrGrade[1])) {
-            deptLabel = `${genericAbbrGrade[1]}系`;
-            const gChar = numMap[genericAbbrGrade[2]] || genericAbbrGrade[2];
-            gradeLabel = `大${gChar}`;
-          }
-        }
-
-        if (!deptLabel) {
-          const genericDeptMatch = cleaned.match(/([\u4e00-\u9fa5]{2,12}學?系)/);
-          if (genericDeptMatch && !/關係|聯繫|體系|系統/.test(genericDeptMatch[1])) {
-            deptLabel = genericDeptMatch[1];
-          }
-        }
-
-        if (!gradeLabel) {
-          const ugGradeMatch = cleaned.match(/(大[一二三四五六1-6]|延畢)/);
-          if (ugGradeMatch) {
-            const g = ugGradeMatch[1];
-            if (g === '延畢') gradeLabel = '延畢生';
-            else gradeLabel = `大${numMap[g.slice(1)] || g.slice(1)}`;
-          }
-        }
-
-        const tags = [];
-        const domainKey = classifyAcademicDomain(deptLabel || cleaned);
-
-        if (gradeLabel === '大一' || /大一|新生|沒雅思|無雅思|免雅思|免英檢/.test(cleaned)) {
-          tags.push('freshman');
-        }
-        if (/實習|企業|台商|臺商|職場|工作/.test(cleaned)) {
-          tags.push('corp-intern');
-        }
-        if (/交換|雙聯|留學|姊妹校|馬來亞|拉曼|monash|蒙納許|nottingham|諾丁漢/.test(cleaned)) {
-          tags.push('uk-au-branch');
-        }
-        if (/獎學金|補助|津貼|全額|生活費|學海|百億|圓夢/.test(cleaned)) {
-          tags.push('high-grant');
-        }
-        if (/短期|營隊|論壇|寒假|暑假|研習/.test(cleaned)) {
-          tags.push('short-forum');
-        }
-        if (/急|近期|馬上|1–3|一到三|快截止/.test(cleaned)) {
-          tags.push('urgent-sprint');
-        }
-        if (domainKey === 'ai-bio-stem' || /ai|生醫|生物|資工|工程|理工|機械|電機|藥學/.test(cleaned)) {
-          tags.push('ai-tech');
-        }
-        if (domainKey === 'culture-design' || /文化|文創|歷史|建築|設計|華語/.test(cleaned)) {
-          tags.push('culture-creative');
-        }
-
-        const uniqueTags = Array.from(new Set(tags));
-        const hasAnySignal = Boolean(deptLabel || gradeLabel || uniqueTags.length > 0);
-
-        return {
-          deptLabel,
-          gradeLabel,
-          domainKey,
-          tags: uniqueTags,
-          hasAnySignal,
-          isCorrection
-        };
-      }
-
-      function extractConversationProfile() {
-        let deptLabel = null;
-        let gradeLabel = null;
-        let domainKey = null;
-        const tagSet = new Set();
-
-        state.aiMessages.forEach((msg) => {
-          if (msg.role !== 'user') return;
-          const parsed = parseUserUtterance(msg.text);
-          if (parsed.deptLabel) {
-            deptLabel = parsed.deptLabel;
-            domainKey = parsed.domainKey || classifyAcademicDomain(deptLabel);
-          }
-          if (parsed.gradeLabel) {
-            gradeLabel = parsed.gradeLabel;
-          }
-          parsed.tags.forEach((t) => tagSet.add(t));
-        });
-
-        const summaryParts = [deptLabel, gradeLabel].filter(Boolean);
-        return {
-          deptLabel,
-          gradeLabel,
-          domainKey,
-          tags: Array.from(tagSet),
-          summaryText: summaryParts.join('・')
-        };
-      }
-
-      function buildGeminiContentsFromHistory() {
-        const recent = state.aiMessages.slice(-10);
-        const contents = [];
-
-        recent.forEach((msg) => {
-          const role = msg.role === 'user' ? 'user' : 'model';
-          if (contents.length === 0 && role !== 'user') return;
-
-          const last = contents[contents.length - 1];
-          if (last && last.role === role) {
-            last.parts[0].text += `\n${msg.text}`;
-          } else {
-            contents.push({
-              role,
-              parts: [{ text: msg.text }]
+        if (!q) {
+          headerHint.innerHTML = '<span>熱門搜尋關鍵字</span><span>↑↓ 選擇・Enter 確認</span>';
+          HOT_SEARCH_SUGGESTIONS.forEach(function (s) {
+            items.push({
+              type: 'keyword',
+              query: s.query,
+              title: s.query,
+              sub: '點擊立即篩選相關計畫',
+              tag: s.tag
             });
-          }
-        });
-
-        return contents;
-      }
-
-      async function callGeminiWithExponentialBackoff(basePayload, signal) {
-        const rawKeyOrUrl = (state.customApiKey || '').trim();
-        const isCustomProxyUrl = /^https?:\/\//i.test(rawKeyOrUrl);
-        const apiUrl = isCustomProxyUrl
-          ? rawKeyOrUrl
-          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${rawKeyOrUrl}`;
-        const delays = [1000, 2000, 4000];
-        const payloadVariants = isCustomProxyUrl
-          ? [{ ...basePayload }]
-          : [
-              { ...basePayload, tools: [{ google_search: {} }] },
-              { ...basePayload }
-            ];
-        let lastError = null;
-
-        for (const variantPayload of payloadVariants) {
-          for (let attempt = 0; attempt <= delays.length; attempt++) {
-            try {
-              const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(variantPayload),
-                signal
-              });
-
-              if (response.ok) {
-                return await response.json();
-              }
-
-              lastError = new Error(`HTTP ${response.status}`);
-
-              if (response.status === 400 || response.status === 403) {
-                break;
-              }
-
-              if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
-                await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
-                continue;
-              }
-              break;
-            } catch (err) {
-              if (err && err.name === 'AbortError') throw err;
-              lastError = err;
-              if (attempt < delays.length) {
-                await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
-                continue;
-              }
-              break;
-            }
-          }
-        }
-
-        throw lastError || new Error('Gemini 連線失敗');
-      }
-
-      function extractGroundingSources(candidate) {
-        const metadata = candidate && candidate.groundingMetadata;
-        if (!metadata) return [];
-
-        const rawList = Array.isArray(metadata.groundingAttributions)
-          ? metadata.groundingAttributions
-          : Array.isArray(metadata.groundingChunks)
-          ? metadata.groundingChunks
-          : [];
-
-        const seen = new Set();
-        return rawList
-          .map((item) => ({
-            uri: item && item.web && item.web.uri,
-            title: item && item.web && item.web.title
-          }))
-          .filter((src) => {
-            if (!src.uri || !src.title || seen.has(src.uri)) return false;
-            seen.add(src.uri);
-            return true;
-          })
-          .slice(0, 3);
-      }
-
-      function parseAiStructuredReply(rawReply, userInput) {
-        let cleanText = String(rawReply || '').trim();
-        let programIds = [];
-        let suggestedTags = [];
-
-        const progMatch = cleanText.match(/\[PROGRAMS:\s*([^\]]+)\]/i);
-        if (progMatch) {
-          programIds = progMatch[1]
-            .split(',')
-            .map((s) => s.trim())
-            .filter((id) => PROGRAMS.some((p) => p.id === id))
-            .slice(0, 3);
-          cleanText = cleanText.replace(progMatch[0], '').trim();
-        }
-
-        const tagMatch = cleanText.match(/\[TAGS:\s*([^\]]+)\]/i);
-        if (tagMatch) {
-          suggestedTags = tagMatch[1]
-            .split(',')
-            .map((s) => s.trim())
-            .filter((tid) => INTEREST_TOPICS.some((t) => t.id === tid))
-            .slice(0, 4);
-          cleanText = cleanText.replace(tagMatch[0], '').trim();
-        }
-
-        cleanText = cleanText.replace(/^#{1,4}\s+/gm, '').trim();
-
-        return {
-          text: cleanText,
-          programIds,
-          suggestedTags
-        };
-      }
-
-      function generateSmartLocalReply(userInput) {
-        const raw = String(userInput || '').trim();
-        const q = normalizeText(raw);
-        const profile = extractConversationProfile();
-        const currentTurn = parseUserUtterance(raw);
-        const nextStepHint = profile.summaryText
-          ? `小幫手目前記得你的條件是「${profile.summaryText}」，隨時可以繼續問我適合的補助、實習、簽證或免雅思門檻喔！`
-          : '你可以直接輸入「科系年級」（例如：公領一、經研碩一、政治五、機械一），或問我「免雅思計畫、簽證流程、補助金額比較、馬來西亞生活費」喔！';
-
-        if (/^(嗨|嘿|哈囉|哈摟|你好|您好|安安|早安|午安|晚安|hi|hello|hey)[!！~～。\s]*$/i.test(raw)) {
-          return {
-            text: `哈囉你好！很高興為你服務 😊\n\n${nextStepHint}`,
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        if (/^(謝謝|感謝|多謝|太感謝了|懂了|了解|明白了|ok|okay|thanks|thank you)[!！~～。\s]*$/i.test(raw)) {
-          return {
-            text: `不客氣！很高興能幫上忙 😊 如果之後想到任何修課學分抵免、簽證或海外補助細節，隨時都可以再問小幫手喔！`,
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        if (raw.length === 1) {
-          return {
-            text: `哈囉！看到你輸入了「${raw}」，是不是不小心按到了呢？\n\n${nextStepHint}`,
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        if (/怎麼用|如何使用|網站.*功能|網頁.*功能|教學|怎麼篩選|怎麼比較/.test(q)) {
-          return {
-            text:
-              '這個平台整合了 18 項臺灣與馬來西亞官方交流與補助計畫，你可以這樣操作：\n' +
-              '1. 點擊右上角「✨ 調整興趣偏好」，勾選方向後全站卡片會自動計算「🎯 契合度」並由高到低排序。\n' +
-              '2. 使用上方搜尋列或情境快篩（如「大一即可關注」、「月領高額補助」）快速縮小範圍。\n' +
-              '3. 點擊卡片右上角「＋ 比較」，可將最多 3 項計畫放進並排比較表一次對照！',
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        if (/簽證|visa|emgs|入境|護照|mdac|居留/.test(q)) {
-          return {
-            text:
-              '赴馬來西亞依停留天數與性質，簽證規定分為兩種：\n' +
-              '1. 30 天內短期營隊／研習（如 ASTW 論壇、UM 暑期營）：持中華民國護照享免簽證入境，只需在出發前 3 天內免費線上填寫「馬來西亞數位入境卡（MDAC）」即可。\n' +
-              '2. 長期交換（1 學期以上）或企業實習：須由馬來西亞接待大學透過 EMGS 系統代辦「學生簽證（Student Pass）」，或由實習企業申請「專業參訪簽證（PVP）」，建議預留 6–8 週辦理體檢與核准函（VAL）。',
-            programIds: ['astw-youth-forum', 'um-partner-exchange', 'moe-xuehai-zhumeng'],
-            suggestedTags: []
-          };
-        }
-
-        if (/雅思|托福|多益|英檢|英文門檻|語言門檻|免雅思|沒雅思|無雅思|不會英文/.test(q)) {
-          return {
-            text:
-              '沒有雅思或托福成績也完全可以出發！平台中有多項免正式英檢的友善方案：\n' +
-              '1. 免正式雅思交換：「拉曼大學（UTAR）交換計畫」接受臺灣原校開立的英文能力證明，且校園華語與英語雙語友善。\n' +
-              '2. 免英檢短期研習：「臺馬青年永續與創新論壇（ASTW）」、「馬來亞大學暑期研習營」與「怡保舊街場文化創生實習」皆無強制英檢證書門檻。\n' +
-              '3. 若目標是英澳分校（Monash、Nottingham）或馬來亞大學學期交換，則建議提前準備 IELTS 5.5–6.5 或同等托福成績。',
-            programIds: ['utar-exchange-program', 'astw-youth-forum', 'ipoh-creative-placemaking'],
-            suggestedTags: ['freshman']
-          };
-        }
-
-        if (/學分|抵免|原校學費|繳學費|雙聯|延畢/.test(q)) {
-          return {
-            text:
-              '關於學費與學分抵免的兩大重點：\n' +
-              '1. 學費減免：透過姊妹校交換（如馬來亞大學 UM、拉曼大學 UTAR、Monash 與 Nottingham 馬來西亞分校），皆「只需繳交臺灣原校學費、免繳馬國大學學費」，還能同時申請教育部「學海飛颺」或「學海惜珠」補助機票與生活費！\n' +
-              '2. 學分抵免：出發前先下載馬國大學課程大綱，向原系辦填寫「出國選課學分抵免預審單」即可安心抵免必修或選修學分。',
-            programIds: ['um-partner-exchange', 'monash-malaysia-exchange', 'utar-exchange-program'],
-            suggestedTags: ['uk-au-branch']
-          };
-        }
-
-        if (/生活費|物價|住宿|安全|氣候|天氣|飲食|清真|馬幣|語言環境|生活/.test(q)) {
-          return {
-            text:
-              '馬來西亞是臺灣學生跨國學習性價比極高的國家，生活重點如下：\n' +
-              '1. 物價與生活費：吉隆坡、檳城外食每餐約 RM 8–18（約新臺幣 55–125 元），學生每月含校內宿舍生活費約新臺幣 12,000–18,000 元，遠低於歐美澳。\n' +
-              '2. 雙語無痛適應：吉隆坡、檳城、怡保華人比例高，日常生活講華語完全暢通，大學課堂與跨國企業則採全英語教學，能同時兼顧安全感與英語實戰。\n' +
-              '3. 氣候與文化：全年約 25–33°C（室內冷氣強建議帶薄外套），並尊重穆斯林清真（Halal）飲食文化即可。',
-            programIds: ['um-summer-research', 'utar-exchange-program', 'ipoh-creative-placemaking'],
-            suggestedTags: []
-          };
-        }
-
-        if (/補助最多|哪個補助|錢最多|金額|生活津貼|疊加|獎學金比較/.test(q)) {
-          return {
-            text:
-              '全站 18 項計畫的補助額度可分為三個梯隊：\n' +
-              '1. 最高額全額級：「青年百億海外圓夢基金」（最高百萬元級專案補助）、「教育部學海惜珠」（具低收／中低收證明最高逾 30 萬元）、「外交部臺灣獎助金」（博士候選人／學者每月 5–6 萬元＋機票）。\n' +
-              '2. 交換／實習主流級：「教育部學海飛颺」（5–30 萬元）、「學海築夢／新南向學海築夢」（機票＋生活費約 10–20 萬元）、「經濟部貿易小尖兵」（機票＋每月 2–3 萬元津貼）。\n' +
-              '💡 省錢祕訣：姊妹校「免對方學費」可與教育部「學海飛颺」同時疊加申請！',
-            programIds: ['youth-dream-fund', 'moe-xuehai-xizhu', 'moea-trade-vanguard'],
-            suggestedTags: ['high-grant']
-          };
-        }
-
-        if (
-          state.lastRecommendedIds.length > 0 &&
-          /這幾個|上面|剛才|第一個|第二個|第三個|比較推薦哪個|怎麼選/.test(q) &&
-          !currentTurn.deptLabel &&
-          !currentTurn.gradeLabel
-        ) {
-          const prevProgs = state.lastRecommendedIds
-            .map((id) => PROGRAMS.find((p) => p.id === id))
-            .filter(Boolean);
-          if (prevProgs.length > 0) {
-            const compareLines = prevProgs
-              .map((p, i) => `${i + 1}. 【${p.title}】補助：${p.subsidy}｜時程：${p.deadline}`)
-              .join('\n');
-            return {
-              text: `幫你快速對照剛剛推薦的這 ${prevProgs.length} 項計畫差異：\n${compareLines}\n\n💡 建議你可以直接點擊這幾張卡片右上角的「＋ 比較」，就能在畫面右下角開啟完整的並排對照表喔！`,
-              programIds: prevProgs.map((p) => p.id),
-              suggestedTags: []
-            };
-          }
-        }
-
-        if (/你是誰|你叫什麼|真人|機器人|ai嗎|幾歲|在哪裡/.test(q)) {
-          return {
-            text: `我是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手 🤖，內建 18 項官方計畫資料庫與臺馬申請攻略！\n\n${nextStepHint}`,
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        if (/是誰|這個人|認識.+嗎/.test(q)) {
-          return {
-            text: `小幫手目前在 18 項官方計畫資料庫與公開紀錄中查無「${raw.replace(/[?？!！。]/g, '')}」的相關資料（若是指諮詢表單裡的「陳硯周」，那只是填寫範例的虛擬人名喔！）。\n\n${nextStepHint}`,
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        const hasProgramSearchIntent =
-          currentTurn.hasAnySignal ||
-          /推薦|計畫|申請|補助|獎學金|實習|交換|雙聯|研究|論文|碩士|博士|馬來亞|拉曼|monash|永信|學海|圓夢|門檻|資格|截止/.test(q);
-
-        if (!hasProgramSearchIntent) {
-          return {
-            text: `收到你說的「${raw}」了！😊 目前小幫手正以「內建臺馬智能知識庫」為你服務（免登入即可查詢全站 18 項計畫與申請攻略；若想聊網站以外的開放主題，也可點右上角 🔑 貼上免費 Gemini 金鑰）。\n\n你可以直接輸入你的「科系年級」（例如：公領一、經研碩一、機械一），或問我「免雅思計畫、簽證辦理、補助金額比較、馬來西亞生活費」！`,
-            programIds: [],
-            suggestedTags: []
-          };
-        }
-
-        const activeTags = profile.tags.length > 0 ? profile.tags : currentTurn.tags;
-        const domain = profile.domainKey || currentTurn.domainKey;
-
-        const scored = PROGRAMS.map((p) => {
-          let score = 0;
-          activeTags.forEach((tag) => {
-            if (p.interestTags.includes(tag)) score += 25;
           });
+        } else {
+          headerHint.innerHTML = '<span>快速跳轉符合計畫</span><span>點擊直達詳情</span>';
+          const matchedProgs = PROGRAMS.filter(function (p) {
+            return matchesFuzzySearch(p, q);
+          }).slice(0, 6);
 
-          if (domain === 'econ-biz') {
-            if (['moea-trade-vanguard', 'um-partner-exchange', 'monash-malaysia-exchange', 'taiwan-fellowship', 'youth-dream-fund'].includes(p.id)) {
-              score += 28;
-            }
-          } else if (domain === 'ai-bio-stem') {
-            if (['asia-yungshin-ai-intern', 'usm-utm-stem-exchange', 'teep-iipp-tm-intern', 'monash-malaysia-exchange'].includes(p.id)) {
-              score += 30;
-            }
-          } else if (domain === 'law-pol-soc') {
-            if (['astw-youth-forum', 'youth-dream-fund', 'yda-nsb-deep-study', 'nottingham-malaysia-exchange', 'um-partner-exchange', 'ipoh-creative-placemaking'].includes(p.id)) {
-              score += 28;
-            }
-          } else if (domain === 'culture-design') {
-            if (['ipoh-creative-placemaking', 'kl-architecture-design-intern', 'yda-nsb-deep-study', 'astw-youth-forum'].includes(p.id)) {
-              score += 28;
-            }
+          matchedProgs.forEach(function (p) {
+            items.push({
+              type: 'program',
+              programId: p.id,
+              module: p.module,
+              title: p.title,
+              sub: p.subsidy,
+              tag: p.moduleLabel
+            });
+          });
+        }
+
+        if (items.length === 0) {
+          wrap.classList.remove('is-dropdown-open');
+          input.setAttribute('aria-expanded', 'false');
+          listEl.innerHTML = '';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (item, idx) {
+          const isHi = idx === state.acHighlightIndex;
+          if (item.type === 'keyword') {
+            return (
+              '<li class="ac-item ' + (isHi ? 'is-highlighted' : '') + '" role="option" data-ac-type="keyword" data-ac-query="' + escapeHtml(item.query) + '">' +
+                '<div class="ac-item-left">' +
+                  '<span class="ac-icon-search">🔍</span>' +
+                  '<div class="ac-text-wrap">' +
+                    '<span class="ac-text-main"><strong>' + escapeHtml(item.title) + '</strong></span>' +
+                    '<span class="ac-text-sub">' + escapeHtml(item.sub) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="ac-item-tag">' + escapeHtml(item.tag) + '</span>' +
+              '</li>'
+            );
           }
+          const modCls = item.module === 'short' ? 'mod-short' : (item.module === 'long' ? 'mod-long' : 'mod-intern');
+          return (
+            '<li class="ac-item ' + (isHi ? 'is-highlighted' : '') + '" role="option" data-ac-type="program" data-ac-prog-id="' + escapeHtml(item.programId) + '">' +
+              '<div class="ac-item-left">' +
+                '<span class="ac-icon-prog ' + modCls + '">★</span>' +
+                '<div class="ac-text-wrap">' +
+                  '<span class="ac-text-main"><strong>' + escapeHtml(item.title) + '</strong></span>' +
+                  '<span class="ac-text-sub">' + escapeHtml(item.sub) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<span class="ac-item-tag">' + escapeHtml(item.tag) + '</span>' +
+            '</li>'
+          );
+        }).join('');
 
-          if (profile.gradeLabel && /^碩|^博/.test(profile.gradeLabel)) {
-            if (['taiwan-fellowship', 'teep-iipp-tm-intern', 'um-partner-exchange', 'monash-malaysia-exchange', 'youth-dream-fund'].includes(p.id)) {
-              score += 18;
-            }
-          }
+        wrap.classList.add('is-dropdown-open');
+        input.setAttribute('aria-expanded', 'true');
+      }
 
-          return { prog: p, score };
-        })
-          .sort((a, b) => b.score - a.score || a.prog.defaultOrder - b.prog.defaultOrder)
-          .slice(0, 3);
+      function closeAutocompleteDropdown() {
+        const wrap = document.getElementById('searchInputWrap');
+        const input = document.getElementById('searchInput');
+        if (wrap) wrap.classList.remove('is-dropdown-open');
+        if (input) input.setAttribute('aria-expanded', 'false');
+        state.acHighlightIndex = -1;
+      }
 
-        const topProgs = scored.map((item) => item.prog);
-        const apologyPrefix = currentTurn.isCorrection
-          ? '非常抱歉剛剛理解有誤！已經完全更新為你的正確背景囉 🙏\n\n'
-          : '';
-        const conditionHeader = profile.summaryText
-          ? `結合你的條件（${profile.summaryText}），小幫手為你精選出以下最適合的計畫：\n`
-          : '依據你的需求，小幫手為你精選出以下最適合的計畫：\n';
+      /* ==================== 13. AI 選計畫與網頁導覽小幫手 ==================== */
+      function buildLocalAiReply(userText) {
+        const q = userText.trim();
+        const lower = q.toLowerCase();
 
-        const listText = topProgs
-          .map((p, idx) => `${idx + 1}. ${p.title}：${p.subsidy}（${p.deadline}）`)
-          .join('\n');
+        if (/功能|怎麼用|教學|如何使用|篩選|導覽/.test(q)) {
+          return {
+            text:
+              '歡迎使用「台馬青年交流與補助整合平台」！你可以透過以下 4 個步驟快速找到最佳方案：\n' +
+              '1. 點擊右上角「✨ 調整興趣偏好」勾選你的領域（可複選），系統會自動計算「🎯 契合度」並排在最前面。\n' +
+              '2. 使用上方搜尋列或「情境快篩」篩選大一可關注、月領高額補助或近期截止計畫。\n' +
+              '3. 在任意卡片右上角點「＋ 比較」，最多可將 3 項計畫放入右下角並排比較表。\n' +
+              '4. 點擊「申請重點」可查看準備清單並一鍵複製，或點「一對一申請諮詢」預約協助！',
+            programs: [],
+            suggestedInterests: []
+          };
+        }
+
+        if (/簽證|emgs|val|護照|居留/.test(lower)) {
+          return {
+            text:
+              '赴馬來西亞交流與實習的簽證重點整理：\n' +
+              '• 短期研習／參訪（30 天內）：臺灣護照享馬來西亞免簽證入境 30 天（須於入境前 3 天線上填寫 MDAC 電子入境卡）。\n' +
+              '• 學期交換／實習（超過 30 天）：須由馬來西亞接待大學透過 EMGS（Education Malaysia Global Services）申請學生流動簽證（VAL），建議出發前 6–8 週送件。',
+            programs: [
+              PROGRAMS.find(function (p) { return p.id === 'monash-malaysia-exchange'; }),
+              PROGRAMS.find(function (p) { return p.id === 'um-partner-exchange'; })
+            ].filter(Boolean),
+            suggestedInterests: ['uk-au-branch']
+          };
+        }
+
+        if (/大一|新生|免雅思|沒雅思|沒有雅思|英文不好|多益/.test(lower)) {
+          const picks = [
+            PROGRAMS.find(function (p) { return p.id === 'youth-dream-fund'; }),
+            PROGRAMS.find(function (p) { return p.id === 'utar-exchange-program'; }),
+            PROGRAMS.find(function (p) { return p.id === 'ocac-sea-school-service'; }),
+            PROGRAMS.find(function (p) { return p.id === 'um-summer-research'; })
+          ].filter(Boolean);
+          return {
+            text:
+              '大一新生或尚未考取雅思／托福的同學，非常推薦從以下「免雅思／大一友善」方案起步：\n' +
+              '• 青年百億海外圓夢基金：18 歲以上大一即可組隊提案或報名海外見習，全額補助機票與生活費。\n' +
+              '• 拉曼大學（UTAR）交換：憑原校英文修課證明即可申請，免考雅思、華語英語雙語環境極友善。\n' +
+              '• 僑委會東南亞僑校志願服務（馬來西亞華校組）：大一即可組隊赴馬國獨中服務，溝通無障礙！',
+            programs: picks,
+            suggestedInterests: ['freshman', 'short-forum']
+          };
+        }
+
+        if (/碩|博|研究|實驗室|千里馬|teep|獎助金/.test(lower)) {
+          const picks = [
+            PROGRAMS.find(function (p) { return p.id === 'teep-iipp-tm-intern'; }),
+            PROGRAMS.find(function (p) { return p.id === 'taiwan-fellowship'; }),
+            PROGRAMS.find(function (p) { return p.id === 'usm-utm-stem-exchange'; }),
+            PROGRAMS.find(function (p) { return p.id === 'mofa-ingo-youth-intern'; })
+          ].filter(Boolean);
+          return {
+            text:
+              '針對碩博士研究生與科研領域同學，為你精選以下高補助學術與實習資源：\n' +
+              '• 國科會千里馬計畫 ＆ 教育部 TEEP：支持博士生赴外研究及碩博士生實驗室蹲點。\n' +
+              '• 外交部臺灣獎助金：每月提供 5–6 萬元生活補助與往返直航機票。\n' +
+              '• 外交部 INGO 實習計畫：研究生亦可個人申請赴馬來西亞或亞太區國際組織實習（最高補助 20 萬元）。',
+            programs: picks,
+            suggestedInterests: ['ai-tech', 'high-grant']
+          };
+        }
+
+        if (/實習|企業|工作|台商|ingo|僑校/.test(lower)) {
+          const picks = [
+            PROGRAMS.find(function (p) { return p.id === 'moe-xuehai-zhumeng'; }),
+            PROGRAMS.find(function (p) { return p.id === 'mofa-ingo-youth-intern'; }),
+            PROGRAMS.find(function (p) { return p.id === 'myapec-youthconnect-malaysia'; }),
+            PROGRAMS.find(function (p) { return p.id === 'ocac-sea-school-service'; })
+          ].filter(Boolean);
+          return {
+            text:
+              '為你推薦馬來西亞相關海外實習與文化服務方案：\n' +
+              '• 企業與科技實習：教育部「新南向學海築夢」與「國科會千里馬／TEEP 實驗室蹲點」。\n' +
+              '• 企業工作與僑校服務：馬來西亞政府「MyAPEC YouthConnect」赴馬企業 4–12 個月給薪短期工作，以及僑委會「赴東南亞僑校志願服務作業計畫（馬來西亞華校組）」！',
+            programs: picks,
+            suggestedInterests: ['corp-intern', 'high-grant']
+          };
+        }
+
+        if (/馬來亞|monash|蒙納許|諾丁漢|nottingham|拉曼|雙聯|交換|名校/.test(lower)) {
+          const picks = [
+            PROGRAMS.find(function (p) { return p.id === 'monash-malaysia-exchange'; }),
+            PROGRAMS.find(function (p) { return p.id === 'um-partner-exchange'; }),
+            PROGRAMS.find(function (p) { return p.id === 'nottingham-malaysia-exchange'; }),
+            PROGRAMS.find(function (p) { return p.id === 'utar-exchange-program'; })
+          ].filter(Boolean);
+          return {
+            text:
+              '馬來西亞擁有世界百大名校與英澳大學直屬分校，繳交臺灣原校學費即可體驗全英語教學並搭配教育部「學海飛颺」補助：\n' +
+              '• 澳洲蒙納許大學馬來西亞分校（Monash）＆ 英國諾丁漢大學分校（Nottingham）\n' +
+              '• 馬來亞大學（UM）與拉曼大學（UTAR 免雅思友善）',
+            programs: picks,
+            suggestedInterests: ['uk-au-branch', 'high-grant']
+          };
+        }
+
+        const matchedBySearch = PROGRAMS.filter(function (p) {
+          return matchesFuzzySearch(p, q);
+        }).slice(0, 4);
+
+        if (matchedBySearch.length > 0) {
+          return {
+            text: '根據你的關鍵字「' + q + '」，為你從資料庫找到以下最相符的臺馬交流與補助計畫：',
+            programs: matchedBySearch,
+            suggestedInterests: []
+          };
+        }
 
         return {
-          text: `${apologyPrefix}${conditionHeader}${listText}\n\n你可以直接點擊下方計畫卡片查看申請重點，或一鍵同步條件至首頁排序！`,
-          programIds: topProgs.map((p) => p.id),
-          suggestedTags: activeTags.slice(0, 4)
+          text:
+            '已收到你的需求！以下為目前最受臺灣大專青年歡迎的 4 項代表性臺馬計畫（你也可以告訴我你的「年級、科系」或是否已有「雅思／多益成績」，讓我為你精準篩選）：',
+          programs: [
+            PROGRAMS[0],
+            PROGRAMS[6],
+            PROGRAMS[12],
+            PROGRAMS[13]
+          ],
+          suggestedInterests: ['high-grant', 'short-forum']
         };
       }
 
-      async function fetchAiReplyWithTimeout(userInput) {
-        const controller = new AbortController();
-        state.aiAbortController = controller;
-        const timeoutId = setTimeout(() => controller.abort(), AI_MAX_THINKING_MS);
-
-        const catalogText = PROGRAMS.map(
-          (p) =>
-            `- id: ${p.id} | 名稱: ${p.title} | 類別: ${p.moduleLabel} | 補助: ${p.subsidy} | 截止: ${p.deadline} | 資格: ${p.eligibilityShort}`
-        ).join('\n');
-
-        const validTagSummary = INTEREST_TOPICS.map((t) => `${t.id}(${t.label})`).join('、');
-
-        const systemInstructionText = [
-          '你是「台馬青年交流與補助整合平台」的 AI 選計畫小幫手（一律自稱「小幫手」，嚴禁使用「學姊」「學長姐」）。',
-          '【最高原則一 — 嚴格事實查核、絕對禁止腦補與捏造】：',
-          '1. 回答任何人物、單位、計畫補助或法規問題時，只能依據「平台 18 項官方計畫資料庫」或確切公開事實作答。',
-          '2. 絕對不可編造不存在的職稱、協會或頭銜！如果資料庫與確切公開知識中查無此人（例如諮詢表單範例裡的虛擬人名「陳硯周」，或一般非公眾人物），必須坦誠回答「小幫手在官方資料庫與公開資訊中查無此人的相關紀錄」，嚴禁猜測或瞎編。',
-          '3. 輸出格式請保持乾淨自然純文字，不要使用 ** 或 ### 等原始 Markdown 符號。',
-          '【最高原則二 — 精準理解使用者系所與上下文】：',
-          '4. 務必精準辨識臺灣大學生與研究生的系所簡稱，絕不可張冠李戴！例如：「公領一」是「公民教育與活動領導學系大一」、「經研碩一」是「經濟學研究所碩士一年級」、「企研」是「企業管理研究所」、「資工所」是「資訊工程研究所」、「電信所」是「電信工程研究所」、「生醫所」是「生物醫學研究所」、「法研所」是「法律學研究所」、「政研所」是「政治學研究所」、「機械一」是「機械系大一」。',
-          '5. 若使用者糾正之前的理解，請立即誠懇致歉並完全以使用者最新說明的系所年級為準。',
-          '6. 無論使用者提出一般閒聊、流行文化（如 5566）、人物查詢、馬來西亞生活疑問，或具體申請流程追問，都必須正面針對當下這句話自然回答；不要每次都機械式貼出 3 點清單。',
-          '7. 僅當使用者提供背景尋求建議或要求推薦計畫時，才從下方 18 項官方計畫中挑出最貼合的 2～3 項說明理由，並在回覆最末行附上隱藏標記（使用者畫面會自動轉為卡片按鈕）：',
-          '   [PROGRAMS: id1, id2, id3]',
-          `   [TAGS: tag1, tag2]（可用標籤：${validTagSummary}）`,
-          '8. 請保持回覆精簡好讀（建議控制在 250～400 字內），但務必完整收尾、不可中斷句子。',
-          '',
-          '【平台收錄之 18 項官方計畫資料庫】：',
-          catalogText
-        ].join('\n');
-
-        const contents = buildGeminiContentsFromHistory();
-
-        const basePayload = {
-          contents,
-          systemInstruction: {
-            parts: [{ text: systemInstructionText }]
-          },
-          generationConfig: {
-            temperature: 0.2
-          }
-        };
-
-        try {
-          const result = await callGeminiWithExponentialBackoff(basePayload, controller.signal);
-          clearTimeout(timeoutId);
-
-          const candidate = result && result.candidates && result.candidates[0];
-          const parts = candidate && candidate.content && candidate.content.parts;
-          const rawReply = Array.isArray(parts)
-            ? parts.map((part) => part.text || '').join('')
-            : '';
-
-          if (!rawReply.trim()) {
-            throw new Error('Gemini 回傳內容為空');
-          }
-
-          const parsed = parseAiStructuredReply(rawReply, userInput);
-          if (!parsed.text) {
-            throw new Error('Gemini 解析後內容為空');
-          }
-          parsed.sources = extractGroundingSources(candidate);
-          return parsed;
-        } catch (err) {
-          clearTimeout(timeoutId);
-          return generateSmartLocalReply(userInput);
-        } finally {
-          state.aiAbortController = null;
-        }
-      }
-
-      function formatAiBubbleHtml(text) {
-        return escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      }
-
-      function renderAiMessages() {
+      function appendAiMessage(role, payload) {
         const container = document.getElementById('aiMessages');
         if (!container) return;
 
-        const htmlParts = state.aiMessages.map((msg) => {
-          const rowClass = msg.role === 'user' ? 'is-user' : 'is-bot';
-          let extrasHtml = '';
+        const row = document.createElement('div');
+        row.className = 'ai-msg-row ' + (role === 'user' ? 'is-user' : 'is-bot');
 
-          if (msg.role === 'bot') {
-            if (Array.isArray(msg.programIds) && msg.programIds.length > 0) {
-              const pills = msg.programIds
-                .map((pid) => {
-                  const prog = PROGRAMS.find((p) => p.id === pid);
-                  if (!prog) return '';
-                  return `<button type="button" class="ai-program-pill" data-ai-open-detail="${prog.id}">📄 ${escapeHtml(prog.title)}</button>`;
-                })
-                .filter(Boolean)
-                .join('');
-              if (pills) {
-                extrasHtml += `<div class="ai-program-links">${pills}</div>`;
-              }
-            }
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-bubble';
+        bubble.textContent = payload.text || '';
+        row.appendChild(bubble);
 
-            if (Array.isArray(msg.sources) && msg.sources.length > 0) {
-              const sourceLinks = msg.sources
-                .map(
-                  (src) =>
-                    `<a href="${escapeHtml(src.uri)}" target="_blank" rel="noopener noreferrer" data-ext-url="${escapeHtml(src.uri)}" data-ext-title="${escapeHtml(src.title)}" class="ai-source-link external-link-trigger">🔎 ${escapeHtml(src.title)}</a>`
-                )
-                .join('');
-              extrasHtml += `<div class="ai-sources-wrap"><span>資料來源：</span>${sourceLinks}</div>`;
-            }
-
-            if (Array.isArray(msg.suggestedTags) && msg.suggestedTags.length > 0) {
-              const tagNames = msg.suggestedTags
-                .map((tid) => {
-                  const t = INTEREST_TOPICS.find((item) => item.id === tid);
-                  return t ? t.label : '';
-                })
-                .filter(Boolean);
-              if (tagNames.length > 0) {
-                extrasHtml += `
-                  <button type="button" class="ai-apply-sort-btn" data-ai-apply-tags="${escapeHtml(msg.suggestedTags.join(','))}">
-                    <span>✨ 套用「${escapeHtml(tagNames.join('、'))}」至首頁排序</span>
-                  </button>`;
-              }
-            }
-          }
-
-          return `
-            <div class="ai-msg-row ${rowClass}">
-              <div class="ai-bubble">${formatAiBubbleHtml(msg.text)}</div>
-              ${extrasHtml}
-            </div>`;
-        });
-
-        if (state.aiLoading) {
-          htmlParts.push(`
-            <div class="ai-msg-row is-bot">
-              <div class="ai-typing-bubble">
-                <span id="aiTypingStatusText">正在配對與思考中</span>
-                <span class="ai-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              </div>
-            </div>`);
+        if (role === 'bot' && payload.programs && payload.programs.length > 0) {
+          const linksWrap = document.createElement('div');
+          linksWrap.className = 'ai-program-links';
+          payload.programs.forEach(function (p) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ai-program-pill';
+            btn.setAttribute('data-detail-id', p.id);
+            btn.textContent = '📄 ' + p.title + ' ↗';
+            linksWrap.appendChild(btn);
+          });
+          row.appendChild(linksWrap);
         }
 
-        container.innerHTML = htmlParts.join('');
+        if (role === 'bot' && payload.suggestedInterests && payload.suggestedInterests.length > 0) {
+          const applyBtn = document.createElement('button');
+          applyBtn.type = 'button';
+          applyBtn.className = 'ai-apply-sort-btn';
+          applyBtn.setAttribute('data-ai-apply-interests', payload.suggestedInterests.join(','));
+          applyBtn.textContent = '✨ 一鍵套用推薦偏好並重排頁面卡片';
+          row.appendChild(applyBtn);
+        }
+
+        container.appendChild(row);
         container.scrollTop = container.scrollHeight;
       }
 
-      async function handleAiSend(rawText) {
-        const text = String(rawText || '').trim();
-        if (!text || state.aiLoading) return;
-
-        state.aiMessages.push({
-          role: 'user',
-          text,
-          programIds: [],
-          suggestedTags: []
-        });
-
-        state.aiLoading = true;
-        const sendBtn = document.getElementById('aiSendBtn');
-        if (sendBtn) sendBtn.disabled = true;
-        renderAiMessages();
-
-        if (state.aiProgressTimer) clearTimeout(state.aiProgressTimer);
-        state.aiProgressTimer = setTimeout(() => {
-          const statusEl = document.getElementById('aiTypingStatusText');
-          if (statusEl && state.aiLoading) {
-            statusEl.textContent = '正在核對資料並整理完整回覆';
-          }
-        }, 6500);
-
-        const replyObj = await fetchAiReplyWithTimeout(text);
-
-        if (state.aiProgressTimer) {
-          clearTimeout(state.aiProgressTimer);
-          state.aiProgressTimer = null;
-        }
-        state.aiLoading = false;
-        if (sendBtn) sendBtn.disabled = false;
-
-        state.aiMessages.push({
-          role: 'bot',
-          text: replyObj.text,
-          programIds: replyObj.programIds || [],
-          suggestedTags: replyObj.suggestedTags || [],
-          sources: replyObj.sources || []
-        });
-
-        if (Array.isArray(replyObj.programIds) && replyObj.programIds.length > 0) {
-          state.lastRecommendedIds = [...replyObj.programIds];
-        }
-
-        renderAiMessages();
-      }
-
-      function updateAiKeyBarUi() {
-        const keyBar = document.getElementById('aiKeyBar');
-        const modePill = document.getElementById('aiModePill');
-        const keyInput = document.getElementById('aiKeyInput');
-        if (keyBar) {
-          keyBar.classList.toggle('is-open', state.aiKeyBarOpen);
-        }
-        if (modePill) {
-          const hasKey = Boolean((state.customApiKey || '').trim());
-          modePill.textContent = hasKey ? '✨ Gemini 雲端模式（已套用金鑰）' : '📚 內建臺馬智能知識庫（免金鑰）';
-          modePill.classList.toggle('is-cloud', hasKey);
-        }
-        if (keyInput && !state.customApiKey) {
-          keyInput.value = '';
-        }
-      }
-
-      function toggleAiPanel(forceOpen) {
-        const panel = document.getElementById('aiChatPanel');
-        const fabBtn = document.getElementById('aiFloatingBtn');
-        if (!panel || !fabBtn) return;
-
-        state.aiOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.aiOpen;
-        panel.classList.toggle('is-open', state.aiOpen);
-        fabBtn.setAttribute('aria-expanded', state.aiOpen ? 'true' : 'false');
-
-        if (state.aiOpen) {
-          renderAiMessages();
-          const inputEl = document.getElementById('aiInput');
-          if (inputEl) inputEl.focus();
-        }
-      }
-
       function resetAiChat() {
-        if (state.aiAbortController) {
-          try {
-            state.aiAbortController.abort();
-          } catch (e) {}
-          state.aiAbortController = null;
-        }
-        state.aiLoading = false;
-        const sendBtn = document.getElementById('aiSendBtn');
-        if (sendBtn) sendBtn.disabled = false;
-        state.aiMessages = [{ ...INITIAL_AI_MESSAGE }];
-        renderAiMessages();
+        const container = document.getElementById('aiMessages');
+        if (!container) return;
+        state.aiHistory = [];
+        container.innerHTML = '';
+        appendAiMessage('bot', {
+          text: '你好！我是「台馬青年交流與補助整合平台」AI 小幫手 👋\n你可以直接輸入你的「年級與科系」（例如：大一不分系、資工大三、經研碩一），或點擊下方快速提問，我會立刻為你配對最適合的赴馬交換、實習與補助計畫！',
+          programs: [],
+          suggestedInterests: []
+        });
       }
 
-      /* ==================== 10. 事件綁定與初始化 ==================== */
-      function bindEvents() {
-        document.getElementById('btnOpenOnboarding').addEventListener('click', openOnboardingModal);
-        document.getElementById('btnOpenConsult').addEventListener('click', () => {
-          openConsultModal('尚未確定，想請團隊協助評估', null);
+      function handleAiSubmit(promptText) {
+        const text = (promptText || '').trim();
+        if (!text || state.aiBusy) return;
+
+        appendAiMessage('user', { text: text });
+        state.aiHistory.push({ role: 'user', text: text });
+
+        const container = document.getElementById('aiMessages');
+        const typingRow = document.createElement('div');
+        typingRow.className = 'ai-msg-row is-bot';
+        typingRow.innerHTML =
+          '<div class="ai-typing-bubble">' +
+            '<span>正在比對 18 項臺馬計畫</span>' +
+            '<span class="ai-typing-dots"><span></span><span></span><span></span></span>' +
+          '</div>';
+        container.appendChild(typingRow);
+        container.scrollTop = container.scrollHeight;
+        state.aiBusy = true;
+
+        const finishWithLocal = function () {
+          if (typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+          const reply = buildLocalAiReply(text);
+          appendAiMessage('bot', reply);
+          state.aiBusy = false;
+        };
+
+        if (!state.aiApiKey) {
+          setTimeout(finishWithLocal, 320);
+          return;
+        }
+
+        const catalogBrief = PROGRAMS.map(function (p) {
+          return '[' + p.id + '] ' + p.title + '（' + p.moduleLabel + '｜' + p.subsidy + '｜' + p.deadline + '）';
+        }).join('\n');
+
+        const isWorkerUrl = /^https?:\/\//i.test(state.aiApiKey);
+        const endpoint = isWorkerUrl
+          ? state.aiApiKey
+          : 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.aiApiKey);
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [{
+                text: '你是「台馬青年交流與補助整合平台」的繁體中文顧問。請根據以下 18 項計畫資料庫回答使用者問題，語氣親切精準（150 字內），並在最後一行列出最推薦的計畫 ID（格式：IDS: id1,id2）：\n\n' +
+                  catalogBrief + '\n\n使用者提問：' + text
+              }]
+            }]
+          })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('API error');
+            return res.json();
+          })
+          .then(function (data) {
+            if (typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+            const rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+            if (!rawText) {
+              finishWithLocal();
+              return;
+            }
+            const idMatch = rawText.match(/IDS:\s*([a-z0-9\-,\s]+)/i);
+            let matchedProgs = [];
+            if (idMatch && idMatch[1]) {
+              matchedProgs = idMatch[1].split(',').map(function (s) { return s.trim(); }).map(function (id) {
+                return PROGRAMS.find(function (p) { return p.id === id; });
+              }).filter(Boolean);
+            }
+            const cleanText = rawText.replace(/IDS:\s*[a-z0-9\-,\s]+/i, '').trim();
+            appendAiMessage('bot', {
+              text: cleanText,
+              programs: matchedProgs,
+              suggestedInterests: []
+            });
+            state.aiBusy = false;
+          })
+          .catch(function () {
+            finishWithLocal();
+          });
+      }
+
+      /* ==================== 14. 統一全頁渲染入口 ==================== */
+      function renderAll() {
+        renderSearchAndInterestsUI();
+        renderRecommendedSection();
+        renderTimelineGantt();
+        renderDirectorySection();
+        renderCompareDock();
+      }
+
+      /* ==================== 15. 全域事件委派與初始化綁定 ==================== */
+      document.addEventListener('click', function (e) {
+        const target = e.target;
+
+        // 1. 外部連結攔截確認彈窗
+        const extTrigger = target.closest('.external-link-trigger');
+        if (extTrigger) {
+          e.preventDefault();
+          const url = extTrigger.getAttribute('data-ext-url') || extTrigger.getAttribute('href');
+          const title = extTrigger.getAttribute('data-ext-title') || extTrigger.textContent.trim();
+          if (url) {
+            openExternalConfirmModal(url, title);
+          }
+          return;
+        }
+
+        // 2. 計畫詳情開啟
+        const detailTrigger = target.closest('[data-detail-id]');
+        if (detailTrigger) {
+          const progId = detailTrigger.getAttribute('data-detail-id');
+          openDetailModal(progId);
+          return;
+        }
+
+        // 3. 比較按鈕切換
+        const compTrigger = target.closest('[data-compare-id]');
+        if (compTrigger) {
+          const progId = compTrigger.getAttribute('data-compare-id');
+          toggleCompareItem(progId);
+          return;
+        }
+
+        // 4. 比較表內直接諮詢
+        const consultProgTrigger = target.closest('[data-consult-prog]');
+        if (consultProgTrigger) {
+          const title = consultProgTrigger.getAttribute('data-consult-prog');
+          openConsultModal(title);
+          return;
+        }
+
+        // 5. 情境快篩膠囊
+        const chipBtn = target.closest('#quickFilterBar .quick-chip');
+        if (chipBtn) {
+          const chip = chipBtn.dataset.chip;
+          state.activeChip = (state.activeChip === chip) ? '' : chip;
+          renderAll();
+          return;
+        }
+
+        // 6. 已選興趣列移除／增減／清除
+        const removeInterestBtn = target.closest('[data-remove-interest]');
+        if (removeInterestBtn) {
+          const id = removeInterestBtn.getAttribute('data-remove-interest');
+          state.selectedInterests = state.selectedInterests.filter(function (x) { return x !== id; });
+          renderAll();
+          return;
+        }
+
+        if (target.id === 'btnBarEditInterests') {
+          openOnboardingModal();
+          return;
+        }
+
+        if (target.id === 'btnBarClearInterests') {
+          state.selectedInterests = [];
+          renderAll();
+          showToast('已清除所有興趣偏好');
+          return;
+        }
+
+        if (target.id === 'btnLiveReset') {
+          state.search = '';
+          state.activeChip = '';
+          const si = document.getElementById('searchInput');
+          if (si) si.value = '';
+          renderAll();
+          return;
+        }
+
+        // 7. 甘特圖模組過濾
+        const tlModBtn = target.closest('#timelineModuleFilter .timeline-pill-btn');
+        if (tlModBtn) {
+          state.timelineModule = tlModBtn.dataset.tlMod || 'all';
+          renderTimelineGantt();
+          return;
+        }
+
+        // 8. 計畫總覽分類頁籤
+        const tabBtn = target.closest('#moduleTabsBar .tab-btn');
+        if (tabBtn) {
+          state.activeModule = tabBtn.dataset.module || 'all';
+          renderDirectorySection();
+          return;
+        }
+
+        // 9. 興趣引導彈窗卡片勾選
+        const topicCard = target.closest('#onboardingGrid .topic-card');
+        if (topicCard) {
+          const topicId = topicCard.getAttribute('data-topic-id');
+          const idx = state.draftInterests.indexOf(topicId);
+          if (idx >= 0) {
+            state.draftInterests.splice(idx, 1);
+          } else {
+            state.draftInterests.push(topicId);
+          }
+          renderOnboardingGrid();
+          return;
+        }
+
+        // 10. 自動完成下拉選單項目點擊
+        const acItem = target.closest('#searchAutocompleteList .ac-item');
+        if (acItem) {
+          const acType = acItem.getAttribute('data-ac-type');
+          if (acType === 'keyword') {
+            const kw = acItem.getAttribute('data-ac-query') || '';
+            state.search = kw;
+            const si = document.getElementById('searchInput');
+            if (si) si.value = kw;
+            closeAutocompleteDropdown();
+            renderAll();
+          } else if (acType === 'program') {
+            const pid = acItem.getAttribute('data-ac-prog-id');
+            closeAutocompleteDropdown();
+            openDetailModal(pid);
+          }
+          return;
+        }
+
+        // 11. AI 推薦興趣一鍵套用
+        const aiApplyBtn = target.closest('[data-ai-apply-interests]');
+        if (aiApplyBtn) {
+          const raw = aiApplyBtn.getAttribute('data-ai-apply-interests') || '';
+          const ids = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (ids.length > 0) {
+            state.selectedInterests = ids;
+            renderAll();
+            showToast('已套用 AI 推薦的 ' + ids.length + ' 項興趣偏好！');
+            const recSec = document.getElementById('recommendedSection');
+            if (recSec) recSec.scrollIntoView({ behavior: 'smooth' });
+          }
+          return;
+        }
+
+        // 12. 點擊搜尋框外部時關閉自動完成選單
+        if (!target.closest('#searchInputWrap')) {
+          closeAutocompleteDropdown();
+        }
+      });
+
+      // 搜尋輸入框事件
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('focus', function () {
+          renderAutocompleteDropdown();
         });
-
-        const searchInput = document.getElementById('searchInput');
-        const btnClearSearch = document.getElementById('btnClearSearch');
-        const searchWrap = document.getElementById('searchInputWrap');
-        const acList = document.getElementById('searchAutocompleteList');
-
-        searchInput.addEventListener('focus', () => {
-          openAutocompleteDropdown();
+        searchInput.addEventListener('input', function (e) {
+          state.search = e.target.value;
+          state.acHighlightIndex = -1;
+          renderAll();
+          renderAutocompleteDropdown();
         });
+        searchInput.addEventListener('keydown', function (e) {
+          const listEl = document.getElementById('searchAutocompleteList');
+          const items = listEl ? listEl.querySelectorAll('.ac-item') : [];
+          if (!items.length) return;
 
-        searchInput.addEventListener('input', (e) => {
-          state.searchQuery = e.target.value;
-          btnClearSearch.classList.toggle('is-visible', Boolean(state.searchQuery.trim()));
-          renderAllViews();
-          openAutocompleteDropdown();
-        });
-
-        searchInput.addEventListener('keydown', (e) => {
-          const items = state.acItems;
-          const isOpen = searchWrap.classList.contains('is-dropdown-open');
-
-          if (e.key === 'ArrowDown' && isOpen && items.length > 0) {
+          if (e.key === 'ArrowDown') {
             e.preventDefault();
             state.acHighlightIndex = (state.acHighlightIndex + 1) % items.length;
-            updateAutocompleteHighlight();
-          } else if (e.key === 'ArrowUp' && isOpen && items.length > 0) {
+            renderAutocompleteDropdown();
+          } else if (e.key === 'ArrowUp') {
             e.preventDefault();
             state.acHighlightIndex = (state.acHighlightIndex - 1 + items.length) % items.length;
-            updateAutocompleteHighlight();
-          } else if (e.key === 'Enter') {
-            if (isOpen && state.acHighlightIndex >= 0 && items[state.acHighlightIndex]) {
-              e.preventDefault();
-              selectAutocompleteItem(items[state.acHighlightIndex]);
-            } else {
-              closeAutocompleteDropdown();
-            }
+            renderAutocompleteDropdown();
+          } else if (e.key === 'Enter' && state.acHighlightIndex >= 0) {
+            e.preventDefault();
+            items[state.acHighlightIndex].click();
           } else if (e.key === 'Escape') {
             closeAutocompleteDropdown();
           }
         });
+      }
 
-        function updateAutocompleteHighlight() {
-          const liEls = acList.querySelectorAll('.ac-item');
-          liEls.forEach((li, idx) => {
-            li.classList.toggle('is-highlighted', idx === state.acHighlightIndex);
+      document.getElementById('btnClearSearch').addEventListener('click', function () {
+        state.search = '';
+        if (searchInput) searchInput.value = '';
+        closeAutocompleteDropdown();
+        renderAll();
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', function () {
+        state.search = '';
+        state.activeChip = '';
+        state.activeModule = 'all';
+        if (searchInput) searchInput.value = '';
+        renderAll();
+      });
+
+      // 頂部導覽列按鈕
+      document.getElementById('btnOpenOnboarding').addEventListener('click', openOnboardingModal);
+      document.getElementById('btnOpenConsult').addEventListener('click', function () {
+        openConsultModal('尚未確定，想請團隊協助評估');
+      });
+
+      // 興趣引導彈窗控制
+      document.getElementById('btnOnboardingCloseX').addEventListener('click', closeOnboardingModal);
+      document.getElementById('btnOnboardingSkip').addEventListener('click', closeOnboardingModal);
+      document.getElementById('btnOnboardingClear').addEventListener('click', function () {
+        state.draftInterests = [];
+        renderOnboardingGrid();
+      });
+      document.getElementById('btnOnboardingApply').addEventListener('click', function () {
+        state.selectedInterests = state.draftInterests.slice();
+        closeOnboardingModal();
+        renderAll();
+        if (state.selectedInterests.length > 0) {
+          showToast('已依據 ' + state.selectedInterests.length + ' 項興趣方向完成契合度排序！');
+        }
+      });
+
+      // 詳情彈窗控制
+      document.getElementById('btnDetailCloseX').addEventListener('click', closeDetailModal);
+      document.getElementById('btnDetailCloseBottom').addEventListener('click', closeDetailModal);
+      document.getElementById('btnDetailToggleCompare').addEventListener('click', function () {
+        if (state.currentDetailId) {
+          toggleCompareItem(state.currentDetailId);
+        }
+      });
+      document.getElementById('btnDetailCopyPrep').addEventListener('click', function () {
+        const p = PROGRAMS.find(function (item) { return item.id === state.currentDetailId; });
+        if (!p) return;
+        const text =
+          '【' + p.title + '】申請準備清單\n' +
+          '主辦單位：' + p.organizer + '\n' +
+          '獎補助待遇：' + p.subsidy + '\n' +
+          '申請時程：' + p.deadline + '\n\n' +
+          '準備重點：\n' +
+          p.prepSteps.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n') +
+          '\n\n官方網址：' + p.url;
+        copyTextToClipboard(text, '已複製「' + p.title + '」準備清單！');
+      });
+      document.getElementById('btnDetailConsult').addEventListener('click', function () {
+        const p = PROGRAMS.find(function (item) { return item.id === state.currentDetailId; });
+        openConsultModal(p ? p.title : '尚未確定，想請團隊協助評估');
+      });
+
+      // 諮詢彈窗控制（關閉後直接回到下層詳情頁面）
+      document.getElementById('btnConsultCloseX').addEventListener('click', closeConsultModal);
+      document.getElementById('btnConsultDone').addEventListener('click', closeConsultModal);
+      document.getElementById('consultForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const refNum = 'TM-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+        document.getElementById('consultRefCode').textContent = refNum;
+        document.getElementById('consultForm').style.display = 'none';
+        document.getElementById('consultSuccessView').classList.add('is-visible');
+      });
+
+      // 外部網站確認彈窗控制
+      document.getElementById('btnExtCloseX').addEventListener('click', closeExternalConfirmModal);
+      document.getElementById('btnExtCancel').addEventListener('click', closeExternalConfirmModal);
+      document.getElementById('btnExtCopyUrl').addEventListener('click', function () {
+        const url = document.getElementById('externalUrlPreview').textContent;
+        copyTextToClipboard(url, '已複製官方網址！');
+      });
+
+      // 比較浮動列與彈窗控制
+      document.getElementById('btnOpenCompareModal').addEventListener('click', function () {
+        renderCompareModalBody();
+        document.getElementById('compareModal').classList.add('is-open');
+      });
+      document.getElementById('btnClearCompare').addEventListener('click', function () {
+        state.compareIds = [];
+        renderAll();
+        showToast('已清空比較清單');
+      });
+      document.getElementById('btnCompareCloseX').addEventListener('click', function () {
+        document.getElementById('compareModal').classList.remove('is-open');
+      });
+      document.getElementById('btnCompareCloseBottom').addEventListener('click', function () {
+        document.getElementById('compareModal').classList.remove('is-open');
+      });
+      document.getElementById('btnCompareCopyText').addEventListener('click', function () {
+        const items = state.compareIds.map(function (id) {
+          return PROGRAMS.find(function (p) { return p.id === id; });
+        }).filter(Boolean);
+        if (items.length === 0) {
+          showToast('目前無比較項目可複製');
+          return;
+        }
+        const summaryText = items.map(function (p, i) {
+          return (
+            '方案 ' + (i + 1) + '：' + p.title + '\n' +
+            '・獎補助：' + p.subsidy + '\n' +
+            '・時程：' + p.deadline + '\n' +
+            '・對象：' + p.eligibilityShort + '\n' +
+            '・網址：' + p.url
+          );
+        }).join('\n\n');
+        copyTextToClipboard(summaryText, '已複製並排比較摘要！');
+      });
+
+      // 點擊遮罩背景關閉對應彈窗
+      [
+        { id: 'onboardingModal', close: closeOnboardingModal },
+        { id: 'detailModal', close: closeDetailModal },
+        { id: 'consultModal', close: closeConsultModal },
+        { id: 'externalConfirmModal', close: closeExternalConfirmModal },
+        {
+          id: 'compareModal',
+          close: function () {
+            document.getElementById('compareModal').classList.remove('is-open');
+          }
+        }
+      ].forEach(function (cfg) {
+        const el = document.getElementById(cfg.id);
+        if (el) {
+          el.addEventListener('click', function (e) {
+            if (e.target === el) cfg.close();
           });
         }
+      });
 
-        function selectAutocompleteItem(item) {
-          if (!item) return;
-          if (item.type === 'keyword') {
-            state.searchQuery = item.query;
-            searchInput.value = item.query;
-            btnClearSearch.classList.add('is-visible');
-            closeAutocompleteDropdown();
-            renderAllViews();
-          } else if (item.type === 'program' && item.program) {
-            closeAutocompleteDropdown();
-            openProgramDetail(item.program.id);
-          }
+      // ESC 鍵依層級由最上層依序關閉彈窗
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        const extModal = document.getElementById('externalConfirmModal');
+        const consultModal = document.getElementById('consultModal');
+        const detailModal = document.getElementById('detailModal');
+        const compareModal = document.getElementById('compareModal');
+        const onboardingModal = document.getElementById('onboardingModal');
+        const aiPanel = document.getElementById('aiChatPanel');
+
+        if (extModal && extModal.classList.contains('is-open')) {
+          closeExternalConfirmModal();
+        } else if (consultModal && consultModal.classList.contains('is-open')) {
+          closeConsultModal();
+        } else if (detailModal && detailModal.classList.contains('is-open')) {
+          closeDetailModal();
+        } else if (compareModal && compareModal.classList.contains('is-open')) {
+          compareModal.classList.remove('is-open');
+        } else if (onboardingModal && onboardingModal.classList.contains('is-open')) {
+          closeOnboardingModal();
+        } else if (aiPanel && aiPanel.classList.contains('is-open')) {
+          aiPanel.classList.remove('is-open');
+          document.getElementById('aiFloatingBtn').setAttribute('aria-expanded', 'false');
         }
+      });
 
-        acList.addEventListener('mousedown', (e) => {
-          const itemEl = e.target.closest('.ac-item');
-          if (!itemEl) return;
-          e.preventDefault();
-          const idx = parseInt(itemEl.getAttribute('data-ac-index'), 10);
-          if (!Number.isNaN(idx) && state.acItems[idx]) {
-            selectAutocompleteItem(state.acItems[idx]);
-          }
+      // AI 選計畫小幫手互動綁定
+      const aiFab = document.getElementById('aiFloatingBtn');
+      const aiPanel = document.getElementById('aiChatPanel');
+      aiFab.addEventListener('click', function () {
+        const willOpen = !aiPanel.classList.contains('is-open');
+        aiPanel.classList.toggle('is-open', willOpen);
+        aiFab.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+      document.getElementById('btnAiClose').addEventListener('click', function () {
+        aiPanel.classList.remove('is-open');
+        aiFab.setAttribute('aria-expanded', 'false');
+      });
+      document.getElementById('btnAiReset').addEventListener('click', resetAiChat);
+      document.getElementById('btnAiKeyToggle').addEventListener('click', function () {
+        document.getElementById('aiKeyBar').classList.toggle('is-open');
+      });
+      document.getElementById('btnAiKeySave').addEventListener('click', function () {
+        const val = document.getElementById('aiKeyInput').value.trim();
+        state.aiApiKey = val;
+        const pill = document.getElementById('aiModePill');
+        if (val) {
+          pill.classList.add('is-cloud');
+          pill.textContent = '☁️ 雲端 Gemini AI 模式（已啟用）';
+          showToast('已啟用雲端 Gemini AI 引擎');
+        } else {
+          pill.classList.remove('is-cloud');
+          pill.textContent = '📚 內建臺馬智能知識庫（免金鑰）';
+        }
+      });
+      document.getElementById('btnAiKeyClear').addEventListener('click', function () {
+        state.aiApiKey = '';
+        document.getElementById('aiKeyInput').value = '';
+        const pill = document.getElementById('aiModePill');
+        pill.classList.remove('is-cloud');
+        pill.textContent = '📚 內建臺馬智能知識庫（免金鑰）';
+        showToast('已清除金鑰，切換回內建知識庫');
+      });
+      document.querySelectorAll('#aiStarterChips .ai-starter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          handleAiSubmit(chip.getAttribute('data-prompt'));
         });
+      });
+      document.getElementById('aiInputForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('aiInput');
+        const val = input.value;
+        input.value = '';
+        handleAiSubmit(val);
+      });
 
-        btnClearSearch.addEventListener('click', () => {
-          state.searchQuery = '';
-          searchInput.value = '';
-          btnClearSearch.classList.remove('is-visible');
-          closeAutocompleteDropdown();
-          renderAllViews();
-          searchInput.focus();
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!searchWrap.contains(e.target)) {
-            closeAutocompleteDropdown();
-          }
-        });
-
-        document.getElementById('quickFilterBar').addEventListener('click', (e) => {
-          const chipBtn = e.target.closest('.quick-chip');
-          if (!chipBtn) return;
-          const chipKey = chipBtn.getAttribute('data-chip');
-          state.activeChip = state.activeChip === chipKey ? null : chipKey;
-          document.querySelectorAll('.quick-chip').forEach((btn) => {
-            btn.classList.toggle('is-active', btn.getAttribute('data-chip') === state.activeChip);
-          });
-          renderAllViews();
-        });
-
-        document.getElementById('moduleTabsBar').addEventListener('click', (e) => {
-          const tabBtn = e.target.closest('.tab-btn');
-          if (!tabBtn) return;
-          state.activeModule = tabBtn.getAttribute('data-module') || 'all';
-          document.querySelectorAll('.tab-btn').forEach((btn) => {
-            btn.classList.toggle('is-active', btn === tabBtn);
-          });
-          renderDirectory();
-        });
-
-        document.getElementById('timelineModuleFilter').addEventListener('click', (e) => {
-          const pillBtn = e.target.closest('.timeline-pill-btn');
-          if (!pillBtn) return;
-          state.timelineModule = pillBtn.getAttribute('data-tl-mod') || 'all';
-          document.querySelectorAll('.timeline-pill-btn').forEach((btn) => {
-            btn.classList.toggle('is-active', btn === pillBtn);
-          });
-          renderTimeline();
-        });
-
-        document.getElementById('btnResetAll').addEventListener('click', () => {
-          state.searchQuery = '';
-          state.activeChip = null;
-          state.activeModule = 'all';
-          state.timelineModule = 'all';
-          searchInput.value = '';
-          btnClearSearch.classList.remove('is-visible');
-          document.querySelectorAll('.quick-chip').forEach((btn) => btn.classList.remove('is-active'));
-          document.querySelectorAll('.tab-btn').forEach((btn) => {
-            btn.classList.toggle('is-active', btn.getAttribute('data-module') === 'all');
-          });
-          document.querySelectorAll('.timeline-pill-btn').forEach((btn) => {
-            btn.classList.toggle('is-active', btn.getAttribute('data-tl-mod') === 'all');
-          });
-          renderAllViews();
-        });
-
-        document.addEventListener('click', (e) => {
-          const inlineClearBtn = e.target.closest('#btnInlineClearFilter');
-          if (inlineClearBtn) {
-            state.searchQuery = '';
-            state.activeChip = null;
-            searchInput.value = '';
-            btnClearSearch.classList.remove('is-visible');
-            document.querySelectorAll('.quick-chip').forEach((btn) => btn.classList.remove('is-active'));
-            renderAllViews();
-            return;
-          }
-
-          const quickOnboardBtn = e.target.closest('[data-quick-open-onboarding]');
-          if (quickOnboardBtn) {
-            openOnboardingModal();
-            return;
-          }
-
-          const editInterestsBtn = e.target.closest('#btnBarEditInterests');
-          if (editInterestsBtn) {
-            openOnboardingModal();
-            return;
-          }
-
-          const clearInterestsBtn = e.target.closest('#btnBarClearInterests');
-          if (clearInterestsBtn) {
-            state.selectedInterests = [];
-            renderAllViews();
-            showToast('已清除個人興趣偏好');
-            return;
-          }
-
-          const removeInterestBtn = e.target.closest('[data-remove-interest]');
-          if (removeInterestBtn) {
-            const tid = removeInterestBtn.getAttribute('data-remove-interest');
-            state.selectedInterests = state.selectedInterests.filter((id) => id !== tid);
-            renderAllViews();
-            return;
-          }
-
-          const openDetailEl = e.target.closest('[data-open-detail]');
-          if (openDetailEl) {
-            const pid = openDetailEl.getAttribute('data-open-detail');
-            openProgramDetail(pid);
-            return;
-          }
-
-          const toggleCompEl = e.target.closest('[data-toggle-compare]');
-          if (toggleCompEl) {
-            const pid = toggleCompEl.getAttribute('data-toggle-compare');
-            toggleCompareProgram(pid);
-            return;
-          }
-
-          const extTrigger = e.target.closest('.external-link-trigger');
-          if (extTrigger) {
-            e.preventDefault();
-            const url = extTrigger.getAttribute('data-ext-url') || extTrigger.getAttribute('href');
-            const title = extTrigger.getAttribute('data-ext-title') || '官方網站';
-            if (url) {
-              openExternalConfirm(url, title);
-            }
-          }
-        });
-
-        document.getElementById('onboardingGrid').addEventListener('click', (e) => {
-          const topicBtn = e.target.closest('.topic-card');
-          if (!topicBtn) return;
-          const tid = topicBtn.getAttribute('data-topic-id');
-          const idx = state.draftInterests.indexOf(tid);
-          if (idx >= 0) {
-            state.draftInterests.splice(idx, 1);
-          } else {
-            state.draftInterests.push(tid);
-          }
-          renderOnboardingGrid();
-        });
-
-        document.getElementById('btnOnboardingClear').addEventListener('click', () => {
-          state.draftInterests = [];
-          renderOnboardingGrid();
-        });
-
-        document.getElementById('btnOnboardingApply').addEventListener('click', () => {
-          state.selectedInterests = [...state.draftInterests];
-          closeModal('onboardingModal');
-          renderAllViews();
-          if (state.selectedInterests.length > 0) {
-            showToast(`已套用 ${state.selectedInterests.length} 項興趣偏好並更新契合度排序！`);
-          }
-        });
-
-        document.getElementById('btnOnboardingSkip').addEventListener('click', () => {
-          closeModal('onboardingModal');
-        });
-        document.getElementById('btnOnboardingCloseX').addEventListener('click', () => {
-          closeModal('onboardingModal');
-        });
-
-        document.getElementById('btnDetailCloseX').addEventListener('click', () => closeModal('detailModal'));
-        document.getElementById('btnDetailCloseBottom').addEventListener('click', () => closeModal('detailModal'));
-
-        document.getElementById('btnDetailToggleCompare').addEventListener('click', () => {
-          if (state.activeDetailId) {
-            toggleCompareProgram(state.activeDetailId);
-          }
-        });
-
-        document.getElementById('btnDetailCopyPrep').addEventListener('click', () => {
-          const prog = PROGRAMS.find((p) => p.id === state.activeDetailId);
-          if (!prog) return;
-          const checklistText = [
-            `【${prog.title}】申請準備清單`,
-            `主辦單位：${prog.organizer}`,
-            `補助亮點：${prog.subsidy}`,
-            `申請時程：${prog.deadline}`,
-            `準備重點：`,
-            ...prog.prepSteps.map((s, i) => `${i + 1}. ${s}`),
-            `官方網址：${prog.url}`
-          ].join('\n');
-          copyToClipboard(checklistText, '已複製準備清單至剪貼簿！');
-        });
-
-        document.getElementById('btnDetailConsult').addEventListener('click', () => {
-          const prog = PROGRAMS.find((p) => p.id === state.activeDetailId);
-          const returnCtx = state.activeDetailId ? { type: 'detail', id: state.activeDetailId } : null;
-          closeModal('detailModal');
-          openConsultModal(prog ? prog.title : '尚未確定，想請團隊協助評估', returnCtx);
-        });
-
-        document.getElementById('btnConsultCloseX').addEventListener('click', () => closeModal('consultModal'));
-        document.getElementById('btnConsultDone').addEventListener('click', () => closeModal('consultModal'));
-
-        document.getElementById('consultForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const randNum = Math.floor(1000 + Math.random() * 9000);
-          document.getElementById('consultRefCode').textContent = `TM-2026-${randNum}`;
-          document.getElementById('consultForm').style.display = 'none';
-          document.getElementById('consultSuccessView').classList.add('is-visible');
-        });
-
-        document.getElementById('btnExtCloseX').addEventListener('click', () => closeModal('externalConfirmModal'));
-        document.getElementById('btnExtCancel').addEventListener('click', () => closeModal('externalConfirmModal'));
-        document.getElementById('btnExtCopyUrl').addEventListener('click', () => {
-          if (state.externalTarget.url) {
-            copyToClipboard(state.externalTarget.url, '已複製外部網址！');
-          }
-        });
-
-        document.getElementById('btnOpenCompareModal').addEventListener('click', openCompareModal);
-        document.getElementById('btnClearCompare').addEventListener('click', () => {
-          state.compareIds = [];
-          renderAllViews();
-          showToast('已清空比較清單');
-        });
-        document.getElementById('btnCompareCloseX').addEventListener('click', () => closeModal('compareModal'));
-        document.getElementById('btnCompareCloseBottom').addEventListener('click', () => closeModal('compareModal'));
-
-        document.getElementById('compareTableContainer').addEventListener('click', (e) => {
-          const removeColBtn = e.target.closest('[data-remove-compare-col]');
-          if (removeColBtn) {
-            const pid = removeColBtn.getAttribute('data-remove-compare-col');
-            state.compareIds = state.compareIds.filter((id) => id !== pid);
-            renderAllViews();
-            if (state.compareIds.length < 2) {
-              closeModal('compareModal');
-              showToast('比較清單少於 2 項，已關閉比較表');
-            } else {
-              openCompareModal();
-            }
-            return;
-          }
-
-          const detailBtn = e.target.closest('[data-compare-detail]');
-          if (detailBtn) {
-            const pid = detailBtn.getAttribute('data-compare-detail');
-            closeModal('compareModal');
-            openProgramDetail(pid);
-            return;
-          }
-
-          const consultBtn = e.target.closest('[data-compare-consult]');
-          if (consultBtn) {
-            const title = consultBtn.getAttribute('data-compare-consult');
-            closeModal('compareModal');
-            openConsultModal(title, { type: 'compare' });
-          }
-        });
-
-        document.getElementById('btnCompareCopyText').addEventListener('click', () => {
-          const items = state.compareIds.map((id) => PROGRAMS.find((p) => p.id === id)).filter(Boolean);
-          if (items.length === 0) return;
-          const summaryLines = ['【台馬青年交流與補助整合平台 — 計畫並排比較】'];
-          items.forEach((p, idx) => {
-            summaryLines.push(
-              `\n${idx + 1}. ${p.title}（${p.moduleLabel}）\n   ・補助亮點：${p.subsidy}\n   ・申請時程：${p.deadline}\n   ・申請對象：${p.eligibilityShort}\n   ・官方網址：${p.url}`
-            );
-          });
-          copyToClipboard(summaryLines.join('\n'), '已複製並排比較結果！');
-        });
-
-        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-          backdrop.addEventListener('click', (e) => {
-            if (e.target === backdrop) {
-              closeModal(backdrop.id);
-            }
-          });
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            const openModals = Array.from(document.querySelectorAll('.modal-backdrop.is-open'));
-            if (openModals.length > 0) {
-              const topModal = openModals[openModals.length - 1];
-              closeModal(topModal.id);
-            } else if (state.aiOpen) {
-              toggleAiPanel(false);
-            }
-          }
-        });
-
-        document.getElementById('aiFloatingBtn').addEventListener('click', () => toggleAiPanel());
-        document.getElementById('btnAiClose').addEventListener('click', () => toggleAiPanel(false));
-
-        document.getElementById('btnAiKeyToggle').addEventListener('click', () => {
-          state.aiKeyBarOpen = !state.aiKeyBarOpen;
-          updateAiKeyBarUi();
-          if (state.aiKeyBarOpen) {
-            const keyInput = document.getElementById('aiKeyInput');
-            if (keyInput) keyInput.focus();
-          }
-        });
-
-        document.getElementById('btnAiKeySave').addEventListener('click', () => {
-          const keyInput = document.getElementById('aiKeyInput');
-          const val = keyInput ? keyInput.value.trim() : '';
-          if (!val) {
-            showToast('請先貼上 Gemini API Key 或代理網址');
-            return;
-          }
-          state.customApiKey = val;
-          state.aiKeyBarOpen = false;
-          updateAiKeyBarUi();
-          showToast('已套用雲端 Gemini 設定（僅暫存於本次分頁）！');
-        });
-
-        document.getElementById('btnAiKeyClear').addEventListener('click', () => {
-          state.customApiKey = '';
-          const keyInput = document.getElementById('aiKeyInput');
-          if (keyInput) keyInput.value = '';
-          updateAiKeyBarUi();
-          showToast('已清除雲端設定，切換回內建智能知識庫');
-        });
-
-        document.getElementById('aiKeyInput').addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            document.getElementById('btnAiKeySave').click();
-          }
-        });
-
-        document.getElementById('btnAiReset').addEventListener('click', () => {
-          state.lastRecommendedIds = [];
-          resetAiChat();
-          showToast('已重置 AI 小幫手對話與記憶');
-        });
-
-        document.getElementById('aiStarterChips').addEventListener('click', (e) => {
-          const chip = e.target.closest('.ai-starter-chip');
-          if (!chip) return;
-          const prompt = chip.getAttribute('data-prompt');
-          if (prompt) {
-            handleAiSend(prompt);
-          }
-        });
-
-        document.getElementById('aiInputForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const inputEl = document.getElementById('aiInput');
-          const val = inputEl.value;
-          if (!val.trim() || state.aiLoading) return;
-          inputEl.value = '';
-          handleAiSend(val);
-        });
-
-        document.getElementById('aiMessages').addEventListener('click', (e) => {
-          const progPill = e.target.closest('[data-ai-open-detail]');
-          if (progPill) {
-            const pid = progPill.getAttribute('data-ai-open-detail');
-            openProgramDetail(pid);
-            return;
-          }
-
-          const applyTagsBtn = e.target.closest('[data-ai-apply-tags]');
-          if (applyTagsBtn) {
-            const rawTags = applyTagsBtn.getAttribute('data-ai-apply-tags') || '';
-            const tagIds = rawTags.split(',').map((s) => s.trim()).filter(Boolean);
-            if (tagIds.length > 0) {
-              state.selectedInterests = tagIds;
-              renderAllViews();
-              showToast('已將小幫手推薦條件同步至首頁排序！');
-              const recEl = document.getElementById('recommendedSection');
-              if (recEl) {
-                recEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            }
-          }
-        });
-      }
-
-      function init() {
-        populateConsultPrograms();
-        state.aiMessages = [{ ...INITIAL_AI_MESSAGE }];
-        bindEvents();
-        renderAllViews();
-        openOnboardingModal();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      // 初始化執行
+      populateConsultPrograms();
+      resetAiChat();
+      renderAll();
+      openOnboardingModal();
     })();
   </script>
 </body>
